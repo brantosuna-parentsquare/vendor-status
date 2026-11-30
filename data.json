@@ -2,12 +2,12 @@
   "parentsquare": {
     "status": "ok",
     "latest_title": "ParentSquare Status - Incident History",
-    "updated": "2026-11-29T18:54:48Z"
+    "updated": "2026-11-30T01:12:47Z"
   },
   "slack": {
     "status": "ok",
     "latest_title": "Incident: Trouble connecting or loading Slack",
-    "updated": "2026-11-29T18:54:48Z"
+    "updated": "2026-11-30T01:12:47Z"
   },
   "hubspot": {
     "page": {
@@ -15,7 +15,7 @@
       "name": "HubSpot",
       "url": "https://status.hubspot.com",
       "time_zone": "America/New_York",
-      "updated_at": "2026-11-29T11:27:35.704-05:00"
+      "updated_at": "2026-11-29T19:29:14.666-05:00"
     },
     "components": [
       {
@@ -190,7 +190,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-11-29T18:54:46Z"
+    "updated": "2026-11-30T01:12:44Z"
   },
   "asana": {
     "page": {
@@ -198,7 +198,7 @@
       "name": "Asana",
       "url": "https://status.asana.com",
       "time_zone": "Etc/UTC",
-      "updated_at": "2026-11-29T16:27:50.155Z"
+      "updated_at": "2026-11-30T00:29:18.584Z"
     },
     "components": [
       {
@@ -853,7 +853,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-11-29T18:54:46Z"
+    "updated": "2026-11-30T01:12:44Z"
   },
   "zoom": {
     "page": {
@@ -861,7 +861,7 @@
       "name": "Zoom",
       "url": "https://www.zoomstatus.com",
       "time_zone": "America/Los_Angeles",
-      "updated_at": "2026-11-29T08:27:49.106-08:00"
+      "updated_at": "2026-11-29T16:29:17.998-08:00"
     },
     "components": [
       {
@@ -6928,6 +6928,6 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-11-29T18:54:46Z"
+    "updated": "2026-11-30T01:12:44Z"
   }
 }
