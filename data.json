@@ -2,12 +2,12 @@
   "parentsquare": {
     "status": "ok",
     "latest_title": "ParentSquare Status - Incident History",
-    "updated": "2026-12-01T11:57:28Z"
+    "updated": "2026-12-02T10:41:24Z"
   },
   "slack": {
     "status": "ok",
     "latest_title": "Incident: Some users unable to sign in",
-    "updated": "2026-12-01T11:57:28Z"
+    "updated": "2026-12-02T10:41:24Z"
   },
   "hubspot": {
     "page": {
@@ -15,7 +15,7 @@
       "name": "HubSpot",
       "url": "https://status.hubspot.com",
       "time_zone": "America/New_York",
-      "updated_at": "2026-12-01T06:49:13.492-05:00"
+      "updated_at": "2026-12-02T05:24:09.522-05:00"
     },
     "components": [
       {
@@ -190,7 +190,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-01T11:57:27Z"
+    "updated": "2026-12-02T10:41:23Z"
   },
   "asana": {
     "page": {
@@ -198,7 +198,7 @@
       "name": "Asana",
       "url": "https://status.asana.com",
       "time_zone": "Etc/UTC",
-      "updated_at": "2026-12-01T11:49:18.537Z"
+      "updated_at": "2026-12-02T10:14:08.658Z"
     },
     "components": [
       {
@@ -419,7 +419,7 @@
         "name": "Mobile",
         "status": "operational",
         "created_at": "2023-02-09T18:04:35.516Z",
-        "updated_at": "2026-11-07T07:00:07.996Z",
+        "updated_at": "2026-12-02T09:13:37.000Z",
         "position": 3,
         "description": null,
         "showcase": false,
@@ -853,7 +853,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-01T11:57:27Z"
+    "updated": "2026-12-02T10:41:23Z"
   },
   "zoom": {
     "page": {
@@ -861,7 +861,7 @@
       "name": "Zoom",
       "url": "https://www.zoomstatus.com",
       "time_zone": "America/Los_Angeles",
-      "updated_at": "2026-12-01T03:49:18.087-08:00"
+      "updated_at": "2026-12-02T02:24:12.918-08:00"
     },
     "components": [
       {
@@ -899,7 +899,7 @@
         "name": "Zoom Phone",
         "status": "operational",
         "created_at": "2019-01-23T13:28:01.376-08:00",
-        "updated_at": "2026-11-23T01:57:38.399-08:00",
+        "updated_at": "2026-12-01T11:50:40.751-08:00",
         "position": 1,
         "description": null,
         "showcase": false,
@@ -1437,9 +1437,9 @@
       {
         "id": "jsk0584rpghr",
         "name": "Calling (Inbound/Outbound)",
-        "status": "operational",
+        "status": "degraded_performance",
         "created_at": "2022-05-03T10:46:24.019-07:00",
-        "updated_at": "2026-11-25T00:20:43.263-08:00",
+        "updated_at": "2026-12-01T04:45:29.674-08:00",
         "position": 2,
         "description": null,
         "showcase": false,
@@ -5404,7 +5404,7 @@
       {
         "id": "k4ymzkwr5c5f",
         "name": "Zoom Phone - APAC",
-        "status": "operational",
+        "status": "degraded_performance",
         "created_at": "2022-05-03T10:45:58.944-07:00",
         "updated_at": "2026-11-28T03:10:12.921-08:00",
         "position": 18,
@@ -6351,35 +6351,34 @@
         ]
       }
     ],
-    "incidents": [],
-    "scheduled_maintenances": [
+    "incidents": [
       {
-        "id": "cgztynnc34tf",
-        "name": "Zoom SSO Certificate Rotation 2026",
-        "status": "scheduled",
-        "created_at": "2026-11-09T18:41:37.182-08:00",
-        "updated_at": "2026-11-28T00:00:17.119-08:00",
+        "id": "61klsh4c16ts",
+        "name": "Service Degradation Affecting Zoom Phone Outbound Calls for a Subset of Users in China",
+        "status": "identified",
+        "created_at": "2026-12-01T04:45:29.609-08:00",
+        "updated_at": "2026-12-01T16:59:20.697-08:00",
         "monitoring_at": null,
         "resolved_at": null,
-        "impact": "maintenance",
-        "shortlink": "https://stspg.io/0m1y6qfmm8sl",
-        "started_at": "2026-11-09T18:41:37.168-08:00",
+        "impact": "minor",
+        "shortlink": "https://stspg.io/bl75vnhj3bjz",
+        "started_at": "2026-12-01T04:45:29.594-08:00",
         "page_id": "14qjgk812kgk",
         "incident_updates": [
           {
-            "id": "l8lr9kw9rfdw",
-            "status": "scheduled",
-            "body": "As a final reminder, the previously issued Single-Sign-On (SSO) certificate for 2025/2026 will expire in three days, on December 1, 2026.\n\nCustomers who do not utilize an IDP that supports dynamic metadata refresh will need to manually update the certificate to the new certificate (expiration date of May 27, 2027) before December 1, 2026.\n\nPlease refer to our documentation on this topic, which includes instructions on how to update manually: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067680 .\n\nIf you are having difficulty rotating the certificate, please contact Zoom Support.",
-            "incident_id": "cgztynnc34tf",
-            "created_at": "2026-11-28T00:00:17.115-08:00",
-            "updated_at": "2026-11-28T00:00:17.115-08:00",
-            "display_at": "2026-11-28T00:00:17.115-08:00",
+            "id": "nynp35r4wb9v",
+            "status": "identified",
+            "body": "Our team continues to work with our underlying carrier on a resolution, we will keep you informed with timely updates as progress is made.",
+            "incident_id": "61klsh4c16ts",
+            "created_at": "2026-12-01T16:59:20.694-08:00",
+            "updated_at": "2026-12-01T16:59:20.694-08:00",
+            "display_at": "2026-12-01T16:59:20.694-08:00",
             "affected_components": [
               {
-                "code": "8gftm750nwzm",
-                "name": "Zoom Website - Web Portal",
-                "old_status": "operational",
-                "new_status": "operational"
+                "code": "jsk0584rpghr",
+                "name": "Zoom Phone - APAC - Calling (Inbound/Outbound)",
+                "old_status": "degraded_performance",
+                "new_status": "degraded_performance"
               }
             ],
             "deliver_notifications": true,
@@ -6387,39 +6386,19 @@
             "tweet_id": null
           },
           {
-            "id": "hxdyh58t2zwn",
-            "status": "scheduled",
-            "body": "As a reminder, the previously issued Single-Sign-On (SSO) certificate for 2025/2026 will expire one week from now, on December 1, 2026. \n\nZoom recommends that customers who do not utilize an IDP that supports dynamic metadata refresh manually update their certificate to the new certificate (with an expiration date of May 27, 2027) before December 1, 2026.\n\nPlease refer to our documentation on this topic, which includes instructions on how to update manually: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067680 .\n\nIf you are having difficulty rotating the certificate, please contact Zoom Support.",
-            "incident_id": "cgztynnc34tf",
-            "created_at": "2026-11-24T00:20:50.049-08:00",
-            "updated_at": "2026-11-24T00:20:50.049-08:00",
-            "display_at": "2026-11-24T00:20:50.049-08:00",
+            "id": "v8zb7gjb33jy",
+            "status": "identified",
+            "body": "We have successfully identified the root cause affecting Zoom Phone Outbound Calls for a Subset of Users in China.\n\nOur team is actively working with our underlying carrier on a resolution, we will keep you informed with timely updates as progress is made. \n\nThank you for your patience.",
+            "incident_id": "61klsh4c16ts",
+            "created_at": "2026-12-01T04:45:29.745-08:00",
+            "updated_at": "2026-12-01T04:45:29.745-08:00",
+            "display_at": "2026-12-01T04:45:29.745-08:00",
             "affected_components": [
               {
-                "code": "8gftm750nwzm",
-                "name": "Zoom Website - Web Portal",
+                "code": "jsk0584rpghr",
+                "name": "Zoom Phone - APAC - Calling (Inbound/Outbound)",
                 "old_status": "operational",
-                "new_status": "operational"
-              }
-            ],
-            "deliver_notifications": true,
-            "custom_tweet": null,
-            "tweet_id": null
-          },
-          {
-            "id": "fjndq1w49n80",
-            "status": "scheduled",
-            "body": "Zoom will be making the new Service Provider certificate available on November 9, 2026, ahead of the expiration of the previously issued 2025/2026 certificate on Tuesday, December 1, 2026. \n\nNo action is required for customers using an identity provider (IDP) or configuration that supports dynamic metadata refresh, as your IDP will automatically download the latest Zoom certificate and rotate it into your account’s configuration starting Monday, November 9, 2026.\n\nIf automatic update is disabled or your IDP does not support automatic certificate rotation, your organization will need to manually rotate the certificate by December 1, 2026. If the certificate has not been rotated by then, your organization will be unable to utilize SSO services until the certificate has been updated. \n\nFor more information on rotating the SSO certificate, please see: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067680 .\n\nNote: If the SP Certificate box is not on your SSO configuration page, no action is required to rotate to the new certificate.",
-            "incident_id": "cgztynnc34tf",
-            "created_at": "2026-11-09T18:41:37.312-08:00",
-            "updated_at": "2026-11-09T18:41:37.312-08:00",
-            "display_at": "2026-11-09T18:41:37.312-08:00",
-            "affected_components": [
-              {
-                "code": "8gftm750nwzm",
-                "name": "Zoom Website - Web Portal",
-                "old_status": "operational",
-                "new_status": "operational"
+                "new_status": "degraded_performance"
               }
             ],
             "deliver_notifications": true,
@@ -6429,24 +6408,25 @@
         ],
         "components": [
           {
-            "id": "8gftm750nwzm",
-            "name": "Web Portal",
-            "status": "operational",
-            "created_at": "2020-03-17T15:28:43.573-07:00",
-            "updated_at": "2026-06-24T23:44:32.512-07:00",
-            "position": 4,
+            "id": "jsk0584rpghr",
+            "name": "Calling (Inbound/Outbound)",
+            "status": "degraded_performance",
+            "created_at": "2022-05-03T10:46:24.019-07:00",
+            "updated_at": "2026-12-01T04:45:29.674-08:00",
+            "position": 2,
             "description": null,
             "showcase": false,
-            "start_date": null,
-            "group_id": "1ndlrnp6r9js",
+            "start_date": "2022-05-03",
+            "group_id": "k4ymzkwr5c5f",
             "page_id": "14qjgk812kgk",
             "group": false,
             "only_show_if_degraded": false
           }
         ],
-        "scheduled_for": "2026-12-01T23:59:00.000-08:00",
-        "scheduled_until": "2026-12-02T00:00:00.000-08:00"
-      },
+        "reminder_intervals": null
+      }
+    ],
+    "scheduled_maintenances": [
       {
         "id": "t5gdrhbtrqc3",
         "name": "Zoom Phone India Maintenance (Mumbai) : December 04, 2026",
@@ -6503,10 +6483,10 @@
       },
       {
         "id": "52m95sl6nbhv",
-        "name": "Update Slow/Prompt Version for Security Bulletin: December 08, 2026 (No Operational Impact)",
+        "name": "Scheduled Update to Slow and Prompted versions for Clients: December 08, 2026 (No Operational Impact)",
         "status": "scheduled",
         "created_at": "2026-11-30T16:57:55.120-08:00",
-        "updated_at": "2026-11-30T16:57:55.239-08:00",
+        "updated_at": "2026-12-01T12:52:29.849-08:00",
         "monitoring_at": null,
         "resolved_at": null,
         "impact": "maintenance",
@@ -6517,10 +6497,10 @@
           {
             "id": "r0blvb39r954",
             "status": "scheduled",
-            "body": "Zoom will be updating the Prompt versions for Zoom clients on 12/8/2026.  \n\nPrompted version updates:\n\nWindows: 7.2.5\n\nmacOS: 7.2.5\n\nLinux: 7.2.5\n\nAndroid: 7.2.5\n\nWindows (VDI): 6.6.19\n\nFor more information, such as specific versions, please refer to the Zoom Minimum, Prompted, and Slow/Fast Update Versions support article: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061900",
+            "body": "Zoom will be updating the Slow Prompt versions for Zoom clients on 12/8/2026.  \n\nPrompted version updates:\n\nWindows: 7.2.5\n\nmacOS: 7.2.5\n\nLinux: 7.2.5\n\nAndroid: 7.2.5\n\nWindows (VDI): 6.6.19\n\nFor more information, such as specific versions, please refer to the Zoom Minimum, Prompted, and Slow/Fast Update Versions support article: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061900",
             "incident_id": "52m95sl6nbhv",
             "created_at": "2026-11-30T16:57:55.234-08:00",
-            "updated_at": "2026-11-30T16:57:55.234-08:00",
+            "updated_at": "2026-12-01T12:52:29.843-08:00",
             "display_at": "2026-11-30T16:57:55.234-08:00",
             "affected_components": [
               {
@@ -6999,9 +6979,9 @@
       }
     ],
     "status": {
-      "indicator": "maintenance",
-      "description": "Service Under Maintenance"
+      "indicator": "minor",
+      "description": "Partially Degraded Service"
     },
-    "updated": "2026-12-01T11:57:27Z"
+    "updated": "2026-12-02T10:41:23Z"
   }
 }
