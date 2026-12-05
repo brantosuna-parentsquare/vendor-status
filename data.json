@@ -2,12 +2,12 @@
   "parentsquare": {
     "status": "ok",
     "latest_title": "ParentSquare Status - Incident History",
-    "updated": "2026-12-05T16:30:21Z"
+    "updated": "2026-12-05T22:50:15Z"
   },
   "slack": {
     "status": "ok",
-    "latest_title": "Incident: Some users unable to sign in",
-    "updated": "2026-12-05T16:30:21Z"
+    "latest_title": "Incident: Trouble adding multiple users to channels",
+    "updated": "2026-12-05T22:50:15Z"
   },
   "hubspot": {
     "page": {
@@ -15,7 +15,7 @@
       "name": "HubSpot",
       "url": "https://status.hubspot.com",
       "time_zone": "America/New_York",
-      "updated_at": "2026-12-05T11:01:25.539-05:00"
+      "updated_at": "2026-12-05T15:28:52.057-05:00"
     },
     "components": [
       {
@@ -190,7 +190,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-05T16:30:20Z"
+    "updated": "2026-12-05T22:50:13Z"
   },
   "asana": {
     "page": {
@@ -198,7 +198,7 @@
       "name": "Asana",
       "url": "https://status.asana.com",
       "time_zone": "Etc/UTC",
-      "updated_at": "2026-12-05T16:01:31.257Z"
+      "updated_at": "2026-12-05T20:28:59.176Z"
     },
     "components": [
       {
@@ -853,7 +853,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-05T16:30:20Z"
+    "updated": "2026-12-05T22:50:13Z"
   },
   "zoom": {
     "page": {
@@ -861,7 +861,7 @@
       "name": "Zoom",
       "url": "https://www.zoomstatus.com",
       "time_zone": "America/Los_Angeles",
-      "updated_at": "2026-12-05T08:01:30.240-08:00"
+      "updated_at": "2026-12-05T12:28:58.949-08:00"
     },
     "components": [
       {
@@ -6971,6 +6971,6 @@
       "indicator": "maintenance",
       "description": "Service Under Maintenance"
     },
-    "updated": "2026-12-05T16:30:20Z"
+    "updated": "2026-12-05T22:50:13Z"
   }
 }
