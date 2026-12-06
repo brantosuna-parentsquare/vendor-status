@@ -2,12 +2,12 @@
   "parentsquare": {
     "status": "ok",
     "latest_title": "ParentSquare Status - Incident History",
-    "updated": "2026-12-06T12:40:53Z"
+    "updated": "2026-12-06T20:58:21Z"
   },
   "slack": {
     "status": "ok",
-    "latest_title": "Incident: Trouble adding multiple users to channels",
-    "updated": "2026-12-06T12:40:53Z"
+    "latest_title": "Incident: Trouble with Gmail add-on Integration",
+    "updated": "2026-12-06T20:58:21Z"
   },
   "hubspot": {
     "page": {
@@ -15,7 +15,7 @@
       "name": "HubSpot",
       "url": "https://status.hubspot.com",
       "time_zone": "America/New_York",
-      "updated_at": "2026-12-06T06:19:15.844-05:00"
+      "updated_at": "2026-12-06T15:14:13.107-05:00"
     },
     "components": [
       {
@@ -190,7 +190,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-06T12:40:52Z"
+    "updated": "2026-12-06T20:58:20Z"
   },
   "asana": {
     "page": {
@@ -198,7 +198,7 @@
       "name": "Asana",
       "url": "https://status.asana.com",
       "time_zone": "Etc/UTC",
-      "updated_at": "2026-12-06T11:19:22.362Z"
+      "updated_at": "2026-12-06T20:47:57.766Z"
     },
     "components": [
       {
@@ -853,7 +853,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-06T12:40:52Z"
+    "updated": "2026-12-06T20:58:20Z"
   },
   "zoom": {
     "page": {
@@ -861,7 +861,7 @@
       "name": "Zoom",
       "url": "https://www.zoomstatus.com",
       "time_zone": "America/Los_Angeles",
-      "updated_at": "2026-12-06T04:04:14.348-08:00"
+      "updated_at": "2026-12-06T12:47:56.669-08:00"
     },
     "components": [
       {
@@ -6817,7 +6817,7 @@
         "name": "Zoom Phone India Maintenance (Mumbai) : December 04, 2026",
         "status": "in_progress",
         "created_at": "2026-11-01T21:28:56.535-08:00",
-        "updated_at": "2026-12-04T04:00:08.633-08:00",
+        "updated_at": "2026-12-06T07:52:43.244-08:00",
         "monitoring_at": null,
         "resolved_at": null,
         "impact": "maintenance",
@@ -6884,7 +6884,7 @@
           }
         ],
         "scheduled_for": "2026-12-04T04:00:00.000-08:00",
-        "scheduled_until": "2026-12-06T10:00:00.000-08:00"
+        "scheduled_until": "2026-12-07T10:00:00.000-08:00"
       },
       {
         "id": "n10fslrsj1np",
@@ -6971,6 +6971,6 @@
       "indicator": "maintenance",
       "description": "Service Under Maintenance"
     },
-    "updated": "2026-12-06T12:40:52Z"
+    "updated": "2026-12-06T20:58:20Z"
   }
 }
