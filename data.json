@@ -2,12 +2,12 @@
   "parentsquare": {
     "status": "ok",
     "latest_title": "ParentSquare Status - Incident History",
-    "updated": "2026-12-08T01:50:15Z"
+    "updated": "2026-12-08T13:01:03Z"
   },
   "slack": {
     "status": "ok",
     "latest_title": "Incident: Child windows displaying content at half height",
-    "updated": "2026-12-08T01:50:15Z"
+    "updated": "2026-12-08T13:01:03Z"
   },
   "hubspot": {
     "page": {
@@ -15,7 +15,7 @@
       "name": "HubSpot",
       "url": "https://status.hubspot.com",
       "time_zone": "America/New_York",
-      "updated_at": "2026-12-07T20:13:07.919-05:00"
+      "updated_at": "2026-12-08T07:51:49.661-05:00"
     },
     "components": [
       {
@@ -23,7 +23,7 @@
         "name": "CRM",
         "status": "operational",
         "created_at": "2019-11-06T11:21:24.567-05:00",
-        "updated_at": "2026-10-23T14:55:12.374-04:00",
+        "updated_at": "2026-12-08T07:51:49.597-05:00",
         "position": 1,
         "description": "Loading and processing of HubSpot CRM objects like contacts, companies, deals, and tasks",
         "showcase": false,
@@ -318,7 +318,7 @@
       "indicator": "minor",
       "description": "Minor Service Outage"
     },
-    "updated": "2026-12-08T01:50:15Z"
+    "updated": "2026-12-08T13:01:02Z"
   },
   "asana": {
     "page": {
@@ -326,7 +326,7 @@
       "name": "Asana",
       "url": "https://status.asana.com",
       "time_zone": "Etc/UTC",
-      "updated_at": "2026-12-08T01:13:39.533Z"
+      "updated_at": "2026-12-08T07:32:24.992Z"
     },
     "components": [
       {
@@ -981,7 +981,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-08T01:50:15Z"
+    "updated": "2026-12-08T13:01:02Z"
   },
   "zoom": {
     "page": {
@@ -989,7 +989,7 @@
       "name": "Zoom",
       "url": "https://www.zoomstatus.com",
       "time_zone": "America/Los_Angeles",
-      "updated_at": "2026-12-07T17:13:37.595-08:00"
+      "updated_at": "2026-12-07T23:32:24.091-08:00"
     },
     "components": [
       {
@@ -7025,6 +7025,6 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-08T01:50:15Z"
+    "updated": "2026-12-08T13:01:02Z"
   }
 }
