@@ -2,12 +2,12 @@
   "parentsquare": {
     "status": "ok",
     "latest_title": "ParentSquare Status - Incident History",
-    "updated": "2026-12-08T13:01:03Z"
+    "updated": "2026-12-09T00:03:12Z"
   },
   "slack": {
     "status": "ok",
-    "latest_title": "Incident: Child windows displaying content at half height",
-    "updated": "2026-12-08T13:01:03Z"
+    "latest_title": "Incident: Slack Messaging issue",
+    "updated": "2026-12-09T00:03:12Z"
   },
   "hubspot": {
     "page": {
@@ -15,7 +15,7 @@
       "name": "HubSpot",
       "url": "https://status.hubspot.com",
       "time_zone": "America/New_York",
-      "updated_at": "2026-12-08T07:51:49.661-05:00"
+      "updated_at": "2026-12-08T18:09:40.821-05:00"
     },
     "components": [
       {
@@ -318,7 +318,7 @@
       "indicator": "minor",
       "description": "Minor Service Outage"
     },
-    "updated": "2026-12-08T13:01:02Z"
+    "updated": "2026-12-09T00:03:11Z"
   },
   "asana": {
     "page": {
@@ -326,7 +326,7 @@
       "name": "Asana",
       "url": "https://status.asana.com",
       "time_zone": "Etc/UTC",
-      "updated_at": "2026-12-08T07:32:24.992Z"
+      "updated_at": "2026-12-08T23:09:45.207Z"
     },
     "components": [
       {
@@ -981,7 +981,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-08T13:01:02Z"
+    "updated": "2026-12-09T00:03:11Z"
   },
   "zoom": {
     "page": {
@@ -989,7 +989,7 @@
       "name": "Zoom",
       "url": "https://www.zoomstatus.com",
       "time_zone": "America/Los_Angeles",
-      "updated_at": "2026-12-07T23:32:24.091-08:00"
+      "updated_at": "2026-12-08T15:09:44.830-08:00"
     },
     "components": [
       {
@@ -7025,6 +7025,6 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-08T13:01:02Z"
+    "updated": "2026-12-09T00:03:11Z"
   }
 }
