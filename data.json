@@ -2,12 +2,12 @@
   "parentsquare": {
     "status": "ok",
     "latest_title": "ParentSquare Status - Incident History",
-    "updated": "2026-12-09T00:03:12Z"
+    "updated": "2026-12-09T11:12:33Z"
   },
   "slack": {
     "status": "ok",
     "latest_title": "Incident: Slack Messaging issue",
-    "updated": "2026-12-09T00:03:12Z"
+    "updated": "2026-12-09T11:12:33Z"
   },
   "hubspot": {
     "page": {
@@ -15,7 +15,7 @@
       "name": "HubSpot",
       "url": "https://status.hubspot.com",
       "time_zone": "America/New_York",
-      "updated_at": "2026-12-08T18:09:40.821-05:00"
+      "updated_at": "2026-12-09T04:59:05.689-05:00"
     },
     "components": [
       {
@@ -318,7 +318,7 @@
       "indicator": "minor",
       "description": "Minor Service Outage"
     },
-    "updated": "2026-12-09T00:03:11Z"
+    "updated": "2026-12-09T11:12:15Z"
   },
   "asana": {
     "page": {
@@ -326,7 +326,7 @@
       "name": "Asana",
       "url": "https://status.asana.com",
       "time_zone": "Etc/UTC",
-      "updated_at": "2026-12-08T23:09:45.207Z"
+      "updated_at": "2026-12-09T09:59:09.554Z"
     },
     "components": [
       {
@@ -981,7 +981,7 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-09T00:03:11Z"
+    "updated": "2026-12-09T11:12:15Z"
   },
   "zoom": {
     "page": {
@@ -989,7 +989,7 @@
       "name": "Zoom",
       "url": "https://www.zoomstatus.com",
       "time_zone": "America/Los_Angeles",
-      "updated_at": "2026-12-08T15:09:44.830-08:00"
+      "updated_at": "2026-12-09T01:59:09.135-08:00"
     },
     "components": [
       {
@@ -6482,60 +6482,6 @@
     "incidents": [],
     "scheduled_maintenances": [
       {
-        "id": "52m95sl6nbhv",
-        "name": "Scheduled Update to Slow and Prompted versions for Clients: December 08, 2026 (No Operational Impact)",
-        "status": "scheduled",
-        "created_at": "2026-11-30T16:57:55.120-08:00",
-        "updated_at": "2026-12-01T12:52:29.849-08:00",
-        "monitoring_at": null,
-        "resolved_at": null,
-        "impact": "maintenance",
-        "shortlink": "https://stspg.io/mfthbb1h3nth",
-        "started_at": "2026-11-30T16:57:55.110-08:00",
-        "page_id": "14qjgk812kgk",
-        "incident_updates": [
-          {
-            "id": "r0blvb39r954",
-            "status": "scheduled",
-            "body": "Zoom will be updating the Slow Prompt versions for Zoom clients on 12/8/2026.  \n\nPrompted version updates:\n\nWindows: 7.2.5\n\nmacOS: 7.2.5\n\nLinux: 7.2.5\n\nAndroid: 7.2.5\n\nWindows (VDI): 6.6.19\n\nFor more information, such as specific versions, please refer to the Zoom Minimum, Prompted, and Slow/Fast Update Versions support article: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061900",
-            "incident_id": "52m95sl6nbhv",
-            "created_at": "2026-11-30T16:57:55.234-08:00",
-            "updated_at": "2026-12-01T12:52:29.843-08:00",
-            "display_at": "2026-11-30T16:57:55.234-08:00",
-            "affected_components": [
-              {
-                "code": "9skbqhkvk721",
-                "name": "Zoom Website - Download Center & Clients",
-                "old_status": "operational",
-                "new_status": "operational"
-              }
-            ],
-            "deliver_notifications": true,
-            "custom_tweet": null,
-            "tweet_id": null
-          }
-        ],
-        "components": [
-          {
-            "id": "9skbqhkvk721",
-            "name": "Download Center & Clients",
-            "status": "operational",
-            "created_at": "2018-05-17T11:29:26.349-07:00",
-            "updated_at": "2026-09-27T21:00:07.446-07:00",
-            "position": 2,
-            "description": null,
-            "showcase": false,
-            "start_date": null,
-            "group_id": "1ndlrnp6r9js",
-            "page_id": "14qjgk812kgk",
-            "group": false,
-            "only_show_if_degraded": false
-          }
-        ],
-        "scheduled_for": "2026-12-08T18:00:00.000-08:00",
-        "scheduled_until": "2026-12-08T21:00:00.000-08:00"
-      },
-      {
         "id": "ywdylq9cmymt",
         "name": "Zoom Support Maintenance: December 11, 2026",
         "status": "scheduled",
@@ -6609,6 +6555,81 @@
         ],
         "scheduled_for": "2026-12-11T16:00:00.000-08:00",
         "scheduled_until": "2026-12-11T20:30:00.000-08:00"
+      },
+      {
+        "id": "dxyqts5v1lxz",
+        "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
+        "status": "scheduled",
+        "created_at": "2026-12-09T01:19:57.813-08:00",
+        "updated_at": "2026-12-09T01:19:57.957-08:00",
+        "monitoring_at": null,
+        "resolved_at": null,
+        "impact": "maintenance",
+        "shortlink": "https://stspg.io/1rk89h7m2rq9",
+        "started_at": "2026-12-09T01:19:57.794-08:00",
+        "page_id": "14qjgk812kgk",
+        "incident_updates": [
+          {
+            "id": "lhp3d3ym8lyd",
+            "status": "scheduled",
+            "body": "We will be performing a scheduled maintenance for a upgrade related to our file services. This update covers multiple file-related components and is aimed at improving overall stability, scalability, and feature support.\n\nNo operational impact is expected.",
+            "incident_id": "dxyqts5v1lxz",
+            "created_at": "2026-12-09T01:19:57.953-08:00",
+            "updated_at": "2026-12-09T01:19:57.953-08:00",
+            "display_at": "2026-12-09T01:19:57.953-08:00",
+            "affected_components": [
+              {
+                "code": "3z7b6jks10hm",
+                "name": "Zoom Meetings - Zoom Meetings",
+                "old_status": "operational",
+                "new_status": "operational"
+              },
+              {
+                "code": "t2jk6yrqbp4j",
+                "name": "Zoom Chat - Zoom Chat",
+                "old_status": "operational",
+                "new_status": "operational"
+              }
+            ],
+            "deliver_notifications": true,
+            "custom_tweet": null,
+            "tweet_id": null
+          }
+        ],
+        "components": [
+          {
+            "id": "3z7b6jks10hm",
+            "name": "Zoom Meetings",
+            "status": "operational",
+            "created_at": "2015-01-26T15:04:39.101-08:00",
+            "updated_at": "2026-12-05T04:00:11.056-08:00",
+            "position": 1,
+            "description": "Access to meetings",
+            "showcase": false,
+            "start_date": null,
+            "group_id": "6np407v7v25g",
+            "page_id": "14qjgk812kgk",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "t2jk6yrqbp4j",
+            "name": "Zoom Chat",
+            "status": "operational",
+            "created_at": "2015-01-26T15:08:19.770-08:00",
+            "updated_at": "2026-10-23T09:24:27.620-07:00",
+            "position": 1,
+            "description": "Access to Group Chats",
+            "showcase": false,
+            "start_date": null,
+            "group_id": "6zvc1tw9rpfm",
+            "page_id": "14qjgk812kgk",
+            "group": false,
+            "only_show_if_degraded": false
+          }
+        ],
+        "scheduled_for": "2026-12-11T18:00:00.000-08:00",
+        "scheduled_until": "2026-12-20T23:00:00.000-08:00"
       },
       {
         "id": "7lv13qjh9jsp",
@@ -7025,6 +7046,6 @@
       "indicator": "none",
       "description": "All Systems Operational"
     },
-    "updated": "2026-12-09T00:03:11Z"
+    "updated": "2026-12-09T11:12:15Z"
   }
 }
