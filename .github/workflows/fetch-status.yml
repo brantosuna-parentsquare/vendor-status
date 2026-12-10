@@ -31,9 +31,10 @@ jobs:
             fi
           }
 
-          # 1. Atlassian Statuspage vendors. Keep only what the dashboard uses:
-          #    non-operational components, open incidents and in-progress maintenance.
-          statuspage() {
+          # Each reader writes <key>.json for one vendor.
+          # 1. Atlassian Statuspage: keep only what the dashboard uses
+          #    (non-operational components, open incidents, in-progress maintenance).
+          read_statuspage() {
             fetch_json "$1/api/v2/summary.json" "$2.raw"
             jq --arg now "$NOW" '
               if .error then . + {updated: $now} else {
@@ -45,46 +46,46 @@ jobs:
                 updated: $now
               } end' "$2.raw" > "$2"
           }
-          statuspage "https://status.parentsquare.com" parentsquare.json
-          statuspage "https://status.hubspot.com" hubspot.json
-          statuspage "https://status.asana.com" asana.json
-          statuspage "https://www.zoomstatus.com" zoom.json
-          statuspage "https://www.cloudflarestatus.com" cloudflare.json
 
           # 2. Slack status API
-          fetch_json "https://slack-status.com/api/v2.0.0/current" slack.raw
-          jq --arg now "$NOW" '. + {updated: $now}' slack.raw > slack.json
+          read_slack() {
+            fetch_json "$1" "$2.raw"
+            jq --arg now "$NOW" '. + {updated: $now}' "$2.raw" > "$2"
+          }
 
           # 3. Google Cloud: open incidents plus anything from the last 7 days
-          fetch_json "https://status.cloud.google.com/incidents.json" gcp.raw
-          jq --arg now "$NOW" --arg since "$WEEK_AGO" '
-            if type == "object" and .error then . + {updated: $now} else {
-              incidents: [.[] | select(.end == null or .end == "" or .begin >= $since) | {
-                id, external_desc, begin, end, severity, status_impact, uri,
-                most_recent_update: {status: .most_recent_update.status},
-                affected_products: [(.affected_products // [])[] | .title]
-              }],
-              updated: $now
-            } end' gcp.raw > gcp.json
+          read_gcp() {
+            fetch_json "$1" "$2.raw"
+            jq --arg now "$NOW" --arg since "$WEEK_AGO" '
+              if type == "object" and .error then . + {updated: $now} else {
+                incidents: [.[] | select(.end == null or .end == "" or .begin >= $since) | {
+                  id, external_desc, begin, end, severity, status_impact, uri,
+                  most_recent_update: {status: .most_recent_update.status},
+                  affected_products: [(.affected_products // [])[] | .title]
+                }],
+                updated: $now
+              } end' "$2.raw" > "$2"
+          }
 
-          # 4. Final Assembly
-          jq -n \
-            --slurpfile ps parentsquare.json \
-            --slurpfile slack slack.json \
-            --slurpfile hubspot hubspot.json \
-            --slurpfile asana asana.json \
-            --slurpfile zoom zoom.json \
-            --slurpfile cloudflare cloudflare.json \
-            --slurpfile gcp gcp.json \
-            '{
-              parentsquare: $ps[0],
-              slack: $slack[0],
-              hubspot: $hubspot[0],
-              asana: $asana[0],
-              zoom: $zoom[0],
-              cloudflare: $cloudflare[0],
-              gcp: $gcp[0]
-            }' > data.json
+          # Fetch every vendor in vendors.json and assemble data.json
+          echo '{}' > data.new.json
+          jq -c '.[]' vendors.json | while read -r vendor; do
+            KEY=$(jq -r '.key' <<< "$vendor")
+            TYPE=$(jq -r '.type' <<< "$vendor")
+            URL=$(jq -r '.url' <<< "$vendor")
+            API=$(jq -r '.api // .url' <<< "$vendor")
+            echo "Fetching $KEY ($TYPE)"
+            case "$TYPE" in
+              statuspage) read_statuspage "$URL" "$KEY.json" ;;
+              slack)      read_slack "$API" "$KEY.json" ;;
+              gcp)        read_gcp "$API" "$KEY.json" ;;
+              *)          echo "::warning::Unknown vendor type '$TYPE' for $KEY"
+                          jq -n --arg now "$NOW" '{error: "unknown vendor type", updated: $now}' > "$KEY.json" ;;
+            esac
+            jq --arg k "$KEY" --slurpfile v "$KEY.json" '. + {($k): $v[0]}' data.new.json > data.tmp.json
+            mv data.tmp.json data.new.json
+          done
+          mv data.new.json data.json
 
       - name: Commit and Push
         env:
