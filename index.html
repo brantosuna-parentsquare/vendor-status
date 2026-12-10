@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PSQ Vendor Health Dashboard</title>
-    <link rel="icon" type="image/x-icon" href="https://www.parentsquare.com/favicon.ico">
+    <link id="favicon" rel="icon" type="image/x-icon" href="https://www.parentsquare.com/favicon.ico">
     <link rel="apple-touch-icon" href="https://www.parentsquare.com/apple-touch-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .loading-spin { animation: spin 1s linear infinite; }
+        @keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); } }
+        .pulse-red { animation: pulse-red 1.6s ease-in-out infinite; }
         #debug-log { display: none; }
         #debug-log.active { display: block; }
         /* Custom Scrollbar for the History Box */
@@ -28,54 +30,39 @@
         }
     </style>
 </head>
-    
+
 <body class="bg-slate-950 text-slate-100 p-6 md:p-12">
 
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto">
         <header class="flex flex-wrap gap-4 justify-between items-center mb-8 border-b border-slate-800 pb-6">
             <div>
                 <h1 class="text-4xl font-black tracking-tight text-white uppercase italic">System Health</h1>
-                <p class="text-slate-400 mt-1">Automated Monitor of PSQ and Various Other Vender Status Pages </p>
+                <p class="text-slate-400 mt-1">Automated monitor of PSQ and other vendor status pages</p>
             </div>
             <div class="flex flex-col items-end">
-                <button onclick="fetchAllData()" id="refresh-btn" class="mb-2 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded-lg transition-all flex items-center gap-2 text-sm">
-                    <span id="refresh-icon" aria-hidden="true">🔄</span> Sync Data
-                </button>
+                <div class="flex gap-2 mb-2">
+                    <button onclick="toggleAlerts()" id="alerts-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-4 rounded-lg transition-all text-sm" title="Desktop notifications when a vendor's status changes">🔕 Alerts off</button>
+                    <button onclick="fetchAllData()" id="refresh-btn" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded-lg transition-all flex items-center gap-2 text-sm">
+                        <span id="refresh-icon" aria-hidden="true">🔄</span> Sync Data
+                    </button>
+                </div>
                 <div id="last-update" class="text-xs font-mono text-slate-400 tracking-tight" aria-live="polite">Initializing...</div>
             </div>
         </header>
 
         <div id="overall-banner" class="mb-6" role="status" aria-live="polite"></div>
 
-        <div id="status-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12"></div>
+        <div id="status-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <section class="md:col-span-2">
-                <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest flex justify-between items-center">
-                    <span>Incident History <span class="normal-case font-medium tracking-normal text-slate-500">· last 7 days</span></span>
-                    <button onclick="toggleDebug()" class="text-xs text-slate-500 hover:text-slate-300 underline lowercase decoration-dotted">Toggle Log</button>
-                </h2>
-                <div id="history-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[400px] custom-scrollbar"></div>
-            </section>
-
-            <aside>
-                <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest">Resources</h2>
-                <div class="space-y-3">
-                    <a href="https://status.cloud.google.com/" target="_blank" class="block p-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-blue-500/50 transition-colors">
-                        <span class="font-bold text-slate-300">Google Cloud</span>
-                        <p class="text-xs text-slate-400 mt-1 uppercase">External Reference ↗</p>
-                    </a>
-                    <a href="https://health.aws.amazon.com/" target="_blank" class="block p-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-amber-500/50 transition-colors">
-                        <span class="font-bold text-slate-300">AWS Health</span>
-                        <p class="text-xs text-slate-400 mt-1 uppercase">External Reference ↗</p>
-                    </a>
-                    <a href="https://www.cloudflarestatus.com/" target="_blank" class="block p-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-orange-500/50 transition-colors">
-                        <span class="font-bold text-slate-300">Cloudflare</span>
-                        <p class="text-xs text-slate-400 mt-1 uppercase">External Reference ↗</p>
-                    </a>
-                </div>
-            </aside>
-        </div>
+        <section>
+            <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest flex justify-between items-center">
+                <span>Incident History <span class="normal-case font-medium tracking-normal text-slate-500">· last 7 days</span></span>
+            </h2>
+            <div id="history-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
+            <p class="mt-4 text-xs text-slate-400">
+                Also see: <a href="https://health.aws.amazon.com/health/status" target="_blank" rel="noopener noreferrer" class="text-slate-300 underline decoration-dotted hover:text-white">AWS Health Dashboard ↗</a>
+            </p>
+        </section>
 
         <div id="debug-log" class="mt-12">
             <h2 class="text-xs font-mono text-rose-500 mb-2">RAW_JSON_OUTPUT:</h2>
@@ -84,20 +71,26 @@
     </div>
 
     <script>
-        // Statuspage vendors are fetched live from the browser (their API allows cross-origin reads).
-        // data.json, written by the GitHub Action, is the fallback and the only source for Slack.
+        // Vendors are fetched live from the browser. data.json, written by the GitHub Action,
+        // is the per-vendor fallback when a live call fails (e.g. a vendor blocks cross-origin reads).
+        //   statuspage: Atlassian Statuspage API. components:false ignores per-component states
+        //               (Cloudflare lists hundreds of data centers, some always in maintenance).
         const vendors = [
             { name: "ParentSquare", key: "parentsquare", type: "statuspage", url: "https://status.parentsquare.com" },
-            { name: "Slack", key: "slack", type: "rss", url: "https://status.slack.com" },
+            { name: "Slack", key: "slack", type: "slack", url: "https://slack-status.com", api: "https://slack-status.com/api/v2.0.0/current" },
             { name: "HubSpot", key: "hubspot", type: "statuspage", url: "https://status.hubspot.com" },
             { name: "Asana", key: "asana", type: "statuspage", url: "https://status.asana.com" },
-            { name: "Zoom", key: "zoom", type: "statuspage", url: "https://www.zoomstatus.com" }
+            { name: "Zoom", key: "zoom", type: "statuspage", url: "https://www.zoomstatus.com" },
+            { name: "Cloudflare", key: "cloudflare", type: "statuspage", url: "https://www.cloudflarestatus.com", components: false },
+            { name: "Google Cloud", key: "gcp", type: "gcp", url: "https://status.cloud.google.com", api: "https://status.cloud.google.com/incidents.json" }
         ];
 
         const HISTORY_DAYS = 7;
         const FETCH_TIMEOUT_MS = 8000;
+        const STALE_AFTER_MIN = 30;     // cached data older than this is flagged
+        const MAX_COMPONENTS_SHOWN = 3;
 
-        // Statuspage component states, ranked by severity
+        // Severity ranks: -1 fetch error, 0 operational, 1 maintenance/notice, 2 minor, 3 partial, 4 major
         const COMPONENT_STATUS = {
             under_maintenance:    { rank: 1, label: "Under Maintenance" },
             degraded_performance: { rank: 2, label: "Degraded Performance" },
@@ -105,6 +98,16 @@
             major_outage:         { rank: 4, label: "Major Outage" }
         };
         const INDICATOR_RANK = { none: 0, maintenance: 1, minor: 2, major: 3, critical: 4 };
+        const SLACK_TYPE = {
+            notice:   { rank: 1, label: "Notice" },
+            incident: { rank: 2, label: "Incident" },
+            outage:   { rank: 4, label: "Outage" }
+        };
+        const GCP_IMPACT = {
+            SERVICE_INFORMATION: { rank: 0, label: "Operational" },   // advisories only; shown in history
+            SERVICE_DISRUPTION:  { rank: 3, label: "Service Disruption" },
+            SERVICE_OUTAGE:      { rank: 4, label: "Service Outage" }
+        };
 
         // Incident status badges
         const INCIDENT_BADGE = {
@@ -112,32 +115,32 @@
             identified:    { label: "Identified",    cls: "bg-amber-500/15 text-amber-300 border-amber-500/40" },
             monitoring:    { label: "Monitoring",    cls: "bg-blue-500/15 text-blue-300 border-blue-500/40" },
             active:        { label: "Active",        cls: "bg-amber-500/15 text-amber-300 border-amber-500/40" },
+            advisory:      { label: "Advisory",      cls: "bg-blue-500/15 text-blue-300 border-blue-500/40" },
             resolved:      { label: "Resolved",      cls: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" },
             postmortem:    { label: "Postmortem",    cls: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" }
         };
+        const RESOLVED_STATUSES = ["resolved", "postmortem", "completed"];
 
         let lastResults = null;
+        let previousRanks = null;   // for desktop alerts: vendor key -> rank at the previous sync
+
+        // ---------- helpers ----------
 
         function escapeHtml(str) {
             return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
-        function worstComponentStatus(components) {
-            let worst = null;
-            (components || []).forEach(c => {
-                const s = COMPONENT_STATUS[c.status];
-                if (s && (!worst || s.rank > worst.rank)) worst = s;
-            });
-            return worst;
+        function minutesSince(iso) {
+            if (!iso) return Infinity;
+            const t = new Date(iso).getTime();
+            return isNaN(t) ? Infinity : (Date.now() - t) / 60000;
         }
 
         function timeAgo(iso) {
-            if (!iso) return "unknown";
-            const secs = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
-            if (isNaN(secs)) return "unknown";
-            if (secs < 60) return "just now";
-            const mins = Math.round(secs / 60);
-            if (mins < 60) return `${mins}m ago`;
+            const mins = minutesSince(iso);
+            if (!isFinite(mins)) return "unknown";
+            if (mins < 1) return "just now";
+            if (mins < 60) return `${Math.round(mins)}m ago`;
             const hrs = Math.round(mins / 60);
             if (hrs < 48) return `${hrs}h ago`;
             return `${Math.round(hrs / 24)}d ago`;
@@ -148,6 +151,10 @@
             if (isNaN(d)) return "";
             return d.toLocaleDateString([], { month: "short", day: "numeric" }) + " " +
                    d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        }
+
+        function withinHistory(iso) {
+            return minutesSince(iso) <= HISTORY_DAYS * 24 * 60;
         }
 
         async function fetchJSON(url) {
@@ -167,37 +174,48 @@
             if (log) log.classList.toggle('active');
         }
 
-        // Turn a Statuspage summary (+ optional recent incidents list) into a dashboard result
+        function baseResult(v, updated, source) {
+            return { key: v.key, name: v.name, url: v.url, status: "Unknown", color: "slate", rank: -1,
+                     affected: [], incidents: [], updated: updated || null, source };
+        }
+
+        function setSeverity(result, rank, label) {
+            Object.assign(result, {
+                rank,
+                status: label,
+                color: rank < 0 ? "slate" : rank === 0 ? "emerald" : rank === 1 ? "blue" : rank >= 4 ? "rose" : "amber"
+            });
+        }
+
+        // ---------- vendor evaluators ----------
+
         function evaluateStatuspage(v, data, recentIncidents, source) {
             const result = baseResult(v, data && data.updated, source);
-            const ind = data && data.status && data.status.indicator;
-            const worst = worstComponentStatus(data && data.components);
+            const ind = data && !data.error && data.status && data.status.indicator;
+            if (!ind) { setSeverity(result, -1, "Fetch Error"); return result; }
 
-            if (!ind) {
-                // The workflow writes {"status":{"description":"Error"}} when a fetch fails
-                Object.assign(result, { status: "Fetch Error", color: "slate", rank: -1 });
-                return result;
-            }
+            const useComponents = v.components !== false;
+            const nonOperational = useComponents ? (data.components || []).filter(c => COMPONENT_STATUS[c.status]) : [];
+            const worst = nonOperational.reduce((w, c) => {
+                const s = COMPONENT_STATUS[c.status];
+                return !w || s.rank > w.rank ? s : w;
+            }, null);
+
             if (ind === "none" && !worst) {
-                Object.assign(result, { status: "Operational", color: "emerald", rank: 0 });
+                setSeverity(result, 0, "Operational");
             } else {
                 // Prefer the specific component state (e.g. "Partial Outage");
                 // fall back to the page summary when the affected component is hidden.
                 const rank = Math.max(worst ? worst.rank : 0, INDICATOR_RANK[ind] || 0);
-                Object.assign(result, {
-                    status: worst ? worst.label : (data.status.description || "Issue Detected"),
-                    color: rank >= 4 ? "rose" : rank === 1 ? "blue" : "amber",
-                    rank
-                });
+                setSeverity(result, rank, worst ? worst.label : (data.status.description || "Issue Detected"));
             }
+            result.affected = nonOperational.filter(c => !c.group).map(c => c.name);
 
-            const cutoff = Date.now() - HISTORY_DAYS * 864e5;
             const byId = new Map();
             [...(data.incidents || []), ...(recentIncidents || [])].forEach(i => {
                 if (!i || !i.id || byId.has(i.id)) return;
-                const unresolved = !["resolved", "postmortem", "completed"].includes(i.status);
-                const when = new Date(i.started_at || i.created_at).getTime();
-                if (unresolved || when >= cutoff) byId.set(i.id, i);
+                const open = !RESOLVED_STATUSES.includes(i.status);
+                if (open || withinHistory(i.started_at || i.created_at)) byId.set(i.id, i);
             });
             result.incidents = [...byId.values()].map(i => ({
                 title: i.name,
@@ -209,44 +227,91 @@
             return result;
         }
 
-        function evaluateRss(v, data) {
-            const result = baseResult(v, data && data.updated, "cached");
-            if (!data) return result;
-            if (data.status === "ok") {
-                Object.assign(result, { status: "Operational", color: "emerald", rank: 0 });
-            } else if (data.status === "incident") {
-                Object.assign(result, { status: "Issue Detected", color: "amber", rank: 2 });
+        function evaluateSlack(v, data, source) {
+            const result = baseResult(v, data && data.updated, source);
+            if (!data || data.error || !data.status) { setSeverity(result, -1, "Fetch Error"); return result; }
+
+            const active = (data.active_incidents || []).filter(i => i.status === "active");
+            if (data.status === "ok" || active.length === 0) {
+                setSeverity(result, 0, "Operational");
             } else {
-                Object.assign(result, { status: "Fetch Error", color: "slate", rank: -1 });
+                const worst = active.reduce((w, i) => {
+                    const t = SLACK_TYPE[i.type] || SLACK_TYPE.incident;
+                    return !w || t.rank > w.rank ? t : w;
+                }, null);
+                setSeverity(result, worst.rank, worst.label);
+                result.affected = [...new Set(active.flatMap(i => i.services || []))];
             }
-            // The RSS scrape only captures the latest title; show it while there is an active issue
-            if (data.status === "incident" && data.latest_title) {
-                result.incidents.push({ title: data.latest_title, time: data.updated, status: "active", vendor: v.name, url: v.url });
-            }
+            result.incidents = (data.active_incidents || []).map(i => ({
+                title: i.title,
+                time: i.date_created,
+                status: i.status === "active" ? (i.type === "notice" ? "advisory" : "active") : i.status,
+                vendor: v.name,
+                url: i.url || v.url
+            }));
             return result;
         }
 
-        function baseResult(v, updated, source) {
-            return { name: v.name, url: v.url, status: "Unknown", color: "slate", rank: -1, incidents: [], updated: updated || null, source };
+        function evaluateGcp(v, data, source) {
+            const result = baseResult(v, data && data.updated, source);
+            // Live data is the raw incidents array; cached data is { incidents: [...] }
+            const list = Array.isArray(data) ? data : (data && !data.error ? data.incidents : null);
+            if (!list) { setSeverity(result, -1, "Fetch Error"); return result; }
+
+            const open = list.filter(i => !i.end);
+            const worst = open.reduce((w, i) => {
+                const s = GCP_IMPACT[i.status_impact] || GCP_IMPACT.SERVICE_DISRUPTION;
+                return !w || s.rank > w.rank ? s : w;
+            }, null);
+            setSeverity(result, worst ? worst.rank : 0, worst ? worst.label : "Operational");
+            result.affected = [...new Set(open
+                .filter(i => (GCP_IMPACT[i.status_impact] || {}).rank !== 0)
+                .flatMap(i => (i.affected_products || []).map(p => typeof p === "string" ? p : p.title)))];
+
+            result.incidents = list
+                .filter(i => !i.end || withinHistory(i.begin))
+                .map(i => ({
+                    title: i.external_desc,
+                    time: i.begin,
+                    status: i.end ? "resolved" : (i.status_impact === "SERVICE_INFORMATION" ? "advisory" : "active"),
+                    vendor: v.name,
+                    url: i.uri ? `${v.url}/${String(i.uri).replace(/^\//, "")}` : v.url
+                }));
+            return result;
         }
 
         async function loadVendor(v, cached) {
-            if (v.type === "statuspage") {
-                const api = `${v.url}/api/v2`;
-                try {
+            const now = () => new Date().toISOString();
+            try {
+                if (v.type === "statuspage") {
                     const [summary, recent] = await Promise.all([
-                        fetchJSON(`${api}/summary.json`),
-                        fetchJSON(`${api}/incidents.json`).catch(() => null)
+                        fetchJSON(`${v.url}/api/v2/summary.json`),
+                        fetchJSON(`${v.url}/api/v2/incidents.json`).catch(() => null)
                     ]);
-                    summary.updated = new Date().toISOString();
+                    summary.updated = now();
                     return evaluateStatuspage(v, summary, recent && recent.incidents, "live");
-                } catch (err) {
-                    console.warn(`Live fetch failed for ${v.name}, using data.json`, err);
-                    return evaluateStatuspage(v, cached[v.key], null, "cached");
                 }
+                if (v.type === "slack") {
+                    const data = await fetchJSON(v.api);
+                    data.updated = now();
+                    return evaluateSlack(v, data, "live");
+                }
+                if (v.type === "gcp") {
+                    const data = await fetchJSON(v.api);
+                    const result = evaluateGcp(v, data, "live");
+                    result.updated = now();
+                    return result;
+                }
+            } catch (err) {
+                console.warn(`Live fetch failed for ${v.name}, using data.json`, err);
             }
-            return evaluateRss(v, cached[v.key]);
+            const c = cached[v.key];
+            if (v.type === "slack") return evaluateSlack(v, c, "cached");
+            if (v.type === "gcp") return evaluateGcp(v, c, "cached");
+            return evaluateStatuspage(v, c, null, "cached");
         }
+
+        // ---------- sync ----------
 
         async function fetchAllData() {
             const btn = document.getElementById('refresh-btn');
@@ -257,7 +322,7 @@
             if (icon) icon.classList.add('loading-spin');
 
             try {
-                // Cached data from the GitHub Action (fallback + Slack). A missing file isn't fatal.
+                // Cached data from the GitHub Action. A missing file isn't fatal.
                 let cached = {};
                 try {
                     cached = await fetchJSON('./data.json?t=' + Date.now());
@@ -270,6 +335,7 @@
                 const debugContent = document.getElementById('debug-content');
                 if (debugContent) debugContent.textContent = JSON.stringify(results, null, 2);
 
+                notifyChanges(results);
                 lastResults = results;
                 renderDashboard(results);
                 if (lastUpdateText) lastUpdateText.innerText = `Refreshed: ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
@@ -285,11 +351,75 @@
             }
         }
 
+        function isStale(r) {
+            return r.source !== "live" && !!r.updated && minutesSince(r.updated) > STALE_AFTER_MIN;
+        }
+
+        // ---------- browser tab + desktop alerts ----------
+
+        const DOT_COLORS = { emerald: "#10b981", blue: "#3b82f6", amber: "#f59e0b", rose: "#f43f5e", slate: "#64748b" };
+
+        function updateTab(results) {
+            const issues = results.filter(r => r.rank >= 2);
+            const worst = results.reduce((w, r) => (r.rank > w.rank ? r : w), results[0]);
+            document.title = issues.length
+                ? `⚠ ${issues.length} issue${issues.length > 1 ? "s" : ""} · Vendor Health`
+                : "✓ Vendor Health";
+            const color = DOT_COLORS[issues.length ? worst.color : "emerald"];
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="${color}"/></svg>`;
+            const link = document.getElementById('favicon');
+            if (link) { link.type = "image/svg+xml"; link.href = "data:image/svg+xml," + encodeURIComponent(svg); }
+        }
+
+        function alertsEnabled() {
+            return typeof Notification !== "undefined" && Notification.permission === "granted" &&
+                   localStorage.getItem("vendorAlerts") === "on";
+        }
+
+        function renderAlertsButton() {
+            const btn = document.getElementById('alerts-btn');
+            if (!btn) return;
+            if (typeof Notification === "undefined") { btn.style.display = "none"; return; }
+            btn.textContent = alertsEnabled() ? "🔔 Alerts on" : "🔕 Alerts off";
+        }
+
+        async function toggleAlerts() {
+            if (typeof Notification === "undefined") return;
+            if (alertsEnabled()) {
+                localStorage.setItem("vendorAlerts", "off");
+            } else {
+                const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+                if (perm === "granted") localStorage.setItem("vendorAlerts", "on");
+                else alert("Notifications are blocked for this site. Allow them in your browser's site settings to turn on alerts.");
+            }
+            renderAlertsButton();
+        }
+
+        // Notify when a vendor goes into trouble, gets worse, or recovers. Fetch errors are ignored.
+        function notifyChanges(results) {
+            const ranks = Object.fromEntries(results.map(r => [r.key, r.rank]));
+            if (previousRanks && alertsEnabled()) {
+                results.forEach(r => {
+                    const before = previousRanks[r.key];
+                    if (before === undefined || before < 0 || r.rank < 0 || before === r.rank) return;
+                    if (r.rank >= 2 && r.rank > before) {
+                        new Notification(`${r.name}: ${r.status}`, { body: r.affected.length ? `Affected: ${r.affected.join(", ")}` : "Status page reports an issue.", tag: r.key });
+                    } else if (before >= 2 && r.rank < 2) {
+                        new Notification(`${r.name} recovered`, { body: `Now: ${r.status}`, tag: r.key });
+                    }
+                });
+            }
+            previousRanks = ranks;
+        }
+
+        // ---------- rendering ----------
+
         function renderBanner(results) {
             const banner = document.getElementById('overall-banner');
             const issues = results.filter(r => r.rank >= 2);
             const maint = results.filter(r => r.rank === 1);
             const errors = results.filter(r => r.rank < 0);
+            const stale = results.filter(r => r.rank >= 0 && isStale(r));
             const worst = Math.max(...results.map(r => r.rank));
 
             let color, icon, text;
@@ -299,7 +429,7 @@
                 text = `${issues.length} vendor${issues.length > 1 ? "s" : ""} reporting issues: ${issues.map(r => r.name).join(", ")}`;
             } else if (maint.length) {
                 color = "blue"; icon = "🛠️";
-                text = `All systems operational · maintenance at ${maint.map(r => r.name).join(", ")}`;
+                text = `All systems operational · maintenance or notices at ${maint.map(r => r.name).join(", ")}`;
             } else if (errors.length === results.length) {
                 color = "slate"; icon = "❔";
                 text = "Vendor status could not be checked";
@@ -307,15 +437,63 @@
                 color = "emerald"; icon = "✅";
                 text = "All systems operational";
             }
-            const errorNote = errors.length && errors.length < results.length
-                ? `<span class="block sm:inline sm:ml-2 text-sm font-medium text-slate-400">· couldn't check ${escapeHtml(errors.map(r => r.name).join(", "))}</span>`
+            const notes = [];
+            if (errors.length && errors.length < results.length) notes.push(`couldn't check ${errors.map(r => r.name).join(", ")}`);
+            if (stale.length) notes.push(`showing old data for ${stale.map(r => r.name).join(", ")}`);
+            const noteHtml = notes.length
+                ? `<span class="block sm:inline sm:ml-2 text-sm font-medium text-slate-400">· ${escapeHtml(notes.join(" · "))}</span>`
                 : "";
 
             banner.innerHTML = `
                 <div class="flex items-center gap-3 p-4 rounded-2xl border bg-${color}-500/10 border-${color}-500/40">
                     <span class="text-xl" aria-hidden="true">${icon}</span>
-                    <p class="text-${color}-300 font-bold text-base">${escapeHtml(text)}${errorNote}</p>
+                    <p class="text-${color}-300 font-bold text-base">${escapeHtml(text)}${noteHtml}</p>
                 </div>`;
+        }
+
+        function renderTile(res) {
+            const shown = res.affected.slice(0, MAX_COMPONENTS_SHOWN);
+            const more = res.affected.length - shown.length;
+            const affectedHtml = res.rank >= 1 && shown.length ? `
+                <p class="mt-2 text-xs text-slate-300 leading-snug">
+                    <span class="text-slate-500">Affected:</span> ${escapeHtml(shown.join(", "))}${more > 0 ? ` <span class="text-slate-500">+${more} more</span>` : ""}
+                </p>` : "";
+            const stale = isStale(res);
+            const footer = !res.updated
+                ? "No data yet"
+                : stale
+                    ? `<span class="text-amber-400">⚠ Data ${timeAgo(res.updated).replace(" ago", "")} old · cached</span>`
+                    : `Updated ${timeAgo(res.updated)} · ${res.source === "live" ? "live" : "cached"}`;
+
+            return `
+                <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 border ${res.rank >= 2 ? `border-${res.color}-500/50` : 'border-slate-800'} p-5 rounded-2xl flex flex-col justify-between min-h-[130px] transition-all hover:border-slate-500 hover:bg-slate-800/50 group no-underline">
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-sm font-black uppercase text-slate-300 tracking-wider group-hover:text-white transition-colors">${escapeHtml(res.name)}</span>
+                            <span class="text-slate-500 group-hover:text-slate-300 text-xs" aria-hidden="true">↗</span>
+                        </div>
+                        <div class="flex items-center mt-3">
+                            <span class="h-2.5 w-2.5 rounded-full bg-${res.color}-500 mr-2 shrink-0 ${res.rank >= 4 ? 'pulse-red' : ''}" aria-hidden="true"></span>
+                            <span class="text-${res.color}-400 font-mono text-sm font-bold uppercase tracking-wide">${escapeHtml(res.status)}</span>
+                        </div>
+                        ${affectedHtml}
+                    </div>
+                    <div class="text-xs font-mono text-slate-400 mt-4" title="${res.updated ? escapeHtml(new Date(res.updated).toLocaleString()) : ''}">
+                        ${footer}
+                    </div>
+                </a>`;
+        }
+
+        function renderSkeleton() {
+            const statusContainer = document.getElementById('status-container');
+            statusContainer.innerHTML = vendors.map(v => `
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl min-h-[130px] animate-pulse">
+                    <span class="text-sm font-black uppercase text-slate-500 tracking-wider">${escapeHtml(v.name)}</span>
+                    <div class="mt-4 h-3 w-28 rounded bg-slate-800"></div>
+                    <div class="mt-8 h-2 w-20 rounded bg-slate-800"></div>
+                </div>`).join('');
+            document.getElementById('history-container').innerHTML =
+                `<div class="p-8 text-center text-slate-500 italic text-sm">Loading incidents…</div>`;
         }
 
         function renderDashboard(results) {
@@ -323,27 +501,12 @@
             const historyContainer = document.getElementById('history-container');
 
             renderBanner(results);
+            updateTab(results);
 
             // 1. Status cards, most severe first (fetch errors after issues, before operational)
             const order = r => r.rank < 0 ? 1.5 : r.rank;
             const sorted = [...results].sort((a, b) => order(b) - order(a));
-            statusContainer.innerHTML = sorted.map(res => `
-                <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 border ${res.rank >= 2 ? `border-${res.color}-500/50` : 'border-slate-800'} p-5 rounded-2xl flex flex-col justify-between min-h-[120px] transition-all hover:border-slate-500 hover:bg-slate-800/50 group no-underline">
-                    <div>
-                        <div class="flex justify-between items-start">
-                            <span class="text-sm font-black uppercase text-slate-300 tracking-wider group-hover:text-white transition-colors">${escapeHtml(res.name)}</span>
-                            <span class="text-slate-500 group-hover:text-slate-300 text-xs" aria-hidden="true">↗</span>
-                        </div>
-                        <div class="flex items-center mt-3">
-                            <span class="h-2.5 w-2.5 rounded-full bg-${res.color}-500 mr-2 shrink-0" aria-hidden="true"></span>
-                            <span class="text-${res.color}-400 font-mono text-sm font-bold uppercase tracking-wide">${escapeHtml(res.status)}</span>
-                        </div>
-                    </div>
-                    <div class="text-xs font-mono text-slate-400 mt-4" title="${res.updated ? escapeHtml(new Date(res.updated).toLocaleString()) : ''}">
-                        Updated ${timeAgo(res.updated)} · ${res.source === "live" ? "live" : "cached"}
-                    </div>
-                </a>
-            `).join('');
+            statusContainer.innerHTML = sorted.map(renderTile).join('');
 
             // 2. Incident history, newest first
             const allIncidents = results.flatMap(r => r.incidents)
@@ -368,7 +531,13 @@
             }
         }
 
-        // Initial Sync
+        // ---------- start ----------
+
+        // Raw data log is for troubleshooting: open the page with ?debug to show it
+        if (new URLSearchParams(location.search).has("debug")) toggleDebug();
+
+        renderAlertsButton();
+        renderSkeleton();
         fetchAllData();
 
         // Auto-Sync every 5 minutes
