@@ -1,0 +1,9 @@
+[
+  { "name": "ParentSquare", "key": "parentsquare", "type": "statuspage", "url": "https://status.parentsquare.com" },
+  { "name": "Slack",        "key": "slack",        "type": "slack",      "url": "https://slack-status.com", "api": "https://slack-status.com/api/v2.0.0/current" },
+  { "name": "HubSpot",      "key": "hubspot",      "type": "statuspage", "url": "https://status.hubspot.com" },
+  { "name": "Asana",        "key": "asana",        "type": "statuspage", "url": "https://status.asana.com" },
+  { "name": "Zoom",         "key": "zoom",         "type": "statuspage", "url": "https://www.zoomstatus.com" },
+  { "name": "Cloudflare",   "key": "cloudflare",   "type": "statuspage", "url": "https://www.cloudflarestatus.com", "components": false },
+  { "name": "Google Cloud", "key": "gcp",          "type": "gcp",        "url": "https://status.cloud.google.com", "api": "https://status.cloud.google.com/incidents.json" }
+]

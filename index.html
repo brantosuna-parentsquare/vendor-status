@@ -71,19 +71,10 @@
     </div>
 
     <script>
+        // The vendor list lives in vendors.json (shared with the GitHub Action); see README.md.
         // Vendors are fetched live from the browser. data.json, written by the GitHub Action,
         // is the per-vendor fallback when a live call fails (e.g. a vendor blocks cross-origin reads).
-        //   statuspage: Atlassian Statuspage API. components:false ignores per-component states
-        //               (Cloudflare lists hundreds of data centers, some always in maintenance).
-        const vendors = [
-            { name: "ParentSquare", key: "parentsquare", type: "statuspage", url: "https://status.parentsquare.com" },
-            { name: "Slack", key: "slack", type: "slack", url: "https://slack-status.com", api: "https://slack-status.com/api/v2.0.0/current" },
-            { name: "HubSpot", key: "hubspot", type: "statuspage", url: "https://status.hubspot.com" },
-            { name: "Asana", key: "asana", type: "statuspage", url: "https://status.asana.com" },
-            { name: "Zoom", key: "zoom", type: "statuspage", url: "https://www.zoomstatus.com" },
-            { name: "Cloudflare", key: "cloudflare", type: "statuspage", url: "https://www.cloudflarestatus.com", components: false },
-            { name: "Google Cloud", key: "gcp", type: "gcp", url: "https://status.cloud.google.com", api: "https://status.cloud.google.com/incidents.json" }
-        ];
+        let vendors = [];
 
         const HISTORY_DAYS = 7;
         const FETCH_TIMEOUT_MS = 8000;
@@ -167,6 +158,13 @@
             } finally {
                 clearTimeout(timer);
             }
+        }
+
+        async function loadVendorList() {
+            const list = await fetchJSON('./vendors.json?t=' + Date.now());
+            if (!Array.isArray(list) || !list.length) throw new Error("vendors.json is empty or not a list");
+            vendors = list.filter(v => v && v.key && v.name && v.url && v.type);
+            renderSkeleton();
         }
 
         function toggleDebug() {
@@ -322,6 +320,8 @@
             if (icon) icon.classList.add('loading-spin');
 
             try {
+                if (!vendors.length) await loadVendorList();
+
                 // Cached data from the GitHub Action. A missing file isn't fatal.
                 let cached = {};
                 try {
@@ -343,7 +343,7 @@
                 console.error("Dashboard error:", err);
                 const container = document.getElementById('status-container');
                 if (container) {
-                    container.innerHTML = `<div class="col-span-full p-4 bg-rose-900/20 border border-rose-500 text-rose-400 rounded-xl text-sm font-mono">ERROR: Failed to load vendor status. Check GitHub Actions.</div>`;
+                    container.innerHTML = `<div class="col-span-full p-4 bg-rose-900/20 border border-rose-500 text-rose-400 rounded-xl text-sm font-mono">ERROR: Failed to load vendor status (${escapeHtml(err.message)}). Check vendors.json and GitHub Actions.</div>`;
                 }
             } finally {
                 if (btn) btn.disabled = false;
@@ -537,7 +537,6 @@
         if (new URLSearchParams(location.search).has("debug")) toggleDebug();
 
         renderAlertsButton();
-        renderSkeleton();
         fetchAllData();
 
         // Auto-Sync every 5 minutes
