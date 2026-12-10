@@ -108,6 +108,10 @@
             return worst;
         }
 
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
         function toggleDebug() {
             const log = document.getElementById('debug-log');
             if (log) log.classList.toggle('active');
@@ -163,7 +167,8 @@
                             result.incidents.push({
                                 title: data.latest_title,
                                 date: result.updated ? new Date(result.updated).toLocaleDateString() : 'Recent',
-                                vendor: v.name
+                                vendor: v.name,
+                                url: v.url
                             });
                         }
                     } 
@@ -191,7 +196,9 @@
                         result.incidents = (data.incidents || []).slice(0, 2).map(i => ({
                             title: i.name,
                             date: new Date(i.created_at).toLocaleDateString(),
-                            vendor: v.name
+                            vendor: v.name,
+                            // Statuspage incident page, falling back to the vendor's status page
+                            url: i.id ? `${v.url}/incidents/${encodeURIComponent(i.id)}` : v.url
                         }));
                     }
                     return result;
@@ -239,13 +246,13 @@
             const allIncidents = results.flatMap(r => r.incidents);
             if (allIncidents.length > 0) {
                 historyContainer.innerHTML = allIncidents.map(inc => `
-                    <div class="p-4 border-b border-slate-900 hover:bg-slate-800/30 transition-colors">
+                    <a href="${escapeHtml(inc.url)}" target="_blank" rel="noopener noreferrer" class="block p-4 border-b border-slate-900 hover:bg-slate-800/30 transition-colors group no-underline">
                         <div class="flex justify-between items-center mb-1">
-                            <span class="text-[10px] font-bold text-blue-400 uppercase">${inc.vendor}</span>
-                            <span class="text-[10px] font-mono text-slate-600">${inc.date}</span>
+                            <span class="text-[10px] font-bold text-blue-400 uppercase">${escapeHtml(inc.vendor)}</span>
+                            <span class="text-[10px] font-mono text-slate-600">${escapeHtml(inc.date)}</span>
                         </div>
-                        <p class="text-slate-300 font-medium text-sm leading-snug">${inc.title}</p>
-                    </div>
+                        <p class="text-slate-300 group-hover:text-white font-medium text-sm leading-snug">${escapeHtml(inc.title)} <span class="text-slate-600 group-hover:text-slate-400 text-[10px]">↗</span></p>
+                    </a>
                 `).join('');
             } else {
                 historyContainer.innerHTML = `<div class="p-8 text-center text-slate-700 italic text-sm">No recent incidents recorded in history.</div>`;
