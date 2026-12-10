@@ -26,7 +26,7 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:32:09Z"
+    "updated": "2026-12-10T23:44:10Z"
   },
   "slack": {
     "status": "active",
@@ -56,7 +56,7 @@
         ]
       }
     ],
-    "updated": "2026-12-10T23:32:09Z"
+    "updated": "2026-12-10T23:44:10Z"
   },
   "hubspot": {
     "page": {
@@ -70,7 +70,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:32:09Z"
+    "updated": "2026-12-10T23:44:10Z"
   },
   "asana": {
     "page": {
@@ -84,7 +84,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:32:09Z"
+    "updated": "2026-12-10T23:44:10Z"
   },
   "zoom": {
     "page": {
@@ -107,7 +107,7 @@
         "started_at": "2026-11-19T05:24:55.566-08:00"
       }
     ],
-    "updated": "2026-12-10T23:32:09Z"
+    "updated": "2026-12-10T23:44:10Z"
   },
   "cloudflare": {
     "page": {
@@ -147,11 +147,6 @@
       {
         "name": "Arica, Chile - (ARI)",
         "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Baghdad, Iraq - (BGW)",
-        "status": "under_maintenance",
         "group": false
       },
       {
@@ -245,6 +240,11 @@
         "group": false
       },
       {
+        "name": "Nairobi, Kenya - (NBO)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
         "name": "Fuzhou, China - (FOC)",
         "status": "under_maintenance",
         "group": false
@@ -276,6 +276,11 @@
       },
       {
         "name": "Kyiv, Ukraine - (KBP)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Port Louis, Mauritius - (MRU)",
         "status": "under_maintenance",
         "group": false
       },
@@ -322,11 +327,6 @@
       {
         "name": "Jakarta, Indonesia - (CGK)",
         "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Yamoussoukro, Côte d’Ivoire - (ASK)",
-        "status": "partial_outage",
         "group": false
       },
       {
@@ -564,10 +564,10 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:32:09Z"
+    "updated": "2026-12-10T23:44:10Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-10T23:32:09Z"
+    "updated": "2026-12-10T23:44:10Z"
   }
 }
