@@ -84,12 +84,30 @@
     <script>
         const vendors = [
             { name: "ParentSquare", key: "parentsquare", type: "statuspage", url: "https://status.parentsquare.com" },
-            { name: "Slack", key: "slack", type: "statuspage", url: "https://status.slack.com" },
+            { name: "Slack", key: "slack", type: "rss", url: "https://status.slack.com" },
             { name: "HubSpot", key: "hubspot", type: "statuspage", url: "https://status.hubspot.com" },
             { name: "Asana", key: "asana", type: "statuspage", url: "https://status.asana.com" },
             { name: "Zoom", key: "zoom", type: "statuspage", url: "https://www.zoomstatus.com" }
         ];
         
+        // Statuspage component states, ranked by severity
+        const COMPONENT_STATUS = {
+            under_maintenance:    { rank: 1, label: "Under Maintenance" },
+            degraded_performance: { rank: 2, label: "Degraded Performance" },
+            partial_outage:       { rank: 3, label: "Partial Outage" },
+            major_outage:         { rank: 4, label: "Major Outage" }
+        };
+        const INDICATOR_RANK = { none: 0, maintenance: 1, minor: 2, major: 3, critical: 4 };
+
+        function worstComponentStatus(components) {
+            let worst = null;
+            (components || []).forEach(c => {
+                const s = COMPONENT_STATUS[c.status];
+                if (s && (!worst || s.rank > worst.rank)) worst = s;
+            });
+            return worst;
+        }
+
         function toggleDebug() {
             const log = document.getElementById('debug-log');
             if (log) log.classList.toggle('active');
@@ -126,8 +144,8 @@
         
                     if (!data) return result;
         
-                    // Logic for RSS/Atom Vendors (Slack & ParentSquare)
-                    if (v.key === "slack" || v.key === "parentsquare") {
+                    // Logic for RSS Vendors (Slack)
+                    if (v.type === "rss") {
                         const status = data.status;
                         if (status === "ok") {
                             result.status = "Operational";
@@ -149,17 +167,24 @@
                             });
                         }
                     } 
-                    // Logic for API Vendors (HubSpot, Asana, Zoom)
+                    // Logic for Atlassian Statuspage API Vendors (ParentSquare, HubSpot, Asana, Zoom)
                     else if (v.type === "statuspage" && data.status) {
-                        const ind = data.status.indicator || "none";
-                        result.status = data.status.description || "Unknown";
-        
-                        if (ind === "none") {
+                        const ind = data.status.indicator;
+                        const worst = worstComponentStatus(data.components);
+
+                        if (!ind) {
+                            // The workflow writes {"status":{"description":"Error"}} when a fetch fails
+                            result.status = "Fetch Error";
+                            result.color = "slate";
+                        } else if (ind === "none" && !worst) {
+                            result.status = "Operational";
                             result.color = "emerald";
-                        } else if (ind === "minor" || ind === "degraded") {
-                            result.color = "amber";
                         } else {
-                            result.color = "rose";
+                            // Prefer the specific component state (e.g. "Partial Outage");
+                            // fall back to the page summary when the affected component is hidden.
+                            result.status = worst ? worst.label : (data.status.description || "Issue Detected");
+                            const severity = Math.max(worst ? worst.rank : 0, INDICATOR_RANK[ind] || 0);
+                            result.color = severity >= 4 ? "rose" : severity === 1 ? "blue" : "amber";
                         }
                         
                         // Map API incidents to our format
