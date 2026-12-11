@@ -11,12 +11,12 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T07:59:51Z"
+    "updated": "2026-12-11T14:27:31Z"
   },
   "slack": {
     "status": "active",
     "date_created": "2026-12-08T14:21:22-08:00",
-    "date_updated": "2026-12-09T09:25:06-08:00",
+    "date_updated": "2026-12-11T04:46:06-08:00",
     "active_incidents": [
       {
         "id": 1584,
@@ -25,7 +25,7 @@
         "status": "active",
         "url": "https://slack-status.com/2026-12/fba5a1806dc01de1",
         "date_created": "2026-12-08T14:21:22-08:00",
-        "date_updated": "2026-12-09T09:25:06-08:00",
+        "date_updated": "2026-12-11T04:46:06-08:00",
         "notes": [
           {
             "body": "<p>Slack is updating how connections are encrypted, using hybrid post-quantum encryption to protect your data against future threats. The rollout will be gradual and starts <strong>Wednesday</strong> <strong>December 9th 2026. </strong>It will happen in phases over the course of the next two weeks and we will be posting updates here throughout. Reach out to our support team for any further questions. <br><br><strong>What you might see if something needs updating</strong></p><ul><li>Slack not loading or connecting</li><li>Issues that come and go while the rollout is in progress</li></ul><p><br></p><p>No action is required for most customers, but here are a few things worth confirming ahead of the change. If any of these apply to you, updating may help avoid disruption:&nbsp;</p><ul><li>You allowlist Slack by IP address<ul><li><em>We recommend allowlisting by domain instead: </em><a href=\"https://my.slack.com/help/URLS\"><em>https://my.slack.com/help/urls</em></a><em>&nbsp;or allowlisting the AWS ranges outlined here </em><a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html\"><em>https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html</em></a></li></ul></li><li>A corporate proxy or security gateway inspects traffic between your people and Slack</li><li>You run older older TLS libraries that only use SHA-1</li></ul>",
@@ -34,6 +34,10 @@
           {
             "body": "<p>We have started rolling out our updates. For any additional questions reach out to our support team. We anticipate that most customers will not see any impact.&nbsp;</p><p>We will be posting meaningful updates here throughout.</p>",
             "date_created": "2026-12-09T09:25:06-08:00"
+          },
+          {
+            "body": "<p>We're continuing our phased rollout and have now reached the Asia-Pacific region, with the latest change applied at 11:12 UTC on December 11, 2026. Service health remains stable.<br>Some Windows users may see a short delay or a \"can't open this location\" prompt when opening Slack links from other desktop apps. Access isn't blocked, and we're assessing options to remove the delay.<br>From December 8 until 21:18 UTC on December 10, some desktop users had trouble loading file content, such as video previews. We resolved this issue at 21:18 UTC on December 10.<br><br>We'll be back with another update once we have news to share.</p>",
+            "date_created": "2026-12-11T04:46:06-08:00"
           }
         ],
         "services": [
@@ -41,7 +45,7 @@
         ]
       }
     ],
-    "updated": "2026-12-11T07:59:51Z"
+    "updated": "2026-12-11T14:27:31Z"
   },
   "hubspot": {
     "page": {
@@ -55,7 +59,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T07:59:51Z"
+    "updated": "2026-12-11T14:27:31Z"
   },
   "asana": {
     "page": {
@@ -69,7 +73,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T07:59:51Z"
+    "updated": "2026-12-11T14:27:31Z"
   },
   "zoom": {
     "page": {
@@ -92,7 +96,7 @@
         "started_at": "2026-11-19T05:24:55.566-08:00"
       }
     ],
-    "updated": "2026-12-11T07:59:51Z"
+    "updated": "2026-12-11T14:27:31Z"
   },
   "cloudflare": {
     "page": {
@@ -120,28 +124,13 @@
         "group": false
       },
       {
-        "name": "Athens, Greece - (ATH)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Arica, Chile - (ARI)",
         "status": "partial_outage",
         "group": false
       },
       {
-        "name": "Ashburn, United States - (IAD)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Annaba, Algeria - (AAE)",
         "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Atlanta, United States - (ATL)",
-        "status": "under_maintenance",
         "group": false
       },
       {
@@ -165,18 +154,8 @@
         "group": false
       },
       {
-        "name": "Bogotá, Colombia - (BOG)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Dar es Salaam, Tanzania - (DAR)",
         "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Budapest, Hungary - (BUD)",
-        "status": "partial_outage",
         "group": false
       },
       {
@@ -215,22 +194,7 @@
         "group": false
       },
       {
-        "name": "Manama, Bahrain - (BAH)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Lagos, Nigeria - (LOS)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Curitiba, Brazil - (CWB)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Fortaleza, Brazil - (FOR)",
         "status": "under_maintenance",
         "group": false
       },
@@ -238,16 +202,6 @@
         "name": "North America",
         "status": "partial_outage",
         "group": true
-      },
-      {
-        "name": "Riyadh, Saudi Arabia - (RUH)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Nairobi, Kenya - (NBO)",
-        "status": "under_maintenance",
-        "group": false
       },
       {
         "name": "Fuzhou, China - (FOC)",
@@ -305,6 +259,11 @@
         "group": true
       },
       {
+        "name": "Lima, Peru - (LIM)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
         "name": "Kinshasa, Congo - Kinshasa - (FIH)",
         "status": "partial_outage",
         "group": false
@@ -325,17 +284,17 @@
         "group": false
       },
       {
+        "name": "Yamoussoukro, Côte d’Ivoire - (ASK)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
         "name": "Marseille, France - (MRS)",
         "status": "under_maintenance",
         "group": false
       },
       {
-        "name": "Panama City, Panama - (PTY)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Miami, United States - (MIA)",
+        "name": "Abidjan, Côte d’Ivoire - (ABJ)",
         "status": "under_maintenance",
         "group": false
       },
@@ -361,7 +320,7 @@
       },
       {
         "name": "Quito, Ecuador - (UIO)",
-        "status": "partial_outage",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -370,17 +329,12 @@
         "group": false
       },
       {
-        "name": "Newark, United States - (EWR)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Norfolk, United States - (ORF)",
         "status": "partial_outage",
         "group": false
       },
       {
-        "name": "Santiago, Chile - (SCL)",
+        "name": "Karachi, Pakistan - (KHI)",
         "status": "under_maintenance",
         "group": false
       },
@@ -416,6 +370,11 @@
       },
       {
         "name": "Mumbai, India - (BOM)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "San Jose, United States - (SJC)",
         "status": "under_maintenance",
         "group": false
       },
@@ -485,7 +444,7 @@
         "group": false
       },
       {
-        "name": "Cali, Colombia - (CLO)",
+        "name": "Kannur, India - (CNN)",
         "status": "partial_outage",
         "group": false
       },
@@ -511,7 +470,7 @@
       },
       {
         "name": "Baoji, China - (XIY)",
-        "status": "under_maintenance",
+        "status": "partial_outage",
         "group": false
       },
       {
@@ -546,10 +505,24 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T07:59:51Z"
+    "updated": "2026-12-11T14:27:31Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-11T07:59:51Z"
+    "updated": "2026-12-11T14:27:31Z"
+  },
+  "jira": {
+    "page": {
+      "name": "Jira",
+      "url": "https://jira-software.status.atlassian.com"
+    },
+    "status": {
+      "indicator": "none",
+      "description": "All Systems Operational"
+    },
+    "components": [],
+    "incidents": [],
+    "scheduled_maintenances": [],
+    "updated": "2026-12-11T14:27:31Z"
   }
 }
