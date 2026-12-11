@@ -20,7 +20,8 @@ Add one line to `vendors.json`:
 | `key` | Short unique id: lowercase, no spaces |
 | `type` | How to read the status page (see below) |
 | `url` | The vendor's public status page. Tiles and incidents link here |
-| `api` | Only for `slack` and `gcp`: the JSON endpoint |
+| `api` | Only for `slack`, `gcp` and `aws`: the JSON endpoint |
+| `regions` | Optional, `aws` only. A list of region codes such as `["us-east-1", "us-west-2"]`. Only events in those regions (plus global services) count toward the tile. Leave it out to count every region |
 | `components` | Optional. Set to `false` to ignore per-component states and use only the page's overall status. Use this for pages with hundreds of components (e.g. Cloudflare's data centers) |
 
 Supported `type` values:
@@ -30,6 +31,8 @@ Supported `type` values:
 - **`gcp`**: Google's `incidents.json` feed. Google Cloud and Google Workspace publish separate status pages in the same format, so both use this type with their own `url` and `api`:
   - Google Cloud: `url` `https://status.cloud.google.com`, `api` `https://status.cloud.google.com/incidents.json`
   - Google Workspace: `url` `https://www.google.com/appsstatus/dashboard`, `api` `https://www.google.com/appsstatus/dashboard/incidents.json`
+
+- **`aws`**: the AWS Health Dashboard's open-events feed. `url` `https://health.aws.amazon.com/health/status`, `api` `https://health.aws.amazon.com/public/currentevents`. The feed lists only events that are still open, so resolved AWS events don't appear in the 7-day history.
 
 A vendor on a different platform needs a new reader: one function in `index.html` and one in the workflow.
 

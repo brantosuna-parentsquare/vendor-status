@@ -67,6 +67,24 @@ jobs:
               } end' "$2.raw" > "$2"
           }
 
+          # 4. AWS Health Dashboard: open events. AWS serves UTF-16 with a BOM, so convert first.
+          read_aws() {
+            if curl -H "User-Agent: $UA" -L -s -f --max-time 60 "$1" -o "$2.bin"; then
+              case "$(head -c 2 "$2.bin" | od -An -tx1 | tr -d ' ')" in
+                fffe|feff) iconv -f UTF-16 -t UTF-8 "$2.bin" > "$2.raw" || echo '{"error":"decode failed"}' > "$2.raw" ;;
+                *)         mv "$2.bin" "$2.raw" ;;
+              esac
+              jq empty "$2.raw" 2>/dev/null || echo '{"error":"fetch failed"}' > "$2.raw"
+            else
+              echo '{"error":"fetch failed"}' > "$2.raw"
+            fi
+            jq --arg now "$NOW" '
+              if type == "object" and .error then . + {updated: $now} else {
+                events: [.[] | {arn, date, region_name, service, service_name, status, summary}],
+                updated: $now
+              } end' "$2.raw" > "$2"
+          }
+
           # Fetch every vendor in vendors.json and assemble data.json
           echo '{}' > data.new.json
           jq -c '.[]' vendors.json | while read -r vendor; do
@@ -79,6 +97,7 @@ jobs:
               statuspage) read_statuspage "$URL" "$KEY.json" ;;
               slack)      read_slack "$API" "$KEY.json" ;;
               gcp)        read_gcp "$API" "$KEY.json" ;;
+              aws)        read_aws "$API" "$KEY.json" ;;
               *)          echo "::warning::Unknown vendor type '$TYPE' for $KEY"
                           jq -n --arg now "$NOW" '{error: "unknown vendor type", updated: $now}' > "$KEY.json" ;;
             esac

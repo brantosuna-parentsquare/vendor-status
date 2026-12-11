@@ -59,9 +59,6 @@
                 <span>Incident History <span class="normal-case font-medium tracking-normal text-slate-500">· last 7 days</span></span>
             </h2>
             <div id="history-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
-            <p class="mt-4 text-xs text-slate-400">
-                Also see: <a href="https://health.aws.amazon.com/health/status" target="_blank" rel="noopener noreferrer" class="text-slate-300 underline decoration-dotted hover:text-white">AWS Health Dashboard ↗</a>
-            </p>
         </section>
 
         <div id="debug-log" class="mt-12">
@@ -98,6 +95,13 @@
             SERVICE_INFORMATION: { rank: 0, label: "Operational" },   // advisories only; shown in history
             SERVICE_DISRUPTION:  { rank: 3, label: "Service Disruption" },
             SERVICE_OUTAGE:      { rank: 4, label: "Service Outage" }
+        };
+
+        // AWS Health Dashboard event status codes (currentevents lists open events only)
+        const AWS_STATUS = {
+            1: { rank: 1, label: "Informational" },
+            2: { rank: 2, label: "Degraded" },
+            3: { rank: 3, label: "Service Disruption" }
         };
 
         // Incident status badges
@@ -155,6 +159,22 @@
                 const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return await res.json();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        // AWS serves its feed as UTF-16 with a byte-order mark, which res.json() can't read.
+        async function fetchJSONAnyEncoding(url) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+            try {
+                const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const bytes = new Uint8Array(await res.arrayBuffer());
+                const enc = bytes[0] === 0xFF && bytes[1] === 0xFE ? "utf-16le"
+                          : bytes[0] === 0xFE && bytes[1] === 0xFF ? "utf-16be" : "utf-8";
+                return JSON.parse(new TextDecoder(enc).decode(bytes));   // TextDecoder drops the BOM
             } finally {
                 clearTimeout(timer);
             }
@@ -278,6 +298,44 @@
             return result;
         }
 
+        // Region code of an AWS event, from its service id (e.g. "ec2-us-east-1"); null for global services.
+        function awsRegion(e) {
+            const m = String(e.service || "").match(/-([a-z]{2}(?:-gov)?-[a-z]+-\d+)$/);
+            return m ? m[1] : null;
+        }
+
+        function evaluateAws(v, data, source) {
+            const result = baseResult(v, data && data.updated, source);
+            // Live data is the raw events array; cached data is { events: [...] }
+            let list = Array.isArray(data) ? data : (data && !data.error ? data.events : null);
+            if (!list) { setSeverity(result, -1, "Fetch Error"); return result; }
+
+            // Optional "regions" in vendors.json: only count events in those regions (global events always count).
+            if (Array.isArray(v.regions) && v.regions.length) {
+                list = list.filter(e => { const r = awsRegion(e); return !r || v.regions.includes(r); });
+            }
+
+            const worst = list.reduce((w, e) => {
+                const s = AWS_STATUS[Number(e.status)];
+                return s && (!w || s.rank > w.rank) ? s : w;
+            }, null);
+            setSeverity(result, worst ? worst.rank : 0, worst ? worst.label : "Operational");
+
+            const label = e => {
+                const name = e.service_name && !/^multiple services$/i.test(e.service_name) ? e.service_name : "Multiple services";
+                return e.region_name ? `${name} (${e.region_name})` : name;
+            };
+            result.affected = [...new Set(list.filter(e => Number(e.status) >= 2).map(label))];
+            result.incidents = list.map(e => ({
+                title: `${label(e)}: ${e.summary || "Service event"}`,
+                time: new Date(Number(e.date) * 1000).toISOString(),
+                status: Number(e.status) >= 2 ? "active" : "advisory",
+                vendor: v.name,
+                url: v.url
+            }));
+            return result;
+        }
+
         async function loadVendor(v, cached) {
             const now = () => new Date().toISOString();
             try {
@@ -300,12 +358,19 @@
                     result.updated = now();
                     return result;
                 }
+                if (v.type === "aws") {
+                    const data = await fetchJSONAnyEncoding(v.api);
+                    const result = evaluateAws(v, data, "live");
+                    result.updated = now();
+                    return result;
+                }
             } catch (err) {
                 console.warn(`Live fetch failed for ${v.name}, using data.json`, err);
             }
             const c = cached[v.key];
             if (v.type === "slack") return evaluateSlack(v, c, "cached");
             if (v.type === "gcp") return evaluateGcp(v, c, "cached");
+            if (v.type === "aws") return evaluateAws(v, c, "cached");
             return evaluateStatuspage(v, c, null, "cached");
         }
 

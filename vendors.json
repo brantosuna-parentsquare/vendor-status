@@ -7,5 +7,6 @@
   { "name": "Cloudflare",   "key": "cloudflare",   "type": "statuspage", "url": "https://www.cloudflarestatus.com", "components": false },
   { "name": "Google Cloud", "key": "gcp",          "type": "gcp",        "url": "https://status.cloud.google.com", "api": "https://status.cloud.google.com/incidents.json" },
   { "name": "Google Workspace", "key": "gworkspace", "type": "gcp",  "url": "https://www.google.com/appsstatus/dashboard", "api": "https://www.google.com/appsstatus/dashboard/incidents.json" },
-  { "name": "Jira",        "key": "jira",          "type": "statuspage", "url": "https://jira-software.status.atlassian.com/" }
+  { "name": "Jira",        "key": "jira",          "type": "statuspage", "url": "https://jira-software.status.atlassian.com/" },
+  { "name": "AWS",         "key": "aws",           "type": "aws",        "url": "https://health.aws.amazon.com/health/status", "api": "https://health.aws.amazon.com/public/currentevents" }
 ]
