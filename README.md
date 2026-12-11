@@ -27,7 +27,9 @@ Supported `type` values:
 
 - **`statuspage`**: Atlassian Statuspage. Most vendor status pages run on it; look for "Powered by Atlassian Statuspage" in the page footer. Only `url` is needed.
 - **`slack`**: Slack's status API.
-- **`gcp`**: Google Cloud's `incidents.json`.
+- **`gcp`**: Google's `incidents.json` feed. Google Cloud and Google Workspace publish separate status pages in the same format, so both use this type with their own `url` and `api`:
+  - Google Cloud: `url` `https://status.cloud.google.com`, `api` `https://status.cloud.google.com/incidents.json`
+  - Google Workspace: `url` `https://www.google.com/appsstatus/dashboard`, `api` `https://www.google.com/appsstatus/dashboard/incidents.json`
 
 A vendor on a different platform needs a new reader: one function in `index.html` and one in the workflow.
 
