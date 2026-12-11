@@ -5,28 +5,13 @@
       "url": "https://status.parentsquare.com"
     },
     "status": {
-      "indicator": "minor",
-      "description": "Minor Service Outage"
+      "indicator": "none",
+      "description": "All Systems Operational"
     },
-    "components": [
-      {
-        "name": "Web Application",
-        "status": "partial_outage",
-        "group": false
-      }
-    ],
-    "incidents": [
-      {
-        "id": "lks1f8zvj35m",
-        "name": "Canva Designs May Not Load in ParentSquare",
-        "status": "identified",
-        "impact": "major",
-        "created_at": "2026-12-09T06:23:19.127-08:00",
-        "started_at": "2026-12-09T06:23:19.117-08:00"
-      }
-    ],
+    "components": [],
+    "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:44:10Z"
+    "updated": "2026-12-11T07:59:51Z"
   },
   "slack": {
     "status": "active",
@@ -56,7 +41,7 @@
         ]
       }
     ],
-    "updated": "2026-12-10T23:44:10Z"
+    "updated": "2026-12-11T07:59:51Z"
   },
   "hubspot": {
     "page": {
@@ -70,7 +55,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:44:10Z"
+    "updated": "2026-12-11T07:59:51Z"
   },
   "asana": {
     "page": {
@@ -84,7 +69,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:44:10Z"
+    "updated": "2026-12-11T07:59:51Z"
   },
   "zoom": {
     "page": {
@@ -107,7 +92,7 @@
         "started_at": "2026-11-19T05:24:55.566-08:00"
       }
     ],
-    "updated": "2026-12-10T23:44:10Z"
+    "updated": "2026-12-11T07:59:51Z"
   },
   "cloudflare": {
     "page": {
@@ -125,11 +110,6 @@
         "group": true
       },
       {
-        "name": "Amman, Jordan - (AMM)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Ahmedabad, India - (AMD)",
         "status": "partial_outage",
         "group": false
@@ -141,7 +121,7 @@
       },
       {
         "name": "Athens, Greece - (ATH)",
-        "status": "under_maintenance",
+        "status": "partial_outage",
         "group": false
       },
       {
@@ -150,18 +130,28 @@
         "group": false
       },
       {
+        "name": "Ashburn, United States - (IAD)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
         "name": "Annaba, Algeria - (AAE)",
         "status": "partial_outage",
         "group": false
       },
       {
-        "name": "Belo Horizonte, Brazil - (CNF)",
+        "name": "Atlanta, United States - (ATL)",
         "status": "under_maintenance",
         "group": false
       },
       {
-        "name": "Beirut, Lebanon - (BEY)",
-        "status": "degraded_performance",
+        "name": "Bangalore, India - (BLR)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Belo Horizonte, Brazil - (CNF)",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -175,13 +165,18 @@
         "group": false
       },
       {
+        "name": "Bogotá, Colombia - (BOG)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
         "name": "Dar es Salaam, Tanzania - (DAR)",
         "status": "under_maintenance",
         "group": false
       },
       {
-        "name": "Dubai, United Arab Emirates - (DXB)",
-        "status": "under_maintenance",
+        "name": "Budapest, Hungary - (BUD)",
+        "status": "partial_outage",
         "group": false
       },
       {
@@ -220,13 +215,23 @@
         "group": false
       },
       {
-        "name": "Lagos, Nigeria - (LOS)",
-        "status": "degraded_performance",
+        "name": "Manama, Bahrain - (BAH)",
+        "status": "under_maintenance",
         "group": false
       },
       {
-        "name": "Luanda, Angola - (LAD)",
-        "status": "degraded_performance",
+        "name": "Lagos, Nigeria - (LOS)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Curitiba, Brazil - (CWB)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Fortaleza, Brazil - (FOR)",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -280,11 +285,6 @@
         "group": false
       },
       {
-        "name": "Port Louis, Mauritius - (MRU)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Africa",
         "status": "partial_outage",
         "group": true
@@ -296,7 +296,7 @@
       },
       {
         "name": "Middle East",
-        "status": "degraded_performance",
+        "status": "under_maintenance",
         "group": true
       },
       {
@@ -320,11 +320,6 @@
         "group": false
       },
       {
-        "name": "Islamabad, Pakistan - (ISB)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Jakarta, Indonesia - (CGK)",
         "status": "under_maintenance",
         "group": false
@@ -335,8 +330,8 @@
         "group": false
       },
       {
-        "name": "Abidjan, Côte d’Ivoire - (ABJ)",
-        "status": "degraded_performance",
+        "name": "Panama City, Panama - (PTY)",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -350,12 +345,12 @@
         "group": false
       },
       {
-        "name": "Porto Alegre, Brazil - (POA)",
-        "status": "under_maintenance",
+        "name": "Kampala, Uganda - (EBB)",
+        "status": "partial_outage",
         "group": false
       },
       {
-        "name": "Moscow, Russia - (DME)",
+        "name": "Porto Alegre, Brazil - (POA)",
         "status": "under_maintenance",
         "group": false
       },
@@ -366,7 +361,7 @@
       },
       {
         "name": "Quito, Ecuador - (UIO)",
-        "status": "under_maintenance",
+        "status": "partial_outage",
         "group": false
       },
       {
@@ -375,18 +370,18 @@
         "group": false
       },
       {
-        "name": "Nicosia, Cyprus - (LCA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Kaohsiung City - (KHH)",
+        "name": "Newark, United States - (EWR)",
         "status": "under_maintenance",
         "group": false
       },
       {
         "name": "Norfolk, United States - (ORF)",
         "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Santiago, Chile - (SCL)",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -475,11 +470,6 @@
         "group": false
       },
       {
-        "name": "Tokyo, Japan - (NRT)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Workers",
         "status": "degraded_performance",
         "group": false
@@ -487,6 +477,16 @@
       {
         "name": "Queues",
         "status": "degraded_performance",
+        "group": false
+      },
+      {
+        "name": "Kochi, India - (COK)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Cali, Colombia - (CLO)",
+        "status": "partial_outage",
         "group": false
       },
       {
@@ -515,17 +515,7 @@
         "group": false
       },
       {
-        "name": "Kuching, Malaysia - (KCH)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Bishkek, Kyrgyzstan - (FRU)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Malang, Indonesia - (MLG)",
         "status": "partial_outage",
         "group": false
       },
@@ -547,14 +537,6 @@
     ],
     "incidents": [
       {
-        "id": "fcxza02y1yhq",
-        "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
-        "status": "monitoring",
-        "impact": "minor",
-        "created_at": "2026-12-10T14:57:27.599Z",
-        "started_at": "2026-12-10T14:57:27.599Z"
-      },
-      {
         "id": "0ocqieaifg7h",
         "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
         "status": "identified",
@@ -564,10 +546,10 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-10T23:44:10Z"
+    "updated": "2026-12-11T07:59:51Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-10T23:44:10Z"
+    "updated": "2026-12-11T07:59:51Z"
   }
 }
