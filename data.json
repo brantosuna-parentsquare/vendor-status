@@ -11,7 +11,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
   },
   "slack": {
     "status": "active",
@@ -49,7 +49,7 @@
         ]
       }
     ],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
   },
   "hubspot": {
     "page": {
@@ -63,7 +63,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
   },
   "asana": {
     "page": {
@@ -77,7 +77,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
   },
   "zoom": {
     "page": {
@@ -100,7 +100,7 @@
         "started_at": "2026-11-19T05:24:55.566-08:00"
       }
     ],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
   },
   "cloudflare": {
     "page": {
@@ -138,23 +138,8 @@
         "group": false
       },
       {
-        "name": "Bangalore, India - (BLR)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Belo Horizonte, Brazil - (CNF)",
         "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Beirut, Lebanon - (BEY)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Bandar Seri Begawan, Brunei - (BWN)",
-        "status": "partial_outage",
         "group": false
       },
       {
@@ -163,23 +148,8 @@
         "group": false
       },
       {
-        "name": "Bordeaux, France - (BOD)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Dar es Salaam, Tanzania - (DAR)",
         "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Cebu, Philippines - (CEB)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Charlotte, United States - (CLT)",
-        "status": "partial_outage",
         "group": false
       },
       {
@@ -303,11 +273,6 @@
         "group": false
       },
       {
-        "name": "Jakarta, Indonesia - (CGK)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Yamoussoukro, Côte d’Ivoire - (ASK)",
         "status": "partial_outage",
         "group": false
@@ -328,16 +293,6 @@
         "group": false
       },
       {
-        "name": "Kampala, Uganda - (EBB)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Porto Alegre, Brazil - (POA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Johor Bahru, Malaysia - (JHB)",
         "status": "partial_outage",
         "group": false
@@ -353,11 +308,6 @@
         "group": false
       },
       {
-        "name": "Kaohsiung City - (KHH)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Norfolk, United States - (ORF)",
         "status": "partial_outage",
         "group": false
@@ -368,7 +318,12 @@
         "group": false
       },
       {
-        "name": "Kuala Lumpur, Malaysia - (KUL)",
+        "name": "Rio de Janeiro, Brazil - (GIG)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Kolkata, India - (CCU)",
         "status": "under_maintenance",
         "group": false
       },
@@ -453,23 +408,8 @@
         "group": false
       },
       {
-        "name": "Surat Thani, Thailand - (URT)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Palmas, Brazil - (PMW)",
         "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Tokyo, Japan - (NRT)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Ulaanbaatar, Mongolia - (ULN)",
-        "status": "under_maintenance",
         "group": false
       },
       {
@@ -489,12 +429,7 @@
       },
       {
         "name": "Kochi, India - (COK)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Kannur, India - (CNN)",
-        "status": "partial_outage",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -518,11 +453,6 @@
         "group": false
       },
       {
-        "name": "Da Nang, Vietnam - (DAD)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Baoji, China - (XIY)",
         "status": "partial_outage",
         "group": false
@@ -530,11 +460,6 @@
       {
         "name": "Bishkek, Kyrgyzstan - (FRU)",
         "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Lahore, Pakistan - (LHE)",
-        "status": "under_maintenance",
         "group": false
       },
       {
@@ -564,31 +489,15 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
   },
   "gworkspace": {
-    "incidents": [
-      {
-        "id": "oZGf98jg394wcUgUyu8G",
-        "external_desc": "**Title**\nChromeOS customers are experiencing issues installing version-pinned apps and extensions.\n**Description**\nWe are experiencing an issue with ChromeOS beginning Friday, 2026-12-04 11:16 PST.\nOur engineering team has identified the cause of this issue and has started a mitigation.\nWe will provide an update by Monday, 2026-12-07 20:00 PST with current details.\nWe apologize to all who are affected by the disruption.\n**Symptoms**\nAdministrators may observe that version-pinned, force-installed Chrome apps or extensions fail to install on newly enrolled ChromeOS devices, powerwashed devices, or for new user sign-ins (and do not appear pinned to the shelf/taskbar). In the Google Admin console, affected apps may display the error: \"Version pinned failed for this app. Please try again later.\"\nDevices and user profiles that already have the pinned app or extension installed continue to function normally. Force-installing or pinning the latest version from the Chrome Web Store is not affected.\n**Workaround**\nNone at this time.",
-        "begin": "2026-12-04T19:16:00+00:00",
-        "end": "2026-12-09T06:09:00+00:00",
-        "severity": "low",
-        "status_impact": "SERVICE_INFORMATION",
-        "uri": "incidents/oZGf98jg394wcUgUyu8G",
-        "most_recent_update": {
-          "status": "AVAILABLE"
-        },
-        "affected_products": [
-          "ChromeOS"
-        ]
-      }
-    ],
-    "updated": "2026-12-11T17:43:21Z"
+    "incidents": [],
+    "updated": "2026-12-11T22:53:39Z"
   },
   "jira": {
     "page": {
@@ -602,6 +511,29 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T17:43:21Z"
+    "updated": "2026-12-11T22:53:39Z"
+  },
+  "aws": {
+    "events": [
+      {
+        "arn": "arn:aws:health:me-central-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_5E6B8_EF2498889B5",
+        "date": "1772369485",
+        "region_name": "UAE",
+        "service": "multipleservices-me-central-1",
+        "service_name": "Multiple services",
+        "status": "3",
+        "summary": "Region Availability"
+      },
+      {
+        "arn": "arn:aws:health:me-south-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_E6426_01AD72B4E1E",
+        "date": "1772430987",
+        "region_name": "Bahrain",
+        "service": "multipleservices-me-south-1",
+        "service_name": "Multiple services",
+        "status": "3",
+        "summary": "Region Availability"
+      }
+    ],
+    "updated": "2026-12-11T22:53:39Z"
   }
 }
