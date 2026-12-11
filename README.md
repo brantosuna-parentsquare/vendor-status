@@ -32,7 +32,7 @@ Supported `type` values:
   - Google Cloud: `url` `https://status.cloud.google.com`, `api` `https://status.cloud.google.com/incidents.json`
   - Google Workspace: `url` `https://www.google.com/appsstatus/dashboard`, `api` `https://www.google.com/appsstatus/dashboard/incidents.json`
 
-- **`aws`**: the AWS Health Dashboard's open-events feed. `url` `https://health.aws.amazon.com/health/status`, `api` `https://health.aws.amazon.com/public/currentevents`. The feed lists only events that are still open, so resolved AWS events don't appear in the 7-day history.
+- **`aws`**: the AWS Health Dashboard's open-events feed. `url` `https://health.aws.amazon.com/health/status`, `api` `https://health.aws.amazon.com/public/currentevents`. AWS doesn't let browsers read this feed from other sites, so the AWS tile always uses the workflow's copy in `data.json` and is labelled "synced". It's as fresh as the last workflow run. The feed lists only events that are still open, so resolved AWS events don't appear in the 7-day history.
 
 A vendor on a different platform needs a new reader: one function in `index.html` and one in the workflow.
 

@@ -164,22 +164,6 @@
             }
         }
 
-        // AWS serves its feed as UTF-16 with a byte-order mark, which res.json() can't read.
-        async function fetchJSONAnyEncoding(url) {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-            try {
-                const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const bytes = new Uint8Array(await res.arrayBuffer());
-                const enc = bytes[0] === 0xFF && bytes[1] === 0xFE ? "utf-16le"
-                          : bytes[0] === 0xFE && bytes[1] === 0xFF ? "utf-16be" : "utf-8";
-                return JSON.parse(new TextDecoder(enc).decode(bytes));   // TextDecoder drops the BOM
-            } finally {
-                clearTimeout(timer);
-            }
-        }
-
         async function loadVendorList() {
             const list = await fetchJSON('./vendors.json?t=' + Date.now());
             if (!Array.isArray(list) || !list.length) throw new Error("vendors.json is empty or not a list");
@@ -338,6 +322,9 @@
 
         async function loadVendor(v, cached) {
             const now = () => new Date().toISOString();
+            // AWS doesn't let browsers read its feed from another site, so AWS always
+            // comes from the workflow's sync in data.json. Labelled "synced", not "cached".
+            if (v.type === "aws") return evaluateAws(v, cached[v.key], "synced");
             try {
                 if (v.type === "statuspage") {
                     const [summary, recent] = await Promise.all([
@@ -358,19 +345,12 @@
                     result.updated = now();
                     return result;
                 }
-                if (v.type === "aws") {
-                    const data = await fetchJSONAnyEncoding(v.api);
-                    const result = evaluateAws(v, data, "live");
-                    result.updated = now();
-                    return result;
-                }
             } catch (err) {
                 console.warn(`Live fetch failed for ${v.name}, using data.json`, err);
             }
             const c = cached[v.key];
             if (v.type === "slack") return evaluateSlack(v, c, "cached");
             if (v.type === "gcp") return evaluateGcp(v, c, "cached");
-            if (v.type === "aws") return evaluateAws(v, c, "cached");
             return evaluateStatuspage(v, c, null, "cached");
         }
 
@@ -528,7 +508,7 @@
                 ? "No data yet"
                 : stale
                     ? `<span class="text-amber-400">⚠ Data ${timeAgo(res.updated).replace(" ago", "")} old · cached</span>`
-                    : `Updated ${timeAgo(res.updated)} · ${res.source === "live" ? "live" : "cached"}`;
+                    : `Updated ${timeAgo(res.updated)} · ${res.source === "live" ? "live" : res.source === "synced" ? "synced" : "cached"}`;
 
             return `
                 <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 border ${res.rank >= 2 ? `border-${res.color}-500/50` : 'border-slate-800'} p-5 rounded-2xl flex flex-col justify-between min-h-[130px] transition-all hover:border-slate-500 hover:bg-slate-800/50 group no-underline">
