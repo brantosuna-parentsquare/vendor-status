@@ -11,7 +11,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "slack": {
     "status": "active",
@@ -49,7 +49,7 @@
         ]
       }
     ],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "hubspot": {
     "page": {
@@ -63,7 +63,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "asana": {
     "page": {
@@ -77,7 +77,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "zoom": {
     "page": {
@@ -85,12 +85,36 @@
       "url": "https://www.zoomstatus.com"
     },
     "status": {
-      "indicator": "none",
-      "description": "All Systems Operational"
+      "indicator": "maintenance",
+      "description": "Service Under Maintenance"
     },
-    "components": [],
+    "components": [
+      {
+        "name": "Knowledge Base",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Ticketing",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom Support",
+        "status": "under_maintenance",
+        "group": true
+      }
+    ],
     "incidents": [],
     "scheduled_maintenances": [
+      {
+        "id": "ywdylq9cmymt",
+        "name": "Zoom Support Maintenance: December 11, 2026",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-11-17T17:05:23.311-08:00",
+        "started_at": "2026-11-17T17:05:23.206-08:00"
+      },
       {
         "id": "n10fslrsj1np",
         "name": "Zoom Chat Backend Update : November 25, 2026 (No Operational Impact)",
@@ -100,7 +124,7 @@
         "started_at": "2026-11-19T05:24:55.566-08:00"
       }
     ],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "cloudflare": {
     "page": {
@@ -116,6 +140,11 @@
         "name": "Cloudflare Sites and Services",
         "status": "degraded_performance",
         "group": true
+      },
+      {
+        "name": "Amman, Jordan - (AMM)",
+        "status": "under_maintenance",
+        "group": false
       },
       {
         "name": "Ahmedabad, India - (AMD)",
@@ -138,13 +167,13 @@
         "group": false
       },
       {
-        "name": "Belo Horizonte, Brazil - (CNF)",
+        "name": "Bangalore, India - (BLR)",
         "status": "under_maintenance",
         "group": false
       },
       {
-        "name": "Christchurch, New Zealand - (CHC)",
-        "status": "partial_outage",
+        "name": "Belo Horizonte, Brazil - (CNF)",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -278,17 +307,7 @@
         "group": false
       },
       {
-        "name": "Yamoussoukro, Côte d’Ivoire - (ASK)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Marseille, France - (MRS)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Abidjan, Côte d’Ivoire - (ABJ)",
         "status": "under_maintenance",
         "group": false
       },
@@ -328,11 +347,6 @@
         "group": false
       },
       {
-        "name": "Kolkata, India - (CCU)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Saint Petersburg, Russia - (LED)",
         "status": "partial_outage",
         "group": false
@@ -349,6 +363,11 @@
       },
       {
         "name": "Lilongwe, Malawi - (LLW)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Sacramento, United States - (SMF)",
         "status": "partial_outage",
         "group": false
       },
@@ -494,15 +513,15 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "gworkspace": {
     "incidents": [],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "jira": {
     "page": {
@@ -516,7 +535,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   },
   "aws": {
     "events": [
@@ -539,6 +558,6 @@
         "summary": "Region Availability"
       }
     ],
-    "updated": "2026-12-11T23:03:08Z"
+    "updated": "2026-12-12T01:25:10Z"
   }
 }
