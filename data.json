@@ -11,7 +11,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "slack": {
     "status": "active",
@@ -49,7 +49,7 @@
         ]
       }
     ],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "hubspot": {
     "page": {
@@ -63,7 +63,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "asana": {
     "page": {
@@ -77,7 +77,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "zoom": {
     "page": {
@@ -85,106 +85,12 @@
       "url": "https://www.zoomstatus.com"
     },
     "status": {
-      "indicator": "maintenance",
-      "description": "Service Under Maintenance"
+      "indicator": "none",
+      "description": "All Systems Operational"
     },
-    "components": [
-      {
-        "name": "Zoom Meetings",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom Phone",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom Rooms",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom Contact Center",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Cloud Recording",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Translation",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Transcription",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom CX - NORTH AMERICA",
-        "status": "under_maintenance",
-        "group": true
-      },
-      {
-        "name": "Zoom Developer Platform",
-        "status": "under_maintenance",
-        "group": true
-      },
-      {
-        "name": "Live Streaming",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Meeting Dial-in/Telephony",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom Conference Room Connector",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom Meetings",
-        "status": "under_maintenance",
-        "group": true
-      },
-      {
-        "name": "Zoom Webinars",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom AI",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zoom Phone - NORTH AMERICA",
-        "status": "under_maintenance",
-        "group": true
-      },
-      {
-        "name": "Zoom Rooms",
-        "status": "under_maintenance",
-        "group": true
-      }
-    ],
+    "components": [],
     "incidents": [],
     "scheduled_maintenances": [
-      {
-        "id": "c96p8tg3fvdh",
-        "name": "Network Maintenance in SJC Datacenter: December 12, 2026",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-09T17:29:59.805-08:00",
-        "started_at": "2026-12-09T17:29:59.757-08:00"
-      },
       {
         "id": "dxyqts5v1lxz",
         "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
@@ -194,7 +100,7 @@
         "started_at": "2026-12-09T01:19:57.794-08:00"
       }
     ],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "cloudflare": {
     "page": {
@@ -232,6 +138,11 @@
         "group": false
       },
       {
+        "name": "Almaty, Kazakhstan - (ALA)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
         "name": "Annaba, Algeria - (AAE)",
         "status": "partial_outage",
         "group": false
@@ -254,11 +165,6 @@
       {
         "name": "Hagatna, Guam - (GUM)",
         "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Bogotá, Colombia - (BOG)",
-        "status": "under_maintenance",
         "group": false
       },
       {
@@ -312,11 +218,6 @@
         "group": true
       },
       {
-        "name": "Helsinki, Finland - (HEL)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Fuzhou, China - (FOC)",
         "status": "under_maintenance",
         "group": false
@@ -325,6 +226,11 @@
         "name": "Europe",
         "status": "partial_outage",
         "group": true
+      },
+      {
+        "name": "Istanbul, Turkey - (IST)",
+        "status": "under_maintenance",
+        "group": false
       },
       {
         "name": "Guatemala City, Guatemala - (GUA)",
@@ -427,12 +333,22 @@
         "group": false
       },
       {
+        "name": "Kolkata, India - (CCU)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
         "name": "Saint Petersburg, Russia - (LED)",
         "status": "partial_outage",
         "group": false
       },
       {
         "name": "São José dos Campos, Brazil - (SJK)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Constantine, Algeria - (CZL)",
         "status": "partial_outage",
         "group": false
       },
@@ -583,7 +499,7 @@
       },
       {
         "name": "Astana, Kazakhstan - (NQZ)",
-        "status": "under_maintenance",
+        "status": "partial_outage",
         "group": false
       }
     ],
@@ -598,15 +514,15 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "gworkspace": {
     "incidents": [],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "jira": {
     "page": {
@@ -620,7 +536,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   },
   "aws": {
     "events": [
@@ -643,6 +559,6 @@
         "summary": "Region Availability"
       }
     ],
-    "updated": "2026-12-13T06:21:31Z"
+    "updated": "2026-12-13T22:06:55Z"
   }
 }
