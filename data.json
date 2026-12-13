@@ -11,7 +11,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "slack": {
     "status": "active",
@@ -49,7 +49,7 @@
         ]
       }
     ],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "hubspot": {
     "page": {
@@ -63,7 +63,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "asana": {
     "page": {
@@ -77,7 +77,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "zoom": {
     "page": {
@@ -85,12 +85,106 @@
       "url": "https://www.zoomstatus.com"
     },
     "status": {
-      "indicator": "none",
-      "description": "All Systems Operational"
+      "indicator": "maintenance",
+      "description": "Service Under Maintenance"
     },
-    "components": [],
+    "components": [
+      {
+        "name": "Zoom Meetings",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom Phone",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom Rooms",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom Contact Center",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Cloud Recording",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Translation",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Transcription",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom CX - NORTH AMERICA",
+        "status": "under_maintenance",
+        "group": true
+      },
+      {
+        "name": "Zoom Developer Platform",
+        "status": "under_maintenance",
+        "group": true
+      },
+      {
+        "name": "Live Streaming",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Meeting Dial-in/Telephony",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom Conference Room Connector",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom Meetings",
+        "status": "under_maintenance",
+        "group": true
+      },
+      {
+        "name": "Zoom Webinars",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom AI",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Zoom Phone - NORTH AMERICA",
+        "status": "under_maintenance",
+        "group": true
+      },
+      {
+        "name": "Zoom Rooms",
+        "status": "under_maintenance",
+        "group": true
+      }
+    ],
     "incidents": [],
     "scheduled_maintenances": [
+      {
+        "id": "c96p8tg3fvdh",
+        "name": "Network Maintenance in SJC Datacenter: December 12, 2026",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-09T17:29:59.805-08:00",
+        "started_at": "2026-12-09T17:29:59.757-08:00"
+      },
       {
         "id": "dxyqts5v1lxz",
         "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
@@ -98,17 +192,9 @@
         "impact": "maintenance",
         "created_at": "2026-12-09T01:19:57.813-08:00",
         "started_at": "2026-12-09T01:19:57.794-08:00"
-      },
-      {
-        "id": "n10fslrsj1np",
-        "name": "Zoom Chat Backend Update : November 25, 2026 (No Operational Impact)",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-11-19T05:24:55.576-08:00",
-        "started_at": "2026-11-19T05:24:55.566-08:00"
       }
     ],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "cloudflare": {
     "page": {
@@ -161,17 +247,17 @@
         "group": false
       },
       {
+        "name": "Christchurch, New Zealand - (CHC)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
         "name": "Hagatna, Guam - (GUM)",
         "status": "partial_outage",
         "group": false
       },
       {
         "name": "Bogotá, Colombia - (BOG)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Dammam, Saudi Arabia - (DMM)",
         "status": "under_maintenance",
         "group": false
       },
@@ -202,11 +288,6 @@
       },
       {
         "name": "Chennai, India - (MAA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Jeddah, Saudi Arabia - (JED)",
         "status": "under_maintenance",
         "group": false
       },
@@ -316,11 +397,6 @@
         "group": false
       },
       {
-        "name": "Kampala, Uganda - (EBB)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Johor Bahru, Malaysia - (JHB)",
         "status": "partial_outage",
         "group": false
@@ -342,11 +418,6 @@
       },
       {
         "name": "Karachi, Pakistan - (KHI)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Ribeirao Preto, Brazil - (RAO)",
         "status": "under_maintenance",
         "group": false
       },
@@ -382,6 +453,11 @@
       },
       {
         "name": "San Diego, United States - (SAN)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Uberlandia, Brazil - (UDI)",
         "status": "partial_outage",
         "group": false
       },
@@ -427,11 +503,6 @@
       },
       {
         "name": "Phnom Penh, Cambodia - (PNH)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Zagreb, Croatia - (ZAG)",
         "status": "under_maintenance",
         "group": false
       },
@@ -527,15 +598,15 @@
       }
     ],
     "scheduled_maintenances": [],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "gworkspace": {
     "incidents": [],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "jira": {
     "page": {
@@ -549,7 +620,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   },
   "aws": {
     "events": [
@@ -572,6 +643,6 @@
         "summary": "Region Availability"
       }
     ],
-    "updated": "2026-12-12T15:59:40Z"
+    "updated": "2026-12-13T06:21:31Z"
   }
 }
