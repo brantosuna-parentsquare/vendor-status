@@ -11,7 +11,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "slack": {
     "status": "active",
@@ -49,7 +49,7 @@
         ]
       }
     ],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "hubspot": {
     "page": {
@@ -63,7 +63,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "asana": {
     "page": {
@@ -77,7 +77,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "zoom": {
     "page": {
@@ -109,7 +109,7 @@
         "started_at": "2026-12-09T01:19:57.794-08:00"
       }
     ],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "cloudflare": {
     "page": {
@@ -147,7 +147,7 @@
         "group": false
       },
       {
-        "name": "Almaty, Kazakhstan - (ALA)",
+        "name": "Ashburn, United States - (IAD)",
         "status": "under_maintenance",
         "group": false
       },
@@ -237,12 +237,12 @@
         "group": false
       },
       {
-        "name": "Frankfurt, Germany - (FRA)",
+        "name": "Manama, Bahrain - (BAH)",
         "status": "under_maintenance",
         "group": false
       },
       {
-        "name": "Muscat, Oman - (MCT)",
+        "name": "Frankfurt, Germany - (FRA)",
         "status": "under_maintenance",
         "group": false
       },
@@ -252,18 +252,8 @@
         "group": false
       },
       {
-        "name": "Dhaka, Bangladesh - (DAC)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Fortaleza, Brazil - (FOR)",
         "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Foshan, China - (FUO)",
-        "status": "partial_outage",
         "group": false
       },
       {
@@ -278,7 +268,7 @@
       },
       {
         "name": "Fuzhou, China - (FOC)",
-        "status": "partial_outage",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -547,11 +537,6 @@
         "group": false
       },
       {
-        "name": "Singapore, Singapore - (SIN)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Palmas, Brazil - (PMW)",
         "status": "partial_outage",
         "group": false
@@ -644,6 +629,14 @@
     ],
     "scheduled_maintenances": [
       {
+        "id": "susd4nmvgm92",
+        "name": "IAD (Ashburn) on 2026-12-03",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-14T21:40:33.599Z",
+        "started_at": "2026-12-03T06:00:00.000Z"
+      },
+      {
         "id": "ks1yum66lilv",
         "name": "BKK (Bangkok) on 2026-12-14",
         "status": "in_progress",
@@ -690,25 +683,17 @@
         "impact": "maintenance",
         "created_at": "2026-12-14T20:00:03.918Z",
         "started_at": "2026-12-14T21:00:00.000Z"
-      },
-      {
-        "id": "rjv72moeuff7",
-        "name": "SIN (Singapore) on 2026-12-14",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-04T17:28:42.213Z",
-        "started_at": "2026-12-14T18:00:00.000Z"
       }
     ],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "gworkspace": {
     "incidents": [],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "jira": {
     "page": {
@@ -722,7 +707,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   },
   "aws": {
     "events": [
@@ -745,6 +730,6 @@
         "summary": "Region Availability"
       }
     ],
-    "updated": "2026-12-14T21:35:09Z"
+    "updated": "2026-12-14T22:36:32Z"
   }
 }
