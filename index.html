@@ -322,10 +322,18 @@
 
         async function loadVendor(v, cached) {
             const now = () => new Date().toISOString();
-            // AWS doesn't let browsers read its feed from another site, so AWS always
-            // comes from the workflow's sync in data.json. Labelled "synced", not "cached".
-            if (v.type === "aws") return evaluateAws(v, cached[v.key], "synced");
             try {
+                // AWS doesn't let browsers read its feed directly, so the page reads it through
+                // the Cloudflare Worker named in vendors.json ("proxy"). Without one, or if the
+                // Worker fails, AWS falls back to the workflow's copy in data.json ("synced").
+                if (v.type === "aws") {
+                    if (!v.proxy) return evaluateAws(v, cached[v.key], "synced");
+                    const data = await fetchJSON(`${v.proxy}${v.proxy.includes("?") ? "&" : "?"}t=${Date.now()}`);
+                    if (!Array.isArray(data)) throw new Error("Worker returned no event list");
+                    const result = evaluateAws(v, data, "live");
+                    result.updated = now();
+                    return result;
+                }
                 if (v.type === "statuspage") {
                     const [summary, recent] = await Promise.all([
                         fetchJSON(`${v.url}/api/v2/summary.json`),
@@ -349,6 +357,7 @@
                 console.warn(`Live fetch failed for ${v.name}, using data.json`, err);
             }
             const c = cached[v.key];
+            if (v.type === "aws") return evaluateAws(v, c, "synced");
             if (v.type === "slack") return evaluateSlack(v, c, "cached");
             if (v.type === "gcp") return evaluateGcp(v, c, "cached");
             return evaluateStatuspage(v, c, null, "cached");
