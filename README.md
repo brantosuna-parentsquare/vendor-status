@@ -21,6 +21,7 @@ Add one line to `vendors.json`:
 | `type` | How to read the status page (see below) |
 | `url` | The vendor's public status page. Tiles and incidents link here |
 | `api` | Only for `slack`, `gcp` and `aws`: the JSON endpoint |
+| `proxy` | Optional, `aws` only. The URL of the Cloudflare Worker that relays the AWS feed. See [`worker/README.md`](worker/README.md) |
 | `regions` | Optional, `aws` only. A list of region codes such as `["us-east-1", "us-west-2"]`. Only events in those regions (plus global services) count toward the tile. Leave it out to count every region |
 | `components` | Optional. Set to `false` to ignore per-component states and use only the page's overall status. Use this for pages with hundreds of components (e.g. Cloudflare's data centers) |
 
@@ -32,7 +33,7 @@ Supported `type` values:
   - Google Cloud: `url` `https://status.cloud.google.com`, `api` `https://status.cloud.google.com/incidents.json`
   - Google Workspace: `url` `https://www.google.com/appsstatus/dashboard`, `api` `https://www.google.com/appsstatus/dashboard/incidents.json`
 
-- **`aws`**: the AWS Health Dashboard's open-events feed. `url` `https://health.aws.amazon.com/health/status`, `api` `https://health.aws.amazon.com/public/currentevents`. AWS doesn't let browsers read this feed from other sites, so the AWS tile always uses the workflow's copy in `data.json` and is labelled "synced". It's as fresh as the last workflow run. The feed lists only events that are still open, so resolved AWS events don't appear in the 7-day history.
+- **`aws`**: the AWS Health Dashboard's open-events feed. `url` `https://health.aws.amazon.com/health/status`, `api` `https://health.aws.amazon.com/public/currentevents`. AWS doesn't let browsers read this feed from other sites, so the page reads it live through a small Cloudflare Worker set in `proxy` ([setup steps](worker/README.md)). Without a `proxy`, or when the Worker fails, the AWS tile uses the workflow's copy in `data.json` and is labelled "synced"; that copy is as fresh as the last workflow run. The feed lists only events that are still open, so resolved AWS events don't appear in the 7-day history.
 
 A vendor on a different platform needs a new reader: one function in `index.html` and one in the workflow.
 
