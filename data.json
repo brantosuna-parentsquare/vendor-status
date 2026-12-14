@@ -11,7 +11,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "slack": {
     "status": "active",
@@ -49,7 +49,7 @@
         ]
       }
     ],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "hubspot": {
     "page": {
@@ -63,7 +63,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "asana": {
     "page": {
@@ -77,7 +77,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "zoom": {
     "page": {
@@ -89,7 +89,16 @@
       "description": "All Systems Operational"
     },
     "components": [],
-    "incidents": [],
+    "incidents": [
+      {
+        "id": "98k7b83w28w0",
+        "name": "Service Degradation Affecting Zoom billing & payments pages.",
+        "status": "monitoring",
+        "impact": "minor",
+        "created_at": "2026-12-14T02:39:26.220-08:00",
+        "started_at": "2026-12-14T02:39:26.212-08:00"
+      }
+    ],
     "scheduled_maintenances": [
       {
         "id": "dxyqts5v1lxz",
@@ -100,7 +109,7 @@
         "started_at": "2026-12-09T01:19:57.794-08:00"
       }
     ],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "cloudflare": {
     "page": {
@@ -118,11 +127,6 @@
         "group": true
       },
       {
-        "name": "Amman, Jordan - (AMM)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Ahmedabad, India - (AMD)",
         "status": "partial_outage",
         "group": false
@@ -138,7 +142,12 @@
         "group": false
       },
       {
-        "name": "Ashburn, United States - (IAD)",
+        "name": "Algiers, Algeria - (ALG)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Almaty, Kazakhstan - (ALA)",
         "status": "under_maintenance",
         "group": false
       },
@@ -148,12 +157,22 @@
         "group": false
       },
       {
-        "name": "Atlanta, United States - (ATL)",
+        "name": "Baku, Azerbaijan - (GYD)",
         "status": "under_maintenance",
         "group": false
       },
       {
         "name": "Bangalore, India - (BLR)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Belém, Brazil - (BEL)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Bangkok, Thailand - (BKK)",
         "status": "under_maintenance",
         "group": false
       },
@@ -173,7 +192,7 @@
         "group": false
       },
       {
-        "name": "Dammam, Saudi Arabia - (DMM)",
+        "name": "Doha, Qatar - (DOH)",
         "status": "under_maintenance",
         "group": false
       },
@@ -183,17 +202,7 @@
         "group": false
       },
       {
-        "name": "Djibouti, Djibouti - (JIB)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Erbil, Iraq - (EBL)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Chicago, United States - (ORD)",
         "status": "under_maintenance",
         "group": false
       },
@@ -228,7 +237,12 @@
         "group": false
       },
       {
-        "name": "Dallas, United States - (DFW)",
+        "name": "Frankfurt, Germany - (FRA)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Muscat, Oman - (MCT)",
         "status": "under_maintenance",
         "group": false
       },
@@ -238,19 +252,44 @@
         "group": false
       },
       {
+        "name": "Dhaka, Bangladesh - (DAC)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Fortaleza, Brazil - (FOR)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Foshan, China - (FUO)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
         "name": "North America",
         "status": "partial_outage",
         "group": true
       },
       {
-        "name": "Fuzhou, China - (FOC)",
+        "name": "Nairobi, Kenya - (NBO)",
         "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Fuzhou, China - (FOC)",
+        "status": "partial_outage",
         "group": false
       },
       {
         "name": "Europe",
         "status": "partial_outage",
         "group": true
+      },
+      {
+        "name": "Istanbul, Turkey - (IST)",
+        "status": "under_maintenance",
+        "group": false
       },
       {
         "name": "Guatemala City, Guatemala - (GUA)",
@@ -264,6 +303,11 @@
       },
       {
         "name": "Tel Aviv, Israel - (TLV)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Izmir, Turkey - (ADB)",
         "status": "under_maintenance",
         "group": false
       },
@@ -303,23 +347,28 @@
         "group": false
       },
       {
-        "name": "Las Vegas, United States - (LAS)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Hyderabad, India - (HYD)",
         "status": "under_maintenance",
         "group": false
       },
       {
-        "name": "Madrid, Spain - (MAD)",
-        "status": "under_maintenance",
+        "name": "Manaus, Brazil - (MAO)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Islamabad, Pakistan - (ISB)",
+        "status": "partial_outage",
         "group": false
       },
       {
         "name": "Jakarta, Indonesia - (CGK)",
         "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Neuquen, Argentina - (NQN)",
+        "status": "partial_outage",
         "group": false
       },
       {
@@ -338,23 +387,23 @@
         "group": false
       },
       {
+        "name": "Porto Alegre, Brazil - (POA)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Minsk, Belarus - (MSQ)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
         "name": "Johor Bahru, Malaysia - (JHB)",
         "status": "partial_outage",
         "group": false
       },
       {
-        "name": "Quito, Ecuador - (UIO)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
         "name": "Kanpur, India - (KNU)",
         "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Newark, United States - (EWR)",
-        "status": "under_maintenance",
         "group": false
       },
       {
@@ -373,7 +422,22 @@
         "group": false
       },
       {
-        "name": "Kolkata, India - (CCU)",
+        "name": "Kathmandu, Nepal - (KTM)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Santiago, Chile - (SCL)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
+        "name": "Lusaka, Zambia - (LUN)",
+        "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Kuala Lumpur, Malaysia - (KUL)",
         "status": "under_maintenance",
         "group": false
       },
@@ -393,6 +457,11 @@
         "group": false
       },
       {
+        "name": "São Paulo, Brazil - (GRU)",
+        "status": "under_maintenance",
+        "group": false
+      },
+      {
         "name": "Richmond, United States - (RIC)",
         "status": "partial_outage",
         "group": false
@@ -400,6 +469,11 @@
       {
         "name": "Lilongwe, Malawi - (LLW)",
         "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Male, Maldives - (MLE)",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -443,11 +517,6 @@
         "group": false
       },
       {
-        "name": "Chapeco, Brazil - (XAP)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
         "name": "Sioux Falls, United States - (FSD)",
         "status": "under_maintenance",
         "group": false
@@ -475,6 +544,11 @@
       {
         "name": "Tampa, United States - (TPA)",
         "status": "partial_outage",
+        "group": false
+      },
+      {
+        "name": "Singapore, Singapore - (SIN)",
+        "status": "under_maintenance",
         "group": false
       },
       {
@@ -570,23 +644,71 @@
     ],
     "scheduled_maintenances": [
       {
-        "id": "d43ptcts3jsh",
-        "name": "ORD (Chicago) on 2026-12-14",
+        "id": "ks1yum66lilv",
+        "name": "BKK (Bangkok) on 2026-12-14",
         "status": "in_progress",
         "impact": "maintenance",
-        "created_at": "2026-12-04T16:51:12.280Z",
-        "started_at": "2026-12-14T08:00:00.000Z"
+        "created_at": "2026-12-14T20:07:03.654Z",
+        "started_at": "2026-12-14T21:30:00.000Z"
+      },
+      {
+        "id": "27fimg5gsehl",
+        "name": "FOR (Fortaleza) on 2026-12-14",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-14T20:00:03.918Z",
+        "started_at": "2026-12-14T21:00:00.000Z"
+      },
+      {
+        "id": "7dhrv6mgxn15",
+        "name": "CNF (Belo Horizonte) on 2026-12-14",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-14T20:00:03.918Z",
+        "started_at": "2026-12-14T21:00:00.000Z"
+      },
+      {
+        "id": "ipcubswcvlwd",
+        "name": "BEL (Belém) on 2026-12-14",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-14T20:00:03.918Z",
+        "started_at": "2026-12-14T21:00:00.000Z"
+      },
+      {
+        "id": "0fy6gsveirls",
+        "name": "POA (Porto Alegre) on 2026-12-14",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-14T20:00:03.918Z",
+        "started_at": "2026-12-14T21:00:00.000Z"
+      },
+      {
+        "id": "cwpld4b1lgcg",
+        "name": "MAO (Manaus) on 2026-12-14",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-14T20:00:03.918Z",
+        "started_at": "2026-12-14T21:00:00.000Z"
+      },
+      {
+        "id": "rjv72moeuff7",
+        "name": "SIN (Singapore) on 2026-12-14",
+        "status": "in_progress",
+        "impact": "maintenance",
+        "created_at": "2026-12-04T17:28:42.213Z",
+        "started_at": "2026-12-14T18:00:00.000Z"
       }
     ],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "gcp": {
     "incidents": [],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "gworkspace": {
     "incidents": [],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "jira": {
     "page": {
@@ -600,7 +722,7 @@
     "components": [],
     "incidents": [],
     "scheduled_maintenances": [],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   },
   "aws": {
     "events": [
@@ -623,6 +745,6 @@
         "summary": "Region Availability"
       }
     ],
-    "updated": "2026-12-14T09:58:43Z"
+    "updated": "2026-12-14T21:35:09Z"
   }
 }
