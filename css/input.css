@@ -1,0 +1,19 @@
+/* Source for css/app.css. Rebuilt by the "Build CSS" workflow when this file,
+   index.html or js/ changes; locally: npm install && npm run build:css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.loading-spin { animation: spin 1s linear infinite; }
+@keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); } }
+.pulse-red { animation: pulse-red 1.6s ease-in-out infinite; }
+#debug-log { display: none; }
+#debug-log.active { display: block; }
+[hidden] { display: none !important; }
+
+/* Scrollbar for the history box */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }  /* slate-800 */
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #334155; }                 /* slate-700 */

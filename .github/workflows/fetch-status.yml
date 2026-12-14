@@ -1,11 +1,15 @@
 name: Sync Vendor Status
 
-# Backup data for the dashboard. The page reads vendors live in the browser and only
-# falls back to data.json when a live call fails. Note that GitHub throttles scheduled
-# runs, so in practice this runs far less often than every 10 minutes.
+# Backup copy of every vendor's status in data.json. The page reads vendors live, then falls
+# back to the Worker's 5-minute snapshot, and only uses data.json when both fail.
+# data.json is only committed when a vendor's status actually changed.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 * * * *'   # hourly (GitHub often runs scheduled jobs late, which is fine for a backup)
+  # Also right after the vendor list or the feed readers change, so the backup matches them.
+  push:
+    branches: [main]
+    paths: ['vendors.json', 'js/feeds.js', 'scripts/snapshot.mjs']
   workflow_dispatch:
 
 permissions:
@@ -24,102 +28,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch Data
-        run: |
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-          NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-          WEEK_AGO=$(date -u -d "7 days ago" +"%Y-%m-%dT%H:%M:%SZ")
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-          # Fetch a URL to a file; on failure write an error marker instead.
-          fetch_json() {
-            if ! curl -H "User-Agent: $UA" -L -s -f --max-time 60 "$1" -o "$2" || ! jq empty "$2" 2>/dev/null; then
-              echo '{"error":"fetch failed"}' > "$2"
-            fi
-          }
+      - name: Fetch data
+        run: node scripts/snapshot.mjs vendors.json data.json
 
-          # Each reader writes <key>.json for one vendor.
-          # 1. Atlassian Statuspage: keep only what the dashboard uses
-          #    (non-operational components, open incidents, in-progress maintenance).
-          read_statuspage() {
-            fetch_json "$1/api/v2/summary.json" "$2.raw"
-            jq --arg now "$NOW" '
-              if .error then . + {updated: $now} else {
-                page: {name: .page.name, url: .page.url},
-                status: .status,
-                components: [(.components // [])[] | select(.status != "operational") | {name, status, group}],
-                incidents: [(.incidents // [])[] | {id, name, status, impact, created_at, started_at}],
-                scheduled_maintenances: [(.scheduled_maintenances // [])[] | select(.status == "in_progress") | {id, name, status, impact, created_at, started_at}],
-                updated: $now
-              } end' "$2.raw" > "$2"
-          }
-
-          # 2. Slack status API
-          read_slack() {
-            fetch_json "$1" "$2.raw"
-            jq --arg now "$NOW" '. + {updated: $now}' "$2.raw" > "$2"
-          }
-
-          # 3. Google Cloud: open incidents plus anything from the last 7 days
-          read_gcp() {
-            fetch_json "$1" "$2.raw"
-            jq --arg now "$NOW" --arg since "$WEEK_AGO" '
-              if type == "object" and .error then . + {updated: $now} else {
-                incidents: [.[] | select(.end == null or .end == "" or .begin >= $since) | {
-                  id, external_desc, begin, end, severity, status_impact, uri,
-                  most_recent_update: {status: .most_recent_update.status},
-                  affected_products: [(.affected_products // [])[] | .title]
-                }],
-                updated: $now
-              } end' "$2.raw" > "$2"
-          }
-
-          # 4. AWS Health Dashboard: open events. AWS serves UTF-16 with a BOM, so convert first.
-          read_aws() {
-            if curl -H "User-Agent: $UA" -L -s -f --max-time 60 "$1" -o "$2.bin"; then
-              case "$(head -c 2 "$2.bin" | od -An -tx1 | tr -d ' ')" in
-                fffe|feff) iconv -f UTF-16 -t UTF-8 "$2.bin" > "$2.raw" || echo '{"error":"decode failed"}' > "$2.raw" ;;
-                *)         mv "$2.bin" "$2.raw" ;;
-              esac
-              jq empty "$2.raw" 2>/dev/null || echo '{"error":"fetch failed"}' > "$2.raw"
-            else
-              echo '{"error":"fetch failed"}' > "$2.raw"
-            fi
-            jq --arg now "$NOW" '
-              if type == "object" and .error then . + {updated: $now} else {
-                events: [.[] | {arn, date, region_name, service, service_name, status, summary}],
-                updated: $now
-              } end' "$2.raw" > "$2"
-          }
-
-          # Fetch every vendor in vendors.json and assemble data.json
-          echo '{}' > data.new.json
-          jq -c '.[]' vendors.json | while read -r vendor; do
-            KEY=$(jq -r '.key' <<< "$vendor")
-            TYPE=$(jq -r '.type' <<< "$vendor")
-            URL=$(jq -r '.url | sub("/+$"; "")' <<< "$vendor")
-            API=$(jq -r '.api // .url' <<< "$vendor")
-            echo "Fetching $KEY ($TYPE)"
-            case "$TYPE" in
-              statuspage) read_statuspage "$URL" "$KEY.json" ;;
-              slack)      read_slack "$API" "$KEY.json" ;;
-              gcp)        read_gcp "$API" "$KEY.json" ;;
-              aws)        read_aws "$API" "$KEY.json" ;;
-              *)          echo "::warning::Unknown vendor type '$TYPE' for $KEY"
-                          jq -n --arg now "$NOW" '{error: "unknown vendor type", updated: $now}' > "$KEY.json" ;;
-            esac
-            jq --arg k "$KEY" --slurpfile v "$KEY.json" '. + {($k): $v[0]}' data.new.json > data.tmp.json
-            mv data.tmp.json data.new.json
-          done
-          mv data.new.json data.json
-
-      - name: Commit and Push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit and push
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff-index --quiet HEAD && exit 0
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
           git commit -m "Update status data [skip ci]"
           # Pick up anything pushed while this run was fetching, then push.
           git pull --rebase --quiet

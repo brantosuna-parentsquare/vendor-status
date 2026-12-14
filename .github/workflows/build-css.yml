@@ -1,0 +1,37 @@
+name: Build CSS
+
+# Rebuilds css/app.css (Tailwind) when the page's markup, scripts or styles change,
+# and commits it if it changed. Locally: npm install && npm run build:css
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'js/**', 'css/input.css', 'tailwind.config.cjs', 'package.json', 'package-lock.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-css
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:css
+      - name: Commit if changed
+        run: |
+          git add css/app.css
+          git diff --cached --quiet && { echo "css/app.css is up to date."; exit 0; }
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild css/app.css"
+          git pull --rebase --quiet
+          git push

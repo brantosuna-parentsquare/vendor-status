@@ -2,9 +2,24 @@
 
 A single-page dashboard (`index.html`, served by GitHub Pages) showing the status of the vendors we depend on.
 
-- The page reads each vendor's status **live** in the browser every 5 minutes.
-- `.github/workflows/fetch-status.yml` saves a backup copy to `data.json`. The page uses it for any vendor whose live check fails.
-- **`vendors.json` is the single list of vendors.** Both the page and the workflow read it.
+- The page reads each vendor's status **live** in the browser every 5 minutes, and right away when you come back to the tab.
+- When a live check fails, the page uses the **Cloudflare Worker's** snapshot (`worker/`), which checks every vendor every 5 minutes and also sends the **Slack alerts**. Those tiles say "via relay". See [`worker/README.md`](worker/README.md).
+- When the Worker can't be reached either, the page uses `data.json`, a backup written hourly by `.github/workflows/fetch-status.yml` (only committed when something changed). Those tiles say "backup".
+- **`vendors.json` is the single list of vendors.** The page, the Worker and the workflow all read it.
+- **`js/feeds.js` holds the feed readers and status rules**, shared by all three.
+- Click a tile to show only that vendor's incidents. Upcoming maintenance from Statuspage vendors is listed above the history.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The page layout |
+| `js/app.js` | The page's behaviour: loading, tiles, history, alerts |
+| `js/feeds.js` | Feed readers and status rules (shared) |
+| `css/app.css` | Built styles. Don't edit: change `css/input.css` or the classes in the HTML/JS, and the **Build CSS** workflow rebuilds it |
+| `worker/` | The Cloudflare Worker |
+| `scripts/` | The backup script and the `vendors.json` check |
+| `tests/` | Tests, run with `npm test` (no network needed) |
 
 ## Add a vendor
 
@@ -33,15 +48,15 @@ Supported `type` values:
   - Google Cloud: `url` `https://status.cloud.google.com`, `api` `https://status.cloud.google.com/incidents.json`
   - Google Workspace: `url` `https://www.google.com/appsstatus/dashboard`, `api` `https://www.google.com/appsstatus/dashboard/incidents.json`
 
-- **`aws`**: the AWS Health Dashboard's open-events feed. `url` `https://health.aws.amazon.com/health/status`, `api` `https://health.aws.amazon.com/public/currentevents`. AWS doesn't let browsers read this feed from other sites, so the page reads it live through a small Cloudflare Worker set in `proxy` ([setup steps](worker/README.md)). Without a `proxy`, or when the Worker fails, the AWS tile uses the workflow's copy in `data.json` and is labelled "synced"; that copy is as fresh as the last workflow run. The feed lists only events that are still open, so resolved AWS events don't appear in the 7-day history.
+- **`aws`**: the AWS Health Dashboard's open-events feed. `url` `https://health.aws.amazon.com/health/status`, `api` `https://health.aws.amazon.com/public/currentevents`. AWS doesn't let browsers read this feed from other sites, so the page reads it live through the Cloudflare Worker set in `proxy` ([setup steps](worker/README.md)). The feed lists only events that are still open, so resolved AWS events don't appear in the 7-day history.
 
-A vendor on a different platform needs a new reader: one function in `index.html` and one in the workflow.
+A vendor on a different platform needs a new reader and evaluator in `js/feeds.js` (one place for the page, the Worker and the workflow), plus its type added to `scripts/check-vendors.sh`.
 
-The new tile appears on the next page load. Run **Actions → Sync Vendor Status → Run workflow** to fill in its backup data.
+The new tile appears on the next page load. Merging the change to `main` also redeploys the Worker and refreshes `data.json`.
 
 ## Remove a vendor
 
-Delete its line from `vendors.json`. Its backup data drops out of `data.json` on the next workflow run.
+Delete its line from `vendors.json`. The Worker and `data.json` drop it on the next deploy and sync.
 
 Keep the file valid JSON: entries are separated by commas, and there's no comma after the last one.
 

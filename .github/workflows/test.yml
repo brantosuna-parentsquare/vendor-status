@@ -1,0 +1,24 @@
+name: Test
+
+on:
+  push:
+    paths: ['js/**', 'worker/**', 'scripts/**', 'tests/**', 'vendors.json', 'package.json', '.github/workflows/test.yml']
+  pull_request:
+    paths: ['js/**', 'worker/**', 'scripts/**', 'tests/**', 'vendors.json', 'package.json', '.github/workflows/test.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Worker bundles
+        working-directory: worker
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/worker-build
