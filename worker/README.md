@@ -30,4 +30,15 @@ and is labelled "synced", as before.
 
 ## Updating the Worker
 
-Edit `aws-status.js` here, then repeat step 4 to paste the new version into Cloudflare.
+Edit `aws-status.js` here and merge it to `main`. The **Deploy Worker** workflow
+(`.github/workflows/deploy-worker.yml`) deploys it to Cloudflare with the settings in `wrangler.toml`.
+
+The workflow needs two repository secrets, added once under
+**Settings → Secrets and variables → Actions → New repository secret**:
+
+- `CLOUDFLARE_API_TOKEN`: in Cloudflare, open **My Profile → API Tokens → Create Token** and use the
+  **Edit Cloudflare Workers** template.
+- `CLOUDFLARE_ACCOUNT_ID`: shown on the **Workers & Pages** overview page.
+
+Until both are set, the workflow skips the deploy with a warning, and you can still paste the code
+in by hand as in step 4. To redeploy without a code change, run **Actions → Deploy Worker → Run workflow**.

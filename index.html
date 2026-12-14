@@ -167,7 +167,9 @@
         async function loadVendorList() {
             const list = await fetchJSON('./vendors.json?t=' + Date.now());
             if (!Array.isArray(list) || !list.length) throw new Error("vendors.json is empty or not a list");
-            vendors = list.filter(v => v && v.key && v.name && v.url && v.type);
+            vendors = list.filter(v => v && v.key && v.name && v.url && v.type)
+                // Drop trailing slashes so "https://x.com/" and "https://x.com" build the same links.
+                .map(v => ({ ...v, url: String(v.url).replace(/\/+$/, "") }));
             renderSkeleton();
         }
 
@@ -365,7 +367,13 @@
 
         // ---------- sync ----------
 
+        let syncing = false;
+        let lastSyncAt = 0;
+
         async function fetchAllData() {
+            if (syncing) return;
+            syncing = true;
+            lastSyncAt = Date.now();
             const btn = document.getElementById('refresh-btn');
             const icon = document.getElementById('refresh-icon');
             const lastUpdateText = document.getElementById('last-update');
@@ -400,6 +408,7 @@
                     container.innerHTML = `<div class="col-span-full p-4 bg-rose-900/20 border border-rose-500 text-rose-400 rounded-xl text-sm font-mono">ERROR: Failed to load vendor status (${escapeHtml(err.message)}). Check vendors.json and GitHub Actions.</div>`;
                 }
             } finally {
+                syncing = false;
                 if (btn) btn.disabled = false;
                 if (icon) icon.classList.remove('loading-spin');
             }
@@ -505,7 +514,19 @@
                 </div>`;
         }
 
+        // Newest open incident for a tile's headline (resolved ones are history only).
+        function openIncidents(res) {
+            return res.incidents
+                .filter(i => !RESOLVED_STATUSES.includes(i.status))
+                .sort((a, b) => new Date(b.time) - new Date(a.time));
+        }
+
         function renderTile(res) {
+            const open = res.rank >= 1 ? openIncidents(res) : [];
+            const headlineHtml = open.length ? `
+                <p class="mt-2 text-sm text-slate-100 font-medium leading-snug line-clamp-2" title="${escapeHtml(open[0].title)}">
+                    ${escapeHtml(open[0].title)}${open.length > 1 ? ` <span class="text-xs text-slate-500 font-normal">+${open.length - 1} more</span>` : ""}
+                </p>` : "";
             const shown = res.affected.slice(0, MAX_COMPONENTS_SHOWN);
             const more = res.affected.length - shown.length;
             const affectedHtml = res.rank >= 1 && shown.length ? `
@@ -530,6 +551,7 @@
                             <span class="h-2.5 w-2.5 rounded-full bg-${res.color}-500 mr-2 shrink-0 ${res.rank >= 4 ? 'pulse-red' : ''}" aria-hidden="true"></span>
                             <span class="text-${res.color}-400 font-mono text-sm font-bold uppercase tracking-wide">${escapeHtml(res.status)}</span>
                         </div>
+                        ${headlineHtml}
                         ${affectedHtml}
                     </div>
                     <div class="text-xs font-mono text-slate-400 mt-4" title="${res.updated ? escapeHtml(new Date(res.updated).toLocaleString()) : ''}">
@@ -593,11 +615,25 @@
         renderAlertsButton();
         fetchAllData();
 
-        // Auto-Sync every 5 minutes
-        setInterval(fetchAllData, 300000);
+        const SYNC_EVERY_MS = 5 * 60 * 1000;
+
+        // Auto-sync every 5 minutes. While the tab is hidden, skip it unless desktop alerts
+        // are on (alerts need background checks to fire).
+        setInterval(() => {
+            if (document.hidden && !alertsEnabled()) return;
+            if (Date.now() - lastSyncAt < SYNC_EVERY_MS - 10000) return;  // synced recently (tab return or button)
+            fetchAllData();
+        }, SYNC_EVERY_MS);
+
+        // Coming back to the tab: sync right away if the data is more than a minute old.
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) return;
+            if (Date.now() - lastSyncAt > 60000) fetchAllData();
+            else if (lastResults) renderDashboard(lastResults);
+        });
 
         // Keep the "Updated X ago" labels current between syncs
-        setInterval(() => { if (lastResults) renderDashboard(lastResults); }, 60000);
+        setInterval(() => { if (lastResults && !document.hidden) renderDashboard(lastResults); }, 60000);
     </script>
 </body>
 </html>

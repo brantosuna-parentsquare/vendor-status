@@ -44,3 +44,7 @@ The new tile appears on the next page load. Run **Actions → Sync Vendor Status
 Delete its line from `vendors.json`. Its backup data drops out of `data.json` on the next workflow run.
 
 Keep the file valid JSON: entries are separated by commas, and there's no comma after the last one.
+
+## Checking the vendor list
+
+Every change to `vendors.json` runs the **Check vendors.json** workflow, which fails with a clear message on invalid JSON, a missing field, a duplicate `key`, an unknown `type`, or a missing `api`. To run the same check locally: `scripts/check-vendors.sh` (needs `jq`).

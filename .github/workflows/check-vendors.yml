@@ -1,0 +1,20 @@
+name: Check vendors.json
+
+# Catches typos in the vendor list before they reach the dashboard,
+# which would otherwise quietly skip a bad entry.
+on:
+  push:
+    paths: ['vendors.json', 'scripts/check-vendors.sh', '.github/workflows/check-vendors.yml']
+  pull_request:
+    paths: ['vendors.json', 'scripts/check-vendors.sh', '.github/workflows/check-vendors.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/check-vendors.sh vendors.json

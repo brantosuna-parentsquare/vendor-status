@@ -1,0 +1,6 @@
+# Cloudflare Worker settings, used by .github/workflows/deploy-worker.yml.
+# "name" must match the Worker already running (aws-status.<subdomain>.workers.dev).
+name = "aws-status"
+main = "aws-status.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
