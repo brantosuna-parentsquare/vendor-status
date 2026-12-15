@@ -34,25 +34,29 @@
 
         <div id="status-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"></div>
 
-        <section id="maintenance-section" class="mb-12" hidden>
-            <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest">
-                Upcoming Maintenance <span class="normal-case font-medium tracking-normal text-slate-500">· next <span id="upcoming-days"></span> days</span>
-            </h2>
-            <div id="maintenance-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800"></div>
-        </section>
+        <!-- Incident History on the left, Upcoming Maintenance in a narrower column on the right (stacked on small screens).
+             When there is no maintenance, its section is hidden and the history takes the full width. -->
+        <div class="flex flex-col lg:flex-row lg:items-start gap-12 lg:gap-6">
+            <section id="history-section" class="scroll-mt-6 flex-1 min-w-0 w-full">
+                <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest flex flex-wrap gap-3 justify-between items-center">
+                    <span class="flex flex-wrap items-center gap-2">
+                        <span>Incident History <span class="normal-case font-medium tracking-normal text-slate-500">· last <span id="history-days"></span> days</span></span>
+                        <span id="history-filter"></span>
+                    </span>
+                    <label class="normal-case tracking-normal font-medium text-xs text-slate-400 flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="hide-resolved" class="accent-slate-400"> Hide resolved
+                    </label>
+                </h2>
+                <div id="history-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
+            </section>
 
-        <section id="history-section" class="scroll-mt-6">
-            <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest flex flex-wrap gap-3 justify-between items-center">
-                <span class="flex flex-wrap items-center gap-2">
-                    <span>Incident History <span class="normal-case font-medium tracking-normal text-slate-500">· last <span id="history-days"></span> days</span></span>
-                    <span id="history-filter"></span>
-                </span>
-                <label class="normal-case tracking-normal font-medium text-xs text-slate-400 flex items-center gap-2 cursor-pointer select-none">
-                    <input type="checkbox" id="hide-resolved" class="accent-slate-400"> Hide resolved
-                </label>
-            </h2>
-            <div id="history-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
-        </section>
+            <section id="maintenance-section" class="w-full lg:w-80 lg:shrink-0" hidden>
+                <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest">
+                    Upcoming Maintenance <span class="normal-case font-medium tracking-normal text-slate-500">· next <span id="upcoming-days"></span> days</span>
+                </h2>
+                <div id="maintenance-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
+            </section>
+        </div>
 
         <div id="debug-log" class="mt-12">
             <h2 class="text-xs font-mono text-rose-500 mb-2">RAW_JSON_OUTPUT:</h2>
