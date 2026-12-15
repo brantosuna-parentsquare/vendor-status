@@ -1,0 +1,14 @@
+{
+  "name": "vendor-status",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.cjs -i css/input.css -o css/app.css --minify",
+    "check": "scripts/check-vendors.sh vendors.json",
+    "snapshot": "node scripts/snapshot.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

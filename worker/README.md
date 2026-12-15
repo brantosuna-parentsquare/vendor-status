@@ -1,44 +1,45 @@
-# AWS status relay (Cloudflare Worker)
+# Status relay (Cloudflare Worker)
 
-AWS doesn't let browsers read its status feed from other sites, so the dashboard reads it
-through this small Worker. It fetches only `https://health.aws.amazon.com/public/currentevents`,
-adds CORS headers, converts AWS's UTF-16 to plain JSON, and caches the result for 60 seconds.
-The free Cloudflare plan (100,000 requests a day) is far more than the dashboard needs.
+`status-relay.js` runs on Cloudflare's free plan and does three jobs for the dashboard:
 
-If the Worker is missing or down, the AWS tile falls back to the workflow's copy in `data.json`
-and is labelled "synced", as before.
+1. **AWS relay** (`GET /`): AWS doesn't let browsers read its status feed from other sites, so the
+   page reads it through the Worker, which adds CORS headers and converts AWS's UTF-16 to plain JSON.
+2. **5-minute check** (`GET /status`): every 5 minutes the Worker checks every vendor in
+   `vendors.json` and saves the result in a KV namespace. The page uses this snapshot for any vendor
+   it can't read live, and labels those tiles "via relay".
+3. **Slack alerts**: when a vendor reaches Incident level or gets worse, or recovers, the Worker
+   posts to a Slack channel. This works even when nobody has the dashboard open.
 
-## Set it up (about 5 minutes)
+It only fetches the feeds listed in `vendors.json`, which is built into the Worker when it's
+deployed, so it can't be used as an open proxy. The status rules come from `../js/feeds.js`,
+the same file the page uses.
 
-1. Sign up for a free account at https://dash.cloudflare.com/sign-up and verify your email.
-   No domain or payment details are needed.
-2. In the dashboard, open **Compute (Workers) → Workers & Pages**, then **Create → Create Worker**
-   (choose the "Hello World" starter if asked).
-3. Name it `aws-status`, then click **Deploy**.
-4. Click **Edit code**. Delete everything in the editor, paste the whole of
-   [`aws-status.js`](aws-status.js), then click **Deploy**.
-5. Copy the Worker's URL, shown at the top. It looks like
-   `https://aws-status.<your-subdomain>.workers.dev`. Open it in a browser: you should see
-   `[]` (no open AWS events) or a list of events.
-6. In this repository, edit `vendors.json` and add the URL to the AWS line as `"proxy"`:
+The Worker is still named `aws-status`, so its URL in `vendors.json` didn't change.
 
-   ```json
-   { "name": "AWS", "key": "aws", "type": "aws", "url": "https://health.aws.amazon.com/health/status", "api": "https://health.aws.amazon.com/public/currentevents", "proxy": "https://aws-status.<your-subdomain>.workers.dev" }
-   ```
+## Deploying
 
-   Commit it. After GitHub Pages redeploys (a minute or two), the AWS tile says "live".
+The **Deploy Worker** workflow (`.github/workflows/deploy-worker.yml`) deploys automatically when
+`worker/`, `js/feeds.js` or `vendors.json` changes on `main`. On its first run it also creates the
+KV namespace (`vendor-status-state`). You can run it by hand from **Actions → Deploy Worker → Run workflow**.
 
-## Updating the Worker
-
-Edit `aws-status.js` here and merge it to `main`. The **Deploy Worker** workflow
-(`.github/workflows/deploy-worker.yml`) deploys it to Cloudflare with the settings in `wrangler.toml`.
-
-The workflow needs two repository secrets, added once under
+It needs these repository secrets, added under
 **Settings → Secrets and variables → Actions → New repository secret**:
 
-- `CLOUDFLARE_API_TOKEN`: in Cloudflare, open **My Profile → API Tokens → Create Token** and use the
-  **Edit Cloudflare Workers** template.
-- `CLOUDFLARE_ACCOUNT_ID`: shown on the **Workers & Pages** overview page.
+| Secret | Required | Where to get it |
+|---|---|---|
+| `CLOUDFLARE_API_TOKEN` | yes | Cloudflare: **My Profile → API Tokens → Create Token**, template **Edit Cloudflare Workers** |
+| `CLOUDFLARE_ACCOUNT_ID` | yes | Shown on the **Workers & Pages** overview page |
+| `SLACK_WEBHOOK_URL` | no | Slack: create an app with **Incoming Webhooks** for the channel. Leave it out to turn alerts off |
 
-Until both are set, the workflow skips the deploy with a warning, and you can still paste the code
-in by hand as in step 4. To redeploy without a code change, run **Actions → Deploy Worker → Run workflow**.
+Until the two required secrets are set, the workflow skips the deploy with a warning.
+
+The Worker is now more than one file, so pasting it into Cloudflare's editor no longer works.
+Deploy it with the workflow, or locally with `cd worker && npx wrangler@4 deploy` (after replacing
+`KV_NAMESPACE_ID` in `wrangler.toml` with the namespace's id).
+
+## Checking it
+
+- `https://aws-status.<your-subdomain>.workers.dev/` shows the open AWS events (`[]` when there are none).
+- `https://aws-status.<your-subdomain>.workers.dev/status` shows the latest snapshot. Right after the
+  first deploy it returns an error for up to 5 minutes, until the first check has run.
+- **Workers & Pages → aws-status → Logs** shows each scheduled run and any Slack errors.

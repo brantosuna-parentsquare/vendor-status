@@ -1,15 +1,17 @@
 name: Deploy Worker
 
-# Deploys worker/aws-status.js to Cloudflare whenever it changes on main,
-# so the code in this repository is always what is running.
-# Needs two repository secrets (Settings → Secrets and variables → Actions):
-#   CLOUDFLARE_API_TOKEN   an API token from the "Edit Cloudflare Workers" template
-#   CLOUDFLARE_ACCOUNT_ID  shown on the Workers & Pages overview page
-# Until they are set, this workflow skips the deploy with a warning instead of failing.
+# Deploys the Cloudflare Worker (worker/) whenever it, the shared feed code or the vendor list
+# changes on main, so the running Worker always matches this repository.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   required. An API token from the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  required. Shown on the Workers & Pages overview page
+#   SLACK_WEBHOOK_URL      optional. A Slack incoming-webhook URL for outage alerts
+# Until the two required ones are set, this workflow skips the deploy with a warning instead of failing.
 on:
   push:
     branches: [main]
-    paths: ['worker/**', '.github/workflows/deploy-worker.yml']
+    paths: ['worker/**', 'js/feeds.js', 'vendors.json', '.github/workflows/deploy-worker.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,23 +21,66 @@ concurrency:
   group: deploy-worker
   cancel-in-progress: false
 
+env:
+  KV_TITLE: vendor-status-state
+  WRANGLER: npx --yes wrangler@4
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
       HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run:
+        working-directory: worker
     steps:
       - name: Skip when Cloudflare secrets are missing
         if: env.HAS_TOKEN != 'true'
+        working-directory: .
         run: echo "::warning::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set, so the Worker was not deployed. See worker/README.md."
 
       - uses: actions/checkout@v4
         if: env.HAS_TOKEN == 'true'
 
+      - uses: actions/setup-node@v4
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: 22
+
+      # The Worker keeps its latest snapshot in a KV namespace. Create it on the first deploy,
+      # then reuse it by title.
+      - name: Find or create the KV namespace
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          find_id() { $WRANGLER kv namespace list 2>/dev/null | jq -r --arg t "$KV_TITLE" '[.[] | select(.title == $t)][0].id // empty'; }
+          ID=$(find_id)
+          if [ -z "$ID" ]; then
+            $WRANGLER kv namespace create "$KV_TITLE"
+            ID=$(find_id)
+          fi
+          [ -n "$ID" ] || { echo "::error::Could not find or create KV namespace $KV_TITLE"; exit 1; }
+          sed -i "s/KV_NAMESPACE_ID/$ID/" wrangler.toml
+          echo "Using KV namespace $ID"
+
+      - name: Set the dashboard link used in alerts
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          OWNER="${GITHUB_REPOSITORY%%/*}"; REPO="${GITHUB_REPOSITORY#*/}"
+          sed -i "s#^DASHBOARD_URL = .*#DASHBOARD_URL = \"https://${OWNER,,}.github.io/${REPO}/\"#" wrangler.toml
+
       - name: Deploy
         if: env.HAS_TOKEN == 'true'
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: worker
+        run: $WRANGLER deploy
+
+      - name: Update the Slack webhook secret
+        if: env.HAS_TOKEN == 'true'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -n "$SLACK_WEBHOOK_URL" ]; then
+            printf '%s' "$SLACK_WEBHOOK_URL" | $WRANGLER secret put SLACK_WEBHOOK_URL
+          else
+            echo "SLACK_WEBHOOK_URL is not set, so Slack alerts stay off."
+          fi

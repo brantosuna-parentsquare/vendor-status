@@ -1,6 +1,20 @@
 # Cloudflare Worker settings, used by .github/workflows/deploy-worker.yml.
-# "name" must match the Worker already running (aws-status.<subdomain>.workers.dev).
+# "name" must match the Worker already running (aws-status.<subdomain>.workers.dev),
+# so the URL in vendors.json keeps working.
 name = "aws-status"
-main = "aws-status.js"
+main = "status-relay.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# Check every vendor every 5 minutes.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+DASHBOARD_URL = "https://brantosuna-parentsquare.github.io/vendor-status/"
+
+# Where the latest snapshot is kept. The deploy workflow creates the namespace
+# the first time and fills in the id.
+[[kv_namespaces]]
+binding = "STATE"
+id = "KV_NAMESPACE_ID"
