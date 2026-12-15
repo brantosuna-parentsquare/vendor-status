@@ -1,648 +1,870 @@
 {
-  "parentsquare": {
-    "page": {
-      "name": "ParentSquare",
-      "url": "https://status.parentsquare.com"
-    },
-    "status": {
+  "updated": "2026-12-15T14:13:57.979Z",
+  "vendors": {
+    "parentsquare": {
       "indicator": "none",
-      "description": "All Systems Operational"
+      "description": "All Systems Operational",
+      "components": [],
+      "incidents": [
+        {
+          "id": "lks1f8zvj35m",
+          "name": "Canva Designs May Not Load in ParentSquare",
+          "status": "resolved",
+          "time": "2026-12-09T06:23:19.117-08:00"
+        }
+      ],
+      "maintenances": [],
+      "updated": "2026-12-15T14:13:57.481Z"
     },
-    "components": [],
-    "incidents": [],
-    "scheduled_maintenances": [],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "slack": {
-    "status": "active",
-    "date_created": "2026-12-08T14:21:22-08:00",
-    "date_updated": "2026-12-14T15:31:37-08:00",
-    "active_incidents": [
-      {
-        "id": 1584,
-        "title": "Hybrid Post-Quantum Encryption Updates",
-        "type": "notice",
-        "status": "active",
-        "url": "https://slack-status.com/2026-12/fba5a1806dc01de1",
-        "date_created": "2026-12-08T14:21:22-08:00",
-        "date_updated": "2026-12-14T15:31:37-08:00",
-        "notes": [
-          {
-            "body": "<p>Slack is updating how connections are encrypted, using hybrid post-quantum encryption to protect your data against future threats. The rollout will be gradual and starts <strong>Wednesday</strong> <strong>December 9th 2026. </strong>It will happen in phases over the course of the next two weeks and we will be posting updates here throughout. Reach out to our support team for any further questions. <br><br><strong>What you might see if something needs updating</strong></p><ul><li>Slack not loading or connecting</li><li>Issues that come and go while the rollout is in progress</li></ul><p><br></p><p>No action is required for most customers, but here are a few things worth confirming ahead of the change. If any of these apply to you, updating may help avoid disruption:&nbsp;</p><ul><li>You allowlist Slack by IP address<ul><li><em>We recommend allowlisting by domain instead: </em><a href=\"https://my.slack.com/help/URLS\"><em>https://my.slack.com/help/urls</em></a><em>&nbsp;or allowlisting the AWS ranges outlined here </em><a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html\"><em>https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html</em></a></li></ul></li><li>A corporate proxy or security gateway inspects traffic between your people and Slack</li><li>You run older older TLS libraries that only use SHA-1</li></ul>",
-            "date_created": "2026-12-08T14:21:22-08:00"
-          },
-          {
-            "body": "<p>We have started rolling out our updates. For any additional questions reach out to our support team. We anticipate that most customers will not see any impact.&nbsp;</p><p>We will be posting meaningful updates here throughout.</p>",
-            "date_created": "2026-12-09T09:25:06-08:00"
-          },
-          {
-            "body": "<p>We're continuing our phased rollout and have now reached the Asia-Pacific region, with the latest change applied at 11:12 UTC on December 11, 2026. Service health remains stable.<br>Some Windows users may see a short delay or a \"can't open this location\" prompt when opening Slack links from other desktop apps. Access isn't blocked, and we're assessing options to remove the delay.<br>From December 8 until 21:18 UTC on December 10, some desktop users had trouble loading file content, such as video previews. We resolved this issue at 21:18 UTC on December 10.<br><br>We'll be back with another update once we have news to share.</p>",
-            "date_created": "2026-12-11T04:46:06-08:00"
-          },
-          {
-            "body": "<p>We've now applied this phase of the rollout to all planned regions, completing the final region at 13:03 UTC on December 11. Service health remains stable. We're pausing further changes to monitor, and the next phase is planned to begin on December 14 at 17:00 UTC. Some customers may still see brief delays connecting to Slack. We'll provide an update when the next phase begins on December 14 at 17:00 UTC, or sooner if additional information becomes available.&nbsp;</p>",
-            "date_created": "2026-12-11T07:29:35-08:00"
-          },
-          {
-            "body": "<p>The next phase of rollout has commenced. As we closely monitor the environment some users may have experienced slower responses in the Asia-Pacific or EMEA regions intermittently for a total of 12 minutes between December 12 and December 14. We are managing capacity to keep the service health stable, and have not seen slow response times return.</p><p><br></p><p>We'll provide an update when the next phase begins on December 15, or sooner if additional information becomes available.&nbsp;</p>",
-            "date_created": "2026-12-14T15:31:37-08:00"
-          }
-        ],
-        "services": [
-          "Connectivity"
-        ]
-      }
-    ],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "hubspot": {
-    "page": {
-      "name": "HubSpot",
-      "url": "https://status.hubspot.com"
+    "slack": {
+      "status": "active",
+      "incidents": [
+        {
+          "id": 1584,
+          "title": "Hybrid Post-Quantum Encryption Updates",
+          "type": "notice",
+          "status": "active",
+          "url": "https://slack-status.com/2026-12/fba5a1806dc01de1",
+          "time": "2026-12-08T14:21:22-08:00",
+          "services": [
+            "Connectivity"
+          ]
+        }
+      ],
+      "updated": "2026-12-15T14:13:57.470Z"
     },
-    "status": {
+    "hubspot": {
       "indicator": "none",
-      "description": "All Systems Operational"
+      "description": "All Systems Operational",
+      "components": [],
+      "incidents": [],
+      "maintenances": [],
+      "updated": "2026-12-15T14:13:57.564Z"
     },
-    "components": [],
-    "incidents": [],
-    "scheduled_maintenances": [],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "asana": {
-    "page": {
-      "name": "Asana",
-      "url": "https://status.asana.com"
-    },
-    "status": {
+    "asana": {
       "indicator": "none",
-      "description": "All Systems Operational"
+      "description": "All Systems Operational",
+      "components": [],
+      "incidents": [],
+      "maintenances": [],
+      "updated": "2026-12-15T14:13:57.771Z"
     },
-    "components": [],
-    "incidents": [],
-    "scheduled_maintenances": [],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "zoom": {
-    "page": {
-      "name": "Zoom",
-      "url": "https://www.zoomstatus.com"
-    },
-    "status": {
+    "zoom": {
       "indicator": "none",
-      "description": "All Systems Operational"
+      "description": "All Systems Operational",
+      "components": [],
+      "incidents": [
+        {
+          "id": "98k7b83w28w0",
+          "name": "Service Degradation Affecting Zoom billing & payments pages.",
+          "status": "resolved",
+          "time": "2026-12-14T02:39:26.212-08:00"
+        },
+        {
+          "id": "v3tgxdp1pfn5",
+          "name": "Service Degradation Affecting a subset of users with ZVA",
+          "status": "resolved",
+          "time": "2026-12-14T14:21:53.294-08:00"
+        },
+        {
+          "id": "fjsk0ncpzk3j",
+          "name": "Subset of users may have experienced issues with Zoom Phone Voicemail and Recording",
+          "status": "resolved",
+          "time": "2026-12-14T06:53:44.455-08:00"
+        },
+        {
+          "id": "19x7tlf7cnb8",
+          "name": "Service Degradation Affecting Zoom Phone Outbound Calls in China Region",
+          "status": "resolved",
+          "time": "2026-12-14T02:14:51.134-08:00"
+        },
+        {
+          "id": "vzpb23lvw7c5",
+          "name": "Partial Outage Affecting WhatsApp Integration",
+          "status": "resolved",
+          "time": "2026-12-13T22:10:18.631-08:00"
+        },
+        {
+          "id": "yrmsrrbg9153",
+          "name": "Service Degradation Affecting Zoom Clinical Notes in United States",
+          "status": "resolved",
+          "time": "2026-12-11T16:01:00.272-08:00"
+        },
+        {
+          "id": "xd6vg7qtykrf",
+          "name": "Service Degradation Affecting Google Drive File sharing in Zoom Client",
+          "status": "resolved",
+          "time": "2026-12-10T02:40:41.071-08:00"
+        },
+        {
+          "id": "qk87c6g0q94f",
+          "name": "Service degradation affecting Number Feature changes for a subset of North American telephone numbers",
+          "status": "resolved",
+          "time": "2026-12-09T13:31:14.318-08:00"
+        },
+        {
+          "id": "46gxqcgp3jyt",
+          "name": "Service Degradation Affecting A Subset of Users with ZoomMate",
+          "status": "resolved",
+          "time": "2026-12-09T10:34:39.932-08:00"
+        }
+      ],
+      "maintenances": [
+        {
+          "id": "8569kmgbsd0w",
+          "name": "Zoom Audio Conference Infrastructure Upgrade (Europe - FRA): December 16, 2026 (No Operational Impact)",
+          "status": "scheduled",
+          "start": "2026-12-16T08:00:00.000-08:00",
+          "end": "2026-12-17T20:00:00.000-08:00"
+        },
+        {
+          "id": "5y5vr72x8kjt",
+          "name": "Network Maintenance in Chennai Datacenter : December 18, 2026",
+          "status": "scheduled",
+          "start": "2026-12-18T06:00:00.000-08:00",
+          "end": "2026-12-18T14:00:00.000-08:00"
+        },
+        {
+          "id": "3kv5xj75h7jw",
+          "name": "Network Maintenance in SJC Datacenter: December 18, 2026",
+          "status": "scheduled",
+          "start": "2026-12-18T22:00:00.000-08:00",
+          "end": "2026-12-19T04:00:00.000-08:00"
+        },
+        {
+          "id": "dxyqts5v1lxz",
+          "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
+          "status": "in_progress",
+          "start": "2026-12-11T18:00:00.000-08:00",
+          "end": "2026-12-20T23:00:00.000-08:00"
+        }
+      ],
+      "updated": "2026-12-15T14:13:57.737Z"
     },
-    "components": [],
-    "incidents": [],
-    "scheduled_maintenances": [
-      {
-        "id": "dxyqts5v1lxz",
-        "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-09T01:19:57.813-08:00",
-        "started_at": "2026-12-09T01:19:57.794-08:00"
-      }
-    ],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "cloudflare": {
-    "page": {
-      "name": "Cloudflare Status",
-      "url": "https://www.cloudflarestatus.com"
-    },
-    "status": {
+    "cloudflare": {
       "indicator": "minor",
-      "description": "Partially Degraded Service"
+      "description": "Partially Degraded Service",
+      "components": [
+        {
+          "name": "Cloudflare Sites and Services",
+          "status": "degraded_performance",
+          "group": true
+        },
+        {
+          "name": "Ahmedabad, India - (AMD)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Albuquerque, United States - (ABQ)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Arica, Chile - (ARI)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Annaba, Algeria - (AAE)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Bangalore, India - (BLR)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Belém, Brazil - (BEL)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Belo Horizonte, Brazil - (CNF)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Hagatna, Guam - (GUM)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Bogotá, Colombia - (BOG)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Erbil, Iraq - (EBL)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Sydney, Australia - (SYD)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Campinas, Brazil - (VCP)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Gaborone, Botswana - (GBE)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Chennai, India - (MAA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Tahiti, French Polynesia - (PPT)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Córdoba, Argentina - (COR)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Lagos, Nigeria - (LOS)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Dhaka, Bangladesh - (DAC)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Fortaleza, Brazil - (FOR)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "North America",
+          "status": "partial_outage",
+          "group": true
+        },
+        {
+          "name": "Fuzhou, China - (FOC)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Europe",
+          "status": "partial_outage",
+          "group": true
+        },
+        {
+          "name": "Guatemala City, Guatemala - (GUA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Latin America & the Caribbean",
+          "status": "partial_outage",
+          "group": true
+        },
+        {
+          "name": "Tel Aviv, Israel - (TLV)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Guayaquil, Ecuador - (GYE)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Izmir, Turkey - (ADB)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Asia",
+          "status": "partial_outage",
+          "group": true
+        },
+        {
+          "name": "Kyiv, Ukraine - (KBP)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Africa",
+          "status": "partial_outage",
+          "group": true
+        },
+        {
+          "name": "Hengshui, China - (SJW)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Middle East",
+          "status": "under_maintenance",
+          "group": true
+        },
+        {
+          "name": "Juazeiro do Norte, Brazil - (JDO)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Oceania",
+          "status": "partial_outage",
+          "group": true
+        },
+        {
+          "name": "Kinshasa, Congo - Kinshasa - (FIH)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Hyderabad, India - (HYD)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Manaus, Brazil - (MAO)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Marseille, France - (MRS)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Jinan, China - (TNA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Kampala, Uganda - (EBB)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Porto Alegre, Brazil - (POA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Johor Bahru, Malaysia - (JHB)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Kanpur, India - (KNU)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Kaohsiung City - (KHH)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Norfolk, United States - (ORF)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Rio de Janeiro, Brazil - (GIG)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Saint Petersburg, Russia - (LED)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "São José dos Campos, Brazil - (SJK)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Richmond, United States - (RIC)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Lilongwe, Malawi - (LLW)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Manila, Philippines - (MNL)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "San Diego, United States - (SAN)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Uberlandia, Brazil - (UDI)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Mumbai, India - (BOM)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Nagpur, India - (NAG)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Tirana, Albania - (TIA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "New Delhi, India - (DEL)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Sioux Falls, United States - (FSD)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Patna, India - (PAT)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "St. George's, Grenada - (GND)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Phnom Penh, Cambodia - (PNH)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Qingdao, China - (TAO)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Tampa, United States - (TPA)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Barranquilla, Colombia - (BAQ)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Palmas, Brazil - (PMW)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Workers",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
+          "name": "Queues",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
+          "name": "Kochi, India - (COK)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Shenzhen, China - (SZX)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Changzhou, China - (CZX)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Changsha, China - (CSX)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Baoji, China - (XIY)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Bishkek, Kyrgyzstan - (FRU)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Xingyi, China - (ACX)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Bhubaneswar, India - (BBI)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Luoyang, China - (LYA)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Astana, Kazakhstan - (NQZ)",
+          "status": "under_maintenance",
+          "group": false
+        }
+      ],
+      "incidents": [
+        {
+          "id": "0ocqieaifg7h",
+          "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
+          "status": "identified",
+          "time": "2026-11-10T01:53:58.905Z"
+        },
+        {
+          "id": "7ylz2503s1lg",
+          "name": "Network Performance Issues in Luoyang Beijiao, China",
+          "status": "resolved",
+          "time": "2026-12-14T08:15:41.577Z"
+        },
+        {
+          "id": "21nr44vfl9we",
+          "name": "Network Performance Issues in Paris, France",
+          "status": "resolved",
+          "time": "2026-12-13T10:56:00.000Z"
+        },
+        {
+          "id": "j1mkfnyzehvm",
+          "name": "Elevated R2 error rates in Eastern North America region",
+          "status": "resolved",
+          "time": "2026-12-11T16:15:03.308Z"
+        },
+        {
+          "id": "fcxza02y1yhq",
+          "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
+          "status": "resolved",
+          "time": "2026-12-10T14:57:27.599Z"
+        },
+        {
+          "id": "elh0a0nqx1s3",
+          "name": "Delayed Domain Registration",
+          "status": "resolved",
+          "time": "2026-12-10T19:39:36.126Z"
+        },
+        {
+          "id": "xgmf2gi54roi",
+          "name": "SSL Certificate Provisioning Delays",
+          "status": "resolved",
+          "time": "2026-12-10T11:53:04.236Z"
+        },
+        {
+          "id": "snoxwzsrkfqo",
+          "name": "Increased errors with Cloudflare Workers and Pages Uploads",
+          "status": "resolved",
+          "time": "2026-12-09T21:13:19.267Z"
+        },
+        {
+          "id": "q0xt1rlnok88",
+          "name": "Temporary disruption in logpush delivery",
+          "status": "resolved",
+          "time": "2026-12-09T20:40:00.000Z"
+        },
+        {
+          "id": "rrefzjyk20ah",
+          "name": "Consumer WARP Errors",
+          "status": "resolved",
+          "time": "2026-12-09T21:06:25.568Z"
+        },
+        {
+          "id": "g80h2zlfznd0",
+          "name": "Cloudflare Dashboard issues in EU region",
+          "status": "resolved",
+          "time": "2026-12-09T19:24:26.728Z"
+        },
+        {
+          "id": "1nr1elmmgf2x",
+          "name": "Temporary Audit logs ingestion issues",
+          "status": "resolved",
+          "time": "2026-12-09T14:10:00.000Z"
+        },
+        {
+          "id": "4x5x2l0xduu8",
+          "name": "Increased HTTP Errors in Oran, Algeria",
+          "status": "resolved",
+          "time": "2026-12-09T17:00:00.000Z"
+        },
+        {
+          "id": "t434k4xonhkg",
+          "name": "Increased HTTP Errors from Los Angeles, USA",
+          "status": "resolved",
+          "time": "2026-12-09T12:12:00.000Z"
+        },
+        {
+          "id": "b5j7tkb3urz5",
+          "name": "Increased HTTP Errors from Karachi, Pakistan",
+          "status": "resolved",
+          "time": "2026-12-09T13:22:00.000Z"
+        },
+        {
+          "id": "iobqz9kw2ahz",
+          "name": "Increased Errors for Durable Objects and Downstream Services in Paris datacenter",
+          "status": "resolved",
+          "time": "2026-12-09T00:27:26.762Z"
+        },
+        {
+          "id": "nmqedpx9x5rc",
+          "name": "Unable to Change CNI Configuration",
+          "status": "resolved",
+          "time": "2026-12-08T18:14:10.138Z"
+        },
+        {
+          "id": "uyxfli4eltgp",
+          "name": "Access Configuration Update Delays",
+          "status": "resolved",
+          "time": "2026-12-08T17:20:54.240Z"
+        }
+      ],
+      "maintenances": [
+        {
+          "id": "8tl3mnzia89v",
+          "name": "HNL (Honolulu) on 2026-12-15",
+          "status": "scheduled",
+          "start": "2026-12-15T16:00:00.000Z",
+          "end": "2026-12-15T20:00:00.000Z"
+        },
+        {
+          "id": "elbu1pzs9u7k",
+          "name": "SIN (Singapore) on 2026-12-15",
+          "status": "scheduled",
+          "start": "2026-12-15T18:00:00.000Z",
+          "end": "2026-12-15T22:00:00.000Z"
+        },
+        {
+          "id": "01hebuw09qut",
+          "name": "ATH (Athens) on 2026-12-15",
+          "status": "scheduled",
+          "start": "2026-12-15T23:00:00.000Z",
+          "end": "2026-12-16T08:00:00.000Z"
+        },
+        {
+          "id": "p8oplshgpxi0",
+          "name": "AMS (Amsterdam) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T00:30:00.000Z",
+          "end": "2026-12-16T07:00:00.000Z"
+        },
+        {
+          "id": "9sc9bmp48rsp",
+          "name": "FRA (Frankfurt) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T01:00:00.000Z",
+          "end": "2026-12-16T07:00:00.000Z"
+        },
+        {
+          "id": "3ruyflp8cf1a",
+          "name": "IAD (Ashburn) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T07:00:00.000Z",
+          "end": "2026-12-16T11:00:00.000Z"
+        },
+        {
+          "id": "ej0ky8brxf74",
+          "name": "EWR (Newark) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T07:00:00.000Z",
+          "end": "2026-12-16T11:00:00.000Z"
+        },
+        {
+          "id": "0iq4c4h1u76b",
+          "name": "ORD (Chicago) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T08:00:00.000Z",
+          "end": "2026-12-16T12:00:00.000Z"
+        },
+        {
+          "id": "djjm2qi36tob",
+          "name": "DFW (Dallas) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T08:00:00.000Z",
+          "end": "2026-12-16T12:00:00.000Z"
+        },
+        {
+          "id": "m1tpmxrk2vri",
+          "name": "HKG (Hong Kong) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T16:00:00.000Z",
+          "end": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "id": "i9658dwv8lvf",
+          "name": "ICN (Seoul) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T16:00:00.000Z",
+          "end": "2026-12-16T22:00:00.000Z"
+        },
+        {
+          "id": "136h9lt0k3a8",
+          "name": "DUR (Durban) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T22:00:00.000Z",
+          "end": "2026-12-17T05:00:00.000Z"
+        },
+        {
+          "id": "iewf2xecgane",
+          "name": "SCL (Santiago) on 2026-12-17",
+          "status": "scheduled",
+          "start": "2026-12-17T06:00:00.000Z",
+          "end": "2026-12-17T14:00:00.000Z"
+        },
+        {
+          "id": "lcemr9kzmh1c",
+          "name": "BOS (Boston) on 2026-12-17",
+          "status": "scheduled",
+          "start": "2026-12-17T07:00:00.000Z",
+          "end": "2026-12-17T12:00:00.000Z"
+        },
+        {
+          "id": "mopt24kufnt3",
+          "name": "FOR (Fortaleza) on 2026-12-18",
+          "status": "scheduled",
+          "start": "2026-12-18T06:00:00.000Z",
+          "end": "2026-12-18T14:00:00.000Z"
+        },
+        {
+          "id": "27fimg5gsehl",
+          "name": "FOR (Fortaleza) on 2026-12-14",
+          "status": "in_progress",
+          "start": "2026-12-14T21:00:00.000Z",
+          "end": "2026-12-15T20:00:00.000Z"
+        },
+        {
+          "id": "7dhrv6mgxn15",
+          "name": "CNF (Belo Horizonte) on 2026-12-14",
+          "status": "in_progress",
+          "start": "2026-12-14T21:00:00.000Z",
+          "end": "2026-12-15T20:00:00.000Z"
+        },
+        {
+          "id": "ipcubswcvlwd",
+          "name": "BEL (Belém) on 2026-12-14",
+          "status": "in_progress",
+          "start": "2026-12-14T21:00:00.000Z",
+          "end": "2026-12-15T20:00:00.000Z"
+        },
+        {
+          "id": "0fy6gsveirls",
+          "name": "POA (Porto Alegre) on 2026-12-14",
+          "status": "in_progress",
+          "start": "2026-12-14T21:00:00.000Z",
+          "end": "2026-12-15T20:00:00.000Z"
+        },
+        {
+          "id": "cwpld4b1lgcg",
+          "name": "MAO (Manaus) on 2026-12-14",
+          "status": "in_progress",
+          "start": "2026-12-14T21:00:00.000Z",
+          "end": "2026-12-15T20:00:00.000Z"
+        },
+        {
+          "id": "bimtvl4tqnmy",
+          "name": "NQZ (Astana) on 2026-12-14",
+          "status": "in_progress",
+          "start": "2026-12-14T15:00:00.000Z",
+          "end": "2026-12-15T22:00:00.000Z"
+        },
+        {
+          "id": "2xmjq7ky9zbz",
+          "name": "ADB (Izmir) on 2026-12-14",
+          "status": "in_progress",
+          "start": "2026-12-14T12:00:00.000Z",
+          "end": "2026-12-15T23:00:00.000Z"
+        }
+      ],
+      "updated": "2026-12-15T14:13:57.851Z"
     },
-    "components": [
-      {
-        "name": "Cloudflare Sites and Services",
-        "status": "degraded_performance",
-        "group": true
-      },
-      {
-        "name": "Ahmedabad, India - (AMD)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Albuquerque, United States - (ABQ)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Arica, Chile - (ARI)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Ashburn, United States - (IAD)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Annaba, Algeria - (AAE)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Bangalore, India - (BLR)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Belém, Brazil - (BEL)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Belo Horizonte, Brazil - (CNF)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Christchurch, New Zealand - (CHC)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Hagatna, Guam - (GUM)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Bogotá, Colombia - (BOG)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Erbil, Iraq - (EBL)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Sydney, Australia - (SYD)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Campinas, Brazil - (VCP)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Gaborone, Botswana - (GBE)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Chennai, India - (MAA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Tahiti, French Polynesia - (PPT)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Córdoba, Argentina - (COR)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Frankfurt, Germany - (FRA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Lagos, Nigeria - (LOS)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Dhaka, Bangladesh - (DAC)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Fortaleza, Brazil - (FOR)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "North America",
-        "status": "partial_outage",
-        "group": true
-      },
-      {
-        "name": "Fuzhou, China - (FOC)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Europe",
-        "status": "partial_outage",
-        "group": true
-      },
-      {
-        "name": "Guatemala City, Guatemala - (GUA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Latin America & the Caribbean",
-        "status": "partial_outage",
-        "group": true
-      },
-      {
-        "name": "Tel Aviv, Israel - (TLV)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Guayaquil, Ecuador - (GYE)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Izmir, Turkey - (ADB)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Asia",
-        "status": "partial_outage",
-        "group": true
-      },
-      {
-        "name": "Kyiv, Ukraine - (KBP)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Africa",
-        "status": "partial_outage",
-        "group": true
-      },
-      {
-        "name": "Hengshui, China - (SJW)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Middle East",
-        "status": "under_maintenance",
-        "group": true
-      },
-      {
-        "name": "Oceania",
-        "status": "partial_outage",
-        "group": true
-      },
-      {
-        "name": "Kinshasa, Congo - Kinshasa - (FIH)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Hyderabad, India - (HYD)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Manaus, Brazil - (MAO)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Marseille, France - (MRS)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Jinan, China - (TNA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Porto Alegre, Brazil - (POA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Johor Bahru, Malaysia - (JHB)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Kanpur, India - (KNU)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Newark, United States - (EWR)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Norfolk, United States - (ORF)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Rio de Janeiro, Brazil - (GIG)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Saint Petersburg, Russia - (LED)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "São José dos Campos, Brazil - (SJK)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Richmond, United States - (RIC)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Lilongwe, Malawi - (LLW)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Manila, Philippines - (MNL)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "San Diego, United States - (SAN)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Uberlandia, Brazil - (UDI)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Mumbai, India - (BOM)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Nagpur, India - (NAG)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Tirana, Albania - (TIA)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Campos dos Goytacazes, Brazil - (CAW)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "New Delhi, India - (DEL)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Sioux Falls, United States - (FSD)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Patna, India - (PAT)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "St. George's, Grenada - (GND)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Phnom Penh, Cambodia - (PNH)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Qingdao, China - (TAO)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Tampa, United States - (TPA)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Palmas, Brazil - (PMW)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Workers",
-        "status": "degraded_performance",
-        "group": false
-      },
-      {
-        "name": "Queues",
-        "status": "degraded_performance",
-        "group": false
-      },
-      {
-        "name": "Kochi, India - (COK)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Shenzhen, China - (SZX)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Guiyang, China - (KWE)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Changzhou, China - (CZX)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Changsha, China - (CSX)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Baoji, China - (XIY)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Bishkek, Kyrgyzstan - (FRU)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Lahore, Pakistan - (LHE)",
-        "status": "under_maintenance",
-        "group": false
-      },
-      {
-        "name": "Xingyi, China - (ACX)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Bhubaneswar, India - (BBI)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Luoyang, China - (LYA)",
-        "status": "partial_outage",
-        "group": false
-      },
-      {
-        "name": "Astana, Kazakhstan - (NQZ)",
-        "status": "under_maintenance",
-        "group": false
-      }
-    ],
-    "incidents": [
-      {
-        "id": "0ocqieaifg7h",
-        "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
-        "status": "identified",
-        "impact": "minor",
-        "created_at": "2026-11-10T01:53:58.905Z",
-        "started_at": "2026-11-10T01:53:58.905Z"
-      }
-    ],
-    "scheduled_maintenances": [
-      {
-        "id": "s3id1yck0kps",
-        "name": "EWR (Newark) on 2026-12-15",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-11-25T12:56:34.610Z",
-        "started_at": "2026-12-15T07:00:00.000Z"
-      },
-      {
-        "id": "susd4nmvgm92",
-        "name": "IAD (Ashburn) on 2026-12-03",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-14T21:40:33.599Z",
-        "started_at": "2026-12-03T06:00:00.000Z"
-      },
-      {
-        "id": "27fimg5gsehl",
-        "name": "FOR (Fortaleza) on 2026-12-14",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-14T20:00:03.918Z",
-        "started_at": "2026-12-14T21:00:00.000Z"
-      },
-      {
-        "id": "7dhrv6mgxn15",
-        "name": "CNF (Belo Horizonte) on 2026-12-14",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-14T20:00:03.918Z",
-        "started_at": "2026-12-14T21:00:00.000Z"
-      },
-      {
-        "id": "ipcubswcvlwd",
-        "name": "BEL (Belém) on 2026-12-14",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-14T20:00:03.918Z",
-        "started_at": "2026-12-14T21:00:00.000Z"
-      },
-      {
-        "id": "0fy6gsveirls",
-        "name": "POA (Porto Alegre) on 2026-12-14",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-14T20:00:03.918Z",
-        "started_at": "2026-12-14T21:00:00.000Z"
-      },
-      {
-        "id": "cwpld4b1lgcg",
-        "name": "MAO (Manaus) on 2026-12-14",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-14T20:00:03.918Z",
-        "started_at": "2026-12-14T21:00:00.000Z"
-      },
-      {
-        "id": "bimtvl4tqnmy",
-        "name": "NQZ (Astana) on 2026-12-14",
-        "status": "in_progress",
-        "impact": "maintenance",
-        "created_at": "2026-12-09T21:14:30.576Z",
-        "started_at": "2026-12-14T15:00:00.000Z"
-      }
-    ],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "gcp": {
-    "incidents": [],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "gworkspace": {
-    "incidents": [],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "jira": {
-    "page": {
-      "name": "Jira",
-      "url": "https://jira-software.status.atlassian.com"
+    "gcp": {
+      "incidents": [],
+      "updated": "2026-12-15T14:13:57.793Z"
     },
-    "status": {
+    "gworkspace": {
+      "incidents": [],
+      "updated": "2026-12-15T14:13:57.765Z"
+    },
+    "jira": {
       "indicator": "none",
-      "description": "All Systems Operational"
+      "description": "All Systems Operational",
+      "components": [],
+      "incidents": [
+        {
+          "id": "80myqd3ppj1k",
+          "name": "Degraded user search and mentions in Jira, JSM and Confluence",
+          "status": "resolved",
+          "time": "2026-12-15T11:52:08.235Z"
+        },
+        {
+          "id": "k24prtd561kw",
+          "name": "Teams and users fields not populating for Bitbucket, Confluence, Jira, and JSM",
+          "status": "resolved",
+          "time": "2026-12-09T16:44:42.353Z"
+        },
+        {
+          "id": "djv1cptmlnr2",
+          "name": "Issues with automation for Jira",
+          "status": "resolved",
+          "time": "2026-12-10T14:58:43.750Z"
+        },
+        {
+          "id": "0vhvg1y6xg9v",
+          "name": "Degraded performance in EU region",
+          "status": "resolved",
+          "time": "2026-12-10T08:57:53.747Z"
+        }
+      ],
+      "maintenances": [],
+      "updated": "2026-12-15T14:13:57.915Z"
     },
-    "components": [],
-    "incidents": [],
-    "scheduled_maintenances": [],
-    "updated": "2026-12-15T07:32:24Z"
-  },
-  "aws": {
-    "events": [
-      {
-        "arn": "arn:aws:health:me-central-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_5E6B8_EF2498889B5",
-        "date": "1772369485",
-        "region_name": "UAE",
-        "service": "multipleservices-me-central-1",
-        "service_name": "Multiple services",
-        "status": "3",
-        "summary": "Region Availability"
-      },
-      {
-        "arn": "arn:aws:health:me-south-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_E6426_01AD72B4E1E",
-        "date": "1772430987",
-        "region_name": "Bahrain",
-        "service": "multipleservices-me-south-1",
-        "service_name": "Multiple services",
-        "status": "3",
-        "summary": "Region Availability"
-      }
-    ],
-    "updated": "2026-12-15T07:32:24Z"
+    "aws": {
+      "events": [
+        {
+          "service": "multipleservices-me-central-1",
+          "service_name": "Multiple services",
+          "region_name": "UAE",
+          "status": 3,
+          "summary": "Region Availability",
+          "date": "1772369485"
+        },
+        {
+          "service": "multipleservices-me-south-1",
+          "service_name": "Multiple services",
+          "region_name": "Bahrain",
+          "status": 3,
+          "summary": "Region Availability",
+          "date": "1772430987"
+        }
+      ],
+      "updated": "2026-12-15T14:13:57.979Z"
+    }
   }
 }
