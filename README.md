@@ -7,7 +7,7 @@ A single-page dashboard (`index.html`, served by GitHub Pages) showing the statu
 - When the Worker can't be reached either, the page uses `data.json`, a backup written hourly by `.github/workflows/fetch-status.yml` (only committed when something changed). Those tiles say "backup".
 - **`vendors.json` is the single list of vendors.** The page, the Worker and the workflow all read it.
 - **`js/feeds.js` holds the feed readers and status rules**, shared by all three.
-- Click a tile to show only that vendor's incidents. Upcoming maintenance from Statuspage vendors is listed above the history.
+- Click a tile to show only that vendor's incidents. Upcoming maintenance from Statuspage vendors is listed beside the history on wide screens (below it on narrow ones).
 
 ## Files
 
