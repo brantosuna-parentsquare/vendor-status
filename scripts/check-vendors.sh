@@ -34,7 +34,9 @@ PROBLEMS=$(jq -r '
           (select($v.regions != null and (($v.regions | type) != "array" or any($v.regions[]; type != "string")))
             | "\($id): regions must be a list of region codes"),
           (select($v.components != null and ($v.components | type) != "boolean")
-            | "\($id): components must be true or false")
+            | "\($id): components must be true or false"),
+          (select($v.all_regions != null and ($v.all_regions | type) != "boolean")
+            | "\($id): all_regions must be true or false")
         end),
     ([.[] | objects | .key | strings] | group_by(.)[] | select(length > 1)
       | "duplicate key \"\(.[0])\" (\(length) entries)")

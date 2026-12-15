@@ -38,7 +38,19 @@ Add one line to `vendors.json`:
 | `api` | Only for `slack`, `gcp` and `aws`: the JSON endpoint |
 | `proxy` | Optional, `aws` only. The URL of the Cloudflare Worker that relays the AWS feed. See [`worker/README.md`](worker/README.md) |
 | `regions` | Optional, `aws` only. A list of region codes such as `["us-east-1", "us-west-2"]`. Only events in those regions (plus global services) count toward the tile. Leave it out to count every region |
+| `all_regions` | Optional. The dashboard only shows outages in the **United States** (see below). Set to `true` to show every region for this vendor |
 | `components` | Optional. Set to `false` to ignore per-component states and use only the page's overall status. Use this for pages with hundreds of components (e.g. Cloudflare's data centers) |
+
+### United States only
+
+The dashboard hides components, incidents and maintenance that only affect places outside the United States, such as a Cloudflare data center in Seoul or "Degraded performance in EU region". Anything global, or that names no place, is still shown. Slack alerts follow the same rule. How each vendor is filtered:
+
+- **Statuspage**: by the affected components when they are data centers named like `Ashburn, VA, United States - (IAD)` (Cloudflare), otherwise by place names in the incident title. When something was hidden, the tile's status is worked out from what's left instead of the page's overall status.
+- **Google Cloud / Workspace**: by the incident's listed locations (`us-…`, `us` and `global` count as US), otherwise by the title.
+- **AWS**: by region. Without a `regions` list, only `us-…` regions and global services count.
+- **Slack**: by the incident title.
+
+To show every region again, set `ONLY_US = false` in `js/feeds.js`, or `"all_regions": true` on one vendor.
 
 Supported `type` values:
 

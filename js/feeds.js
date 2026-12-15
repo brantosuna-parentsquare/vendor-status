@@ -38,7 +38,87 @@ const AWS_STATUS = {
     3: { rank: 3, label: "Service Disruption" }
 };
 
+// Statuspage incident impact, used when hidden places make the page's overall status unreliable.
+const INCIDENT_IMPACT = {
+    minor:    { rank: 2, label: "Degraded Service" },
+    major:    { rank: 3, label: "Partial Outage" },
+    critical: { rank: 4, label: "Major Outage" }
+};
+const MAINTENANCE = { rank: 1, label: "Under Maintenance" };
+
 export const RESOLVED_STATUSES = ["resolved", "postmortem", "completed"];
+
+// ---------- location scope ----------
+// ONLY_US hides components, incidents and maintenance that only affect places outside the
+// United States (e.g. a Cloudflare data center in Seoul). Anything global, or with no location,
+// is kept. A vendor can opt out with "all_regions": true in vendors.json.
+export const ONLY_US = true;
+
+// AWS regions counted when a vendor has no "regions" list of its own.
+const isUsAwsRegion = r => /^us-/.test(r);
+// Google Cloud location ids: "global", "us" (multi-region) and "us-central1"-style regions.
+const isUsGoogleLocation = id => /^(global|us|us-.+|multi-region)$/i.test(id);
+
+// Statuspage data-center components look like "Ashburn, VA, United States - (IAD)".
+const LOCATION_COMPONENT = /,\s*([^,]+?)\s*-\s*\([A-Z0-9]{3,5}\)\s*$/;
+const US_COUNTRY = /^(united states|usa|us)$/i;
+
+// Words that place an incident in the US, or everywhere. Plain "US" must be upper case.
+const US_HINT_I = /\b(united states|north americ\w*|americas|global(?:ly)?|worldwide|all regions|all locations)\b/i;
+const US_HINT_CASE = /\bUS\b|\bU\.S\.|\bUSA\b/;
+
+// Words that place an incident outside the US. Kept to unambiguous names.
+const ABROAD_HINT = new RegExp("\\b(" + [
+    // regions
+    "europe(?:an)?", "eu", "emea", "apac", "apj", "asia(?:[- ]pacific)?", "middle east", "africa", "latam",
+    "latin america", "south america", "central america", "oceania", "caribbean", "nordics?", "scandinavia",
+    // countries
+    "afghanistan", "albania", "algeria", "argentina", "armenia", "australia", "austria", "azerbaijan",
+    "bahrain", "bangladesh", "belarus", "belgium", "bolivia", "bosnia", "brazil", "bulgaria", "cambodia",
+    "cameroon", "canada", "chile", "china", "colombia", "costa rica", "croatia", "cyprus", "czechia",
+    "czech republic", "denmark", "ecuador", "egypt", "estonia", "ethiopia", "finland", "france", "germany",
+    "ghana", "greece", "guatemala", "hungary", "iceland", "india", "indonesia", "iran", "iraq", "ireland",
+    "israel", "italy", "jamaica", "japan", "jordan", "kazakhstan", "kenya", "korea", "kuwait", "latvia",
+    "lebanon", "lithuania", "luxembourg", "malaysia", "malta", "(?<!new )mexico", "moldova", "mongolia",
+    "morocco", "mozambique", "myanmar", "nepal", "netherlands", "new zealand", "nigeria", "norway", "oman",
+    "pakistan", "panama", "paraguay", "peru", "philippines", "poland", "portugal", "qatar", "romania",
+    "russia", "rwanda", "saudi arabia", "senegal", "serbia", "singapore", "slovakia", "slovenia",
+    "south africa", "spain", "sri lanka", "sweden", "switzerland", "taiwan", "tanzania", "thailand",
+    "tunisia", "turkey", "türkiye", "uganda", "ukraine", "united arab emirates", "uae", "united kingdom",
+    "uk", "uruguay", "uzbekistan", "venezuela", "vietnam", "zambia", "zimbabwe",
+    // big cities that status pages name on their own
+    "london", "paris", "frankfurt", "amsterdam", "dublin", "madrid", "milan", "stockholm", "zurich",
+    "warsaw", "tokyo", "osaka", "seoul", "hong kong", "mumbai", "chennai", "bangalore", "bengaluru",
+    "delhi", "hyderabad", "sydney", "melbourne", "s[aã]o paulo", "toronto", "montreal", "vancouver",
+    "johannesburg", "dubai", "tel aviv", "jakarta", "manila", "bangkok", "kuala lumpur", "beijing", "shanghai"
+].join("|") + ")\\b", "i");
+
+// "us", "abroad" or null (no location named) for a piece of text.
+export function textLocation(text) {
+    const t = String(text || "");
+    if (US_HINT_I.test(t) || US_HINT_CASE.test(t)) return "us";
+    return ABROAD_HINT.test(t) ? "abroad" : null;
+}
+
+// "us", "abroad" or null for a data-center component name.
+function componentLocation(name) {
+    const m = String(name || "").match(LOCATION_COMPONENT);
+    if (!m) return null;
+    return US_COUNTRY.test(m[1]) || /united states/i.test(m[1]) ? "us" : "abroad";
+}
+
+// Whether a Statuspage incident or maintenance should be shown, from its affected components,
+// then from its title.
+function inScope(title, components = []) {
+    const places = components.map(componentLocation);
+    if (places.includes("us")) return true;
+    if (places.length && places.every(p => p === "abroad")) return false;
+    return textLocation(title) !== "abroad";
+}
+
+function scoped(v) {
+    return ONLY_US && v.all_regions !== true;
+}
 
 // ---------- helpers ----------
 
@@ -110,7 +190,8 @@ const READERS = {
             if (!i || !i.id || byId.has(i.id)) return;
             const time = i.started_at || i.created_at;
             if (!RESOLVED_STATUSES.includes(i.status) || withinHistory(time)) {
-                byId.set(i.id, { id: i.id, name: i.name, status: i.status, time });
+                byId.set(i.id, { id: i.id, name: i.name, status: i.status, impact: i.impact, time,
+                                 components: componentNames(i) });
             }
         });
         return {
@@ -123,7 +204,8 @@ const READERS = {
             // summary.json lists maintenance that is scheduled or in progress
             maintenances: (summary.scheduled_maintenances || [])
                 .filter(m => m.status === "in_progress" || (m.status === "scheduled" && withinUpcoming(m.scheduled_for)))
-                .map(m => ({ id: m.id, name: m.name, status: m.status, start: m.scheduled_for, end: m.scheduled_until }))
+                .map(m => ({ id: m.id, name: m.name, status: m.status, start: m.scheduled_for, end: m.scheduled_until,
+                             components: componentNames(m) }))
         };
     },
 
@@ -148,7 +230,9 @@ const READERS = {
                 .map(i => ({
                     id: i.id, title: i.external_desc, begin: i.begin, end: i.end || null,
                     impact: i.status_impact, uri: i.uri,
-                    products: (i.affected_products || []).map(p => typeof p === "string" ? p : p.title)
+                    products: (i.affected_products || []).map(p => typeof p === "string" ? p : p.title),
+                    locations: [...new Set([...(i.currently_affected_locations || []), ...(i.previously_affected_locations || [])]
+                        .map(l => (l && (l.id || l.title)) || "").filter(Boolean))]
                 }))
         };
     },
@@ -168,6 +252,11 @@ const READERS = {
         };
     }
 };
+
+// Names of the components a Statuspage incident or maintenance lists as affected.
+function componentNames(i) {
+    return (i.components || []).map(c => c && c.name).filter(Boolean);
+}
 
 export const KNOWN_TYPES = Object.keys(READERS);
 
@@ -204,11 +293,40 @@ function worstOf(items, lookup) {
 
 const EVALUATORS = {
     statuspage(v, data, result) {
+        const filter = scoped(v);
         const useComponents = v.components !== false;
-        const nonOperational = useComponents ? data.components.filter(c => COMPONENT_STATUS[c.status]) : [];
+        const allBroken = data.components.filter(c => COMPONENT_STATUS[c.status]);
+        const keepComponent = c => !filter || componentLocation(c.name) !== "abroad";
+        const nonOperational = useComponents ? allBroken.filter(keepComponent) : [];
+
+        const keep = i => !filter || inScope(i.name, i.components);
+        const incidents = data.incidents.filter(keep);
+        const maintenances = (data.maintenances || []).filter(keep);
+        const hidSomething = filter && (
+            allBroken.some(c => !keepComponent(c)) ||
+            incidents.length < data.incidents.length ||
+            maintenances.length < (data.maintenances || []).length);
+
         const worst = worstOf(nonOperational, c => COMPONENT_STATUS[c.status]);
         const ind = data.indicator;
-        if (ind === "none" && !worst) {
+        if (hidSomething) {
+            // The page's overall status includes the places we hid, so work it out
+            // from what is left: components, open incidents and maintenance in progress.
+            // Hiding places can only make a tile calmer, never worse than the page itself says.
+            const open = incidents.filter(i => !RESOLVED_STATUSES.includes(i.status));
+            // An open incident with no impact recorded (older saved data) counts as minor.
+            const worstIncident = worstOf(open, i => i.impact === "none" ? null : INCIDENT_IMPACT[i.impact] || INCIDENT_IMPACT.minor);
+            // With "components": false (e.g. Cloudflare's hundreds of data centers), routine
+            // data-center maintenance doesn't color the tile either; it still shows in the lists.
+            const inMaintenance = useComponents && maintenances.some(m => m.status === "in_progress") ? MAINTENANCE : null;
+            const top = [worst, worstIncident, inMaintenance].filter(Boolean)
+                .reduce((w, x) => (!w || x.rank > w.rank ? x : w), null);
+            const pageRank = Math.max(INDICATOR_RANK[ind] || 0, worstOf(allBroken, c => COMPONENT_STATUS[c.status])?.rank || 0);
+            if (!top || top.rank === 0) setSeverity(result, 0, "Operational");
+            else if (top.rank <= pageRank) setSeverity(result, top.rank, top.label);
+            else if (pageRank === 0) setSeverity(result, 0, "Operational");
+            else setSeverity(result, pageRank, top.label);
+        } else if (ind === "none" && !worst) {
             setSeverity(result, 0, "Operational");
         } else {
             // Prefer the specific component state (e.g. "Partial Outage");
@@ -217,11 +335,11 @@ const EVALUATORS = {
             setSeverity(result, rank, worst ? worst.label : (data.description || "Issue Detected"));
         }
         result.affected = nonOperational.filter(c => !c.group).map(c => c.name);
-        result.incidents = data.incidents.map(i => ({
+        result.incidents = incidents.map(i => ({
             title: i.name, time: i.time, status: i.status, vendor: v.name,
             url: `${result.url}/incidents/${encodeURIComponent(i.id)}`
         }));
-        (data.maintenances || []).forEach(m => {
+        maintenances.forEach(m => {
             const item = { title: m.name, time: m.start, end: m.end, status: m.status, vendor: v.name,
                            url: `${result.url}/incidents/${encodeURIComponent(m.id)}` };
             if (m.status === "in_progress") result.incidents.push(item);
@@ -230,6 +348,7 @@ const EVALUATORS = {
     },
 
     slack(v, data, result) {
+        if (scoped(v)) data = { ...data, incidents: data.incidents.filter(i => textLocation(i.title) !== "abroad") };
         const active = data.incidents.filter(i => i.status === "active");
         if (data.status === "ok" || active.length === 0) {
             setSeverity(result, 0, "Operational");
@@ -246,6 +365,14 @@ const EVALUATORS = {
     },
 
     gcp(v, data, result) {
+        if (scoped(v)) {
+            // Drop incidents whose listed locations are all outside the US; with no locations, go by the title.
+            data = { ...data, incidents: data.incidents.filter(i => {
+                const locs = i.locations || [];
+                if (locs.length) return locs.some(isUsGoogleLocation);
+                return textLocation(i.title) !== "abroad";
+            }) };
+        }
         const open = data.incidents.filter(i => !i.end);
         const worst = worstOf(open, i => GCP_IMPACT[i.impact] || GCP_IMPACT.SERVICE_DISRUPTION);
         setSeverity(result, worst ? worst.rank : 0, worst ? worst.label : "Operational");
@@ -265,6 +392,8 @@ const EVALUATORS = {
         // Optional "regions" in vendors.json: only count events in those regions (global events always count).
         if (Array.isArray(v.regions) && v.regions.length) {
             list = list.filter(e => { const r = awsRegion(e); return !r || v.regions.includes(r); });
+        } else if (scoped(v)) {
+            list = list.filter(e => { const r = awsRegion(e); return !r || isUsAwsRegion(r); });
         }
         const worst = worstOf(list, e => AWS_STATUS[e.status]);
         setSeverity(result, worst ? worst.rank : 0, worst ? worst.label : "Operational");
