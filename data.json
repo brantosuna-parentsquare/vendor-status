@@ -1,20 +1,13 @@
 {
-  "updated": "2026-12-15T14:13:57.979Z",
+  "updated": "2026-12-15T16:45:43.949Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
-      "incidents": [
-        {
-          "id": "lks1f8zvj35m",
-          "name": "Canva Designs May Not Load in ParentSquare",
-          "status": "resolved",
-          "time": "2026-12-09T06:23:19.117-08:00"
-        }
-      ],
+      "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-15T14:13:57.481Z"
+      "updated": "2026-12-15T16:45:43.949Z"
     },
     "slack": {
       "status": "active",
@@ -58,55 +51,92 @@
           "id": "98k7b83w28w0",
           "name": "Service Degradation Affecting Zoom billing & payments pages.",
           "status": "resolved",
-          "time": "2026-12-14T02:39:26.212-08:00"
+          "impact": "minor",
+          "time": "2026-12-14T02:39:26.212-08:00",
+          "components": [
+            "Zoom Subscriptions"
+          ]
         },
         {
           "id": "v3tgxdp1pfn5",
           "name": "Service Degradation Affecting a subset of users with ZVA",
           "status": "resolved",
-          "time": "2026-12-14T14:21:53.294-08:00"
+          "impact": "none",
+          "time": "2026-12-14T14:21:53.294-08:00",
+          "components": [
+            "Zoom Virtual Agent"
+          ]
         },
         {
           "id": "fjsk0ncpzk3j",
           "name": "Subset of users may have experienced issues with Zoom Phone Voicemail and Recording",
           "status": "resolved",
-          "time": "2026-12-14T06:53:44.455-08:00"
+          "impact": "none",
+          "time": "2026-12-14T06:53:44.455-08:00",
+          "components": [
+            "Voicemail/Recording/Call Log"
+          ]
         },
         {
           "id": "19x7tlf7cnb8",
           "name": "Service Degradation Affecting Zoom Phone Outbound Calls in China Region",
           "status": "resolved",
-          "time": "2026-12-14T02:14:51.134-08:00"
+          "impact": "minor",
+          "time": "2026-12-14T02:14:51.134-08:00",
+          "components": [
+            "Calling (Inbound/Outbound)"
+          ]
         },
         {
           "id": "vzpb23lvw7c5",
           "name": "Partial Outage Affecting WhatsApp Integration",
           "status": "resolved",
-          "time": "2026-12-13T22:10:18.631-08:00"
+          "impact": "minor",
+          "time": "2026-12-13T22:10:18.631-08:00",
+          "components": [
+            "3rd Party Integration Clients (e.g. Salesforce, ServiceNow, Zendesk, Meta)"
+          ]
         },
         {
           "id": "yrmsrrbg9153",
           "name": "Service Degradation Affecting Zoom Clinical Notes in United States",
           "status": "resolved",
-          "time": "2026-12-11T16:01:00.272-08:00"
+          "impact": "minor",
+          "time": "2026-12-11T16:01:00.272-08:00",
+          "components": [
+            "Clinical Notes"
+          ]
         },
         {
           "id": "xd6vg7qtykrf",
           "name": "Service Degradation Affecting Google Drive File sharing in Zoom Client",
           "status": "resolved",
-          "time": "2026-12-10T02:40:41.071-08:00"
+          "impact": "minor",
+          "time": "2026-12-10T02:40:41.071-08:00",
+          "components": [
+            "File Transfers: File, Video, Pictures, Voice"
+          ]
         },
         {
           "id": "qk87c6g0q94f",
           "name": "Service degradation affecting Number Feature changes for a subset of North American telephone numbers",
           "status": "resolved",
-          "time": "2026-12-09T13:31:14.318-08:00"
+          "impact": "minor",
+          "time": "2026-12-09T13:31:14.318-08:00",
+          "components": [
+            "Zoom Phone",
+            "Zoom Contact Center"
+          ]
         },
         {
           "id": "46gxqcgp3jyt",
           "name": "Service Degradation Affecting A Subset of Users with ZoomMate",
           "status": "resolved",
-          "time": "2026-12-09T10:34:39.932-08:00"
+          "impact": "minor",
+          "time": "2026-12-09T10:34:39.932-08:00",
+          "components": [
+            "ZoomMate"
+          ]
         }
       ],
       "maintenances": [
@@ -115,31 +145,66 @@
           "name": "Zoom Audio Conference Infrastructure Upgrade (Europe - FRA): December 16, 2026 (No Operational Impact)",
           "status": "scheduled",
           "start": "2026-12-16T08:00:00.000-08:00",
-          "end": "2026-12-17T20:00:00.000-08:00"
+          "end": "2026-12-17T20:00:00.000-08:00",
+          "components": [
+            "Meeting Dial-in/Telephony"
+          ]
         },
         {
           "id": "5y5vr72x8kjt",
           "name": "Network Maintenance in Chennai Datacenter : December 18, 2026",
           "status": "scheduled",
           "start": "2026-12-18T06:00:00.000-08:00",
-          "end": "2026-12-18T14:00:00.000-08:00"
+          "end": "2026-12-18T14:00:00.000-08:00",
+          "components": [
+            "Zoom Phone",
+            "Zoom Contact Center"
+          ]
+        },
+        {
+          "id": "s2kytbjq5zcx",
+          "name": "Zoom Virtual Agent Update: December 19, 2026 (No Operational Impact)",
+          "status": "scheduled",
+          "start": "2026-12-18T17:00:00.000-08:00",
+          "end": "2026-12-19T02:00:00.000-08:00",
+          "components": [
+            "Zoom Virtual Agent"
+          ]
         },
         {
           "id": "3kv5xj75h7jw",
           "name": "Network Maintenance in SJC Datacenter: December 18, 2026",
           "status": "scheduled",
           "start": "2026-12-18T22:00:00.000-08:00",
-          "end": "2026-12-19T04:00:00.000-08:00"
+          "end": "2026-12-19T04:00:00.000-08:00",
+          "components": [
+            "Zoom Meetings",
+            "Zoom Phone",
+            "Zoom Rooms",
+            "Zoom Contact Center",
+            "Cloud Recording",
+            "Translation",
+            "Transcription",
+            "Live Streaming",
+            "Meeting Dial-in/Telephony",
+            "Zoom Conference Room Connector",
+            "Zoom Webinars",
+            "Zoom AI"
+          ]
         },
         {
           "id": "dxyqts5v1lxz",
           "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
           "status": "in_progress",
           "start": "2026-12-11T18:00:00.000-08:00",
-          "end": "2026-12-20T23:00:00.000-08:00"
+          "end": "2026-12-20T23:00:00.000-08:00",
+          "components": [
+            "Zoom Meetings",
+            "Zoom Chat"
+          ]
         }
       ],
-      "updated": "2026-12-15T14:13:57.737Z"
+      "updated": "2026-12-15T16:45:36.186Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -186,6 +251,16 @@
           "group": false
         },
         {
+          "name": "Christchurch, New Zealand - (CHC)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Beirut, Lebanon - (BEY)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Hagatna, Guam - (GUM)",
           "status": "partial_outage",
           "group": false
@@ -196,6 +271,16 @@
           "group": false
         },
         {
+          "name": "Dammam, Saudi Arabia - (DMM)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Charlotte, United States - (CLT)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Erbil, Iraq - (EBL)",
           "status": "under_maintenance",
           "group": false
@@ -203,11 +288,6 @@
         {
           "name": "Sydney, Australia - (SYD)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Campinas, Brazil - (VCP)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -263,6 +343,11 @@
         {
           "name": "Guatemala City, Guatemala - (GUA)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Honolulu, United States - (HNL)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -466,6 +551,11 @@
           "group": false
         },
         {
+          "name": "Seoul, South Korea - (ICN)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Barranquilla, Colombia - (BAQ)",
           "status": "partial_outage",
           "group": false
@@ -473,6 +563,11 @@
         {
           "name": "Palmas, Brazil - (PMW)",
           "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "AI Gateway",
+          "status": "degraded_performance",
           "group": false
         },
         {
@@ -538,271 +633,430 @@
       ],
       "incidents": [
         {
+          "id": "v7x1svm4k0n6",
+          "name": "AI Gateway Meta models returning 503 errors",
+          "status": "investigating",
+          "impact": "minor",
+          "time": "2026-12-15T16:23:22.215Z",
+          "components": [
+            "AI Gateway"
+          ]
+        },
+        {
           "id": "0ocqieaifg7h",
           "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
           "status": "identified",
-          "time": "2026-11-10T01:53:58.905Z"
+          "impact": "minor",
+          "time": "2026-11-10T01:53:58.905Z",
+          "components": [
+            "Workers",
+            "Queues"
+          ]
         },
         {
           "id": "7ylz2503s1lg",
           "name": "Network Performance Issues in Luoyang Beijiao, China",
           "status": "resolved",
-          "time": "2026-12-14T08:15:41.577Z"
+          "impact": "minor",
+          "time": "2026-12-14T08:15:41.577Z",
+          "components": [
+            "Network"
+          ]
         },
         {
           "id": "21nr44vfl9we",
           "name": "Network Performance Issues in Paris, France",
           "status": "resolved",
-          "time": "2026-12-13T10:56:00.000Z"
+          "impact": "minor",
+          "time": "2026-12-13T10:56:00.000Z",
+          "components": [
+            "Network"
+          ]
         },
         {
           "id": "j1mkfnyzehvm",
           "name": "Elevated R2 error rates in Eastern North America region",
           "status": "resolved",
-          "time": "2026-12-11T16:15:03.308Z"
+          "impact": "minor",
+          "time": "2026-12-11T16:15:03.308Z",
+          "components": [
+            "R2"
+          ]
         },
         {
           "id": "fcxza02y1yhq",
           "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
           "status": "resolved",
-          "time": "2026-12-10T14:57:27.599Z"
+          "impact": "minor",
+          "time": "2026-12-10T14:57:27.599Z",
+          "components": [
+            "Beirut, Lebanon - (BEY)",
+            "Lagos, Nigeria - (LOS)",
+            "Luanda, Angola - (LAD)",
+            "Abidjan, Côte d’Ivoire - (ABJ)"
+          ]
         },
         {
           "id": "elh0a0nqx1s3",
           "name": "Delayed Domain Registration",
           "status": "resolved",
-          "time": "2026-12-10T19:39:36.126Z"
+          "impact": "minor",
+          "time": "2026-12-10T19:39:36.126Z",
+          "components": [
+            "Registrar"
+          ]
         },
         {
           "id": "xgmf2gi54roi",
           "name": "SSL Certificate Provisioning Delays",
           "status": "resolved",
-          "time": "2026-12-10T11:53:04.236Z"
+          "impact": "minor",
+          "time": "2026-12-10T11:53:04.236Z",
+          "components": []
         },
         {
           "id": "snoxwzsrkfqo",
           "name": "Increased errors with Cloudflare Workers and Pages Uploads",
           "status": "resolved",
-          "time": "2026-12-09T21:13:19.267Z"
+          "impact": "minor",
+          "time": "2026-12-09T21:13:19.267Z",
+          "components": [
+            "Workers",
+            "Pages"
+          ]
         },
         {
           "id": "q0xt1rlnok88",
           "name": "Temporary disruption in logpush delivery",
           "status": "resolved",
-          "time": "2026-12-09T20:40:00.000Z"
+          "impact": "minor",
+          "time": "2026-12-09T20:40:00.000Z",
+          "components": [
+            "Logs"
+          ]
         },
         {
           "id": "rrefzjyk20ah",
           "name": "Consumer WARP Errors",
           "status": "resolved",
-          "time": "2026-12-09T21:06:25.568Z"
+          "impact": "minor",
+          "time": "2026-12-09T21:06:25.568Z",
+          "components": [
+            "WARP"
+          ]
         },
         {
           "id": "g80h2zlfznd0",
           "name": "Cloudflare Dashboard issues in EU region",
           "status": "resolved",
-          "time": "2026-12-09T19:24:26.728Z"
+          "impact": "minor",
+          "time": "2026-12-09T19:24:26.728Z",
+          "components": [
+            "Dashboard"
+          ]
         },
         {
           "id": "1nr1elmmgf2x",
           "name": "Temporary Audit logs ingestion issues",
           "status": "resolved",
-          "time": "2026-12-09T14:10:00.000Z"
+          "impact": "minor",
+          "time": "2026-12-09T14:10:00.000Z",
+          "components": [
+            "Audit Logs"
+          ]
         },
         {
           "id": "4x5x2l0xduu8",
           "name": "Increased HTTP Errors in Oran, Algeria",
           "status": "resolved",
-          "time": "2026-12-09T17:00:00.000Z"
+          "impact": "minor",
+          "time": "2026-12-09T17:00:00.000Z",
+          "components": [
+            "Oran, Algeria - (ORN)"
+          ]
         },
         {
           "id": "t434k4xonhkg",
           "name": "Increased HTTP Errors from Los Angeles, USA",
           "status": "resolved",
-          "time": "2026-12-09T12:12:00.000Z"
+          "impact": "minor",
+          "time": "2026-12-09T12:12:00.000Z",
+          "components": [
+            "Network",
+            "Los Angeles, United States - (LAX)"
+          ]
         },
         {
           "id": "b5j7tkb3urz5",
           "name": "Increased HTTP Errors from Karachi, Pakistan",
           "status": "resolved",
-          "time": "2026-12-09T13:22:00.000Z"
+          "impact": "minor",
+          "time": "2026-12-09T13:22:00.000Z",
+          "components": [
+            "Network",
+            "Karachi, Pakistan - (KHI)"
+          ]
         },
         {
           "id": "iobqz9kw2ahz",
           "name": "Increased Errors for Durable Objects and Downstream Services in Paris datacenter",
           "status": "resolved",
-          "time": "2026-12-09T00:27:26.762Z"
+          "impact": "minor",
+          "time": "2026-12-09T00:27:26.762Z",
+          "components": [
+            "Durable Objects",
+            "Artifacts",
+            "AI Search",
+            "Containers",
+            "D1",
+            "Workers Assets",
+            "Workflows"
+          ]
         },
         {
           "id": "nmqedpx9x5rc",
           "name": "Unable to Change CNI Configuration",
           "status": "resolved",
-          "time": "2026-12-08T18:14:10.138Z"
+          "impact": "minor",
+          "time": "2026-12-08T18:14:10.138Z",
+          "components": [
+            "Cloud Network Interconnect (CNI)"
+          ]
         },
         {
           "id": "uyxfli4eltgp",
           "name": "Access Configuration Update Delays",
           "status": "resolved",
-          "time": "2026-12-08T17:20:54.240Z"
+          "impact": "minor",
+          "time": "2026-12-08T17:20:54.240Z",
+          "components": [
+            "Access"
+          ]
         }
       ],
       "maintenances": [
-        {
-          "id": "8tl3mnzia89v",
-          "name": "HNL (Honolulu) on 2026-12-15",
-          "status": "scheduled",
-          "start": "2026-12-15T16:00:00.000Z",
-          "end": "2026-12-15T20:00:00.000Z"
-        },
         {
           "id": "elbu1pzs9u7k",
           "name": "SIN (Singapore) on 2026-12-15",
           "status": "scheduled",
           "start": "2026-12-15T18:00:00.000Z",
-          "end": "2026-12-15T22:00:00.000Z"
+          "end": "2026-12-15T22:00:00.000Z",
+          "components": [
+            "Singapore, Singapore - (SIN)"
+          ]
         },
         {
           "id": "01hebuw09qut",
           "name": "ATH (Athens) on 2026-12-15",
           "status": "scheduled",
           "start": "2026-12-15T23:00:00.000Z",
-          "end": "2026-12-16T08:00:00.000Z"
+          "end": "2026-12-16T08:00:00.000Z",
+          "components": [
+            "Athens, Greece - (ATH)"
+          ]
         },
         {
           "id": "p8oplshgpxi0",
           "name": "AMS (Amsterdam) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T00:30:00.000Z",
-          "end": "2026-12-16T07:00:00.000Z"
+          "end": "2026-12-16T07:00:00.000Z",
+          "components": [
+            "Amsterdam, Netherlands - (AMS)"
+          ]
         },
         {
           "id": "9sc9bmp48rsp",
           "name": "FRA (Frankfurt) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T01:00:00.000Z",
-          "end": "2026-12-16T07:00:00.000Z"
-        },
-        {
-          "id": "3ruyflp8cf1a",
-          "name": "IAD (Ashburn) on 2026-12-16",
-          "status": "scheduled",
-          "start": "2026-12-16T07:00:00.000Z",
-          "end": "2026-12-16T11:00:00.000Z"
+          "end": "2026-12-16T07:00:00.000Z",
+          "components": [
+            "Frankfurt, Germany - (FRA)"
+          ]
         },
         {
           "id": "ej0ky8brxf74",
           "name": "EWR (Newark) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T07:00:00.000Z",
-          "end": "2026-12-16T11:00:00.000Z"
+          "end": "2026-12-16T11:00:00.000Z",
+          "components": [
+            "Newark, United States - (EWR)"
+          ]
+        },
+        {
+          "id": "3ruyflp8cf1a",
+          "name": "IAD (Ashburn) on 2026-12-16",
+          "status": "scheduled",
+          "start": "2026-12-16T07:00:00.000Z",
+          "end": "2026-12-16T11:00:00.000Z",
+          "components": [
+            "Ashburn, United States - (IAD)"
+          ]
         },
         {
           "id": "0iq4c4h1u76b",
           "name": "ORD (Chicago) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T08:00:00.000Z",
-          "end": "2026-12-16T12:00:00.000Z"
+          "end": "2026-12-16T12:00:00.000Z",
+          "components": [
+            "Chicago, United States - (ORD)"
+          ]
         },
         {
           "id": "djjm2qi36tob",
           "name": "DFW (Dallas) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T08:00:00.000Z",
-          "end": "2026-12-16T12:00:00.000Z"
+          "end": "2026-12-16T12:00:00.000Z",
+          "components": [
+            "Dallas, United States - (DFW)"
+          ]
         },
         {
           "id": "m1tpmxrk2vri",
           "name": "HKG (Hong Kong) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T16:00:00.000Z",
-          "end": "2026-12-17T00:00:00.000Z"
+          "end": "2026-12-17T00:00:00.000Z",
+          "components": [
+            "Hong Kong - (HKG)"
+          ]
         },
         {
           "id": "i9658dwv8lvf",
           "name": "ICN (Seoul) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T16:00:00.000Z",
-          "end": "2026-12-16T22:00:00.000Z"
+          "end": "2026-12-16T22:00:00.000Z",
+          "components": [
+            "Seoul, South Korea - (ICN)"
+          ]
         },
         {
           "id": "136h9lt0k3a8",
           "name": "DUR (Durban) on 2026-12-16",
           "status": "scheduled",
           "start": "2026-12-16T22:00:00.000Z",
-          "end": "2026-12-17T05:00:00.000Z"
+          "end": "2026-12-17T05:00:00.000Z",
+          "components": [
+            "Durban, South Africa - (DUR)"
+          ]
         },
         {
           "id": "iewf2xecgane",
           "name": "SCL (Santiago) on 2026-12-17",
           "status": "scheduled",
           "start": "2026-12-17T06:00:00.000Z",
-          "end": "2026-12-17T14:00:00.000Z"
+          "end": "2026-12-17T14:00:00.000Z",
+          "components": [
+            "Santiago, Chile - (SCL)"
+          ]
         },
         {
           "id": "lcemr9kzmh1c",
           "name": "BOS (Boston) on 2026-12-17",
           "status": "scheduled",
           "start": "2026-12-17T07:00:00.000Z",
-          "end": "2026-12-17T12:00:00.000Z"
+          "end": "2026-12-17T12:00:00.000Z",
+          "components": [
+            "Boston, United States - (BOS)"
+          ]
         },
         {
           "id": "mopt24kufnt3",
           "name": "FOR (Fortaleza) on 2026-12-18",
           "status": "scheduled",
           "start": "2026-12-18T06:00:00.000Z",
-          "end": "2026-12-18T14:00:00.000Z"
+          "end": "2026-12-18T14:00:00.000Z",
+          "components": [
+            "Fortaleza, Brazil - (FOR)"
+          ]
+        },
+        {
+          "id": "8tl3mnzia89v",
+          "name": "HNL (Honolulu) on 2026-12-15",
+          "status": "in_progress",
+          "start": "2026-12-15T16:00:00.000Z",
+          "end": "2026-12-15T20:00:00.000Z",
+          "components": [
+            "Honolulu, United States - (HNL)"
+          ]
         },
         {
           "id": "27fimg5gsehl",
           "name": "FOR (Fortaleza) on 2026-12-14",
           "status": "in_progress",
           "start": "2026-12-14T21:00:00.000Z",
-          "end": "2026-12-15T20:00:00.000Z"
+          "end": "2026-12-15T20:00:00.000Z",
+          "components": [
+            "Fortaleza, Brazil - (FOR)"
+          ]
         },
         {
           "id": "7dhrv6mgxn15",
           "name": "CNF (Belo Horizonte) on 2026-12-14",
           "status": "in_progress",
           "start": "2026-12-14T21:00:00.000Z",
-          "end": "2026-12-15T20:00:00.000Z"
+          "end": "2026-12-15T20:00:00.000Z",
+          "components": [
+            "Belo Horizonte, Brazil - (CNF)"
+          ]
         },
         {
           "id": "ipcubswcvlwd",
           "name": "BEL (Belém) on 2026-12-14",
           "status": "in_progress",
           "start": "2026-12-14T21:00:00.000Z",
-          "end": "2026-12-15T20:00:00.000Z"
+          "end": "2026-12-15T20:00:00.000Z",
+          "components": [
+            "Belém, Brazil - (BEL)"
+          ]
         },
         {
           "id": "0fy6gsveirls",
           "name": "POA (Porto Alegre) on 2026-12-14",
           "status": "in_progress",
           "start": "2026-12-14T21:00:00.000Z",
-          "end": "2026-12-15T20:00:00.000Z"
+          "end": "2026-12-15T20:00:00.000Z",
+          "components": [
+            "Porto Alegre, Brazil - (POA)"
+          ]
         },
         {
           "id": "cwpld4b1lgcg",
           "name": "MAO (Manaus) on 2026-12-14",
           "status": "in_progress",
           "start": "2026-12-14T21:00:00.000Z",
-          "end": "2026-12-15T20:00:00.000Z"
+          "end": "2026-12-15T20:00:00.000Z",
+          "components": [
+            "Manaus, Brazil - (MAO)"
+          ]
         },
         {
           "id": "bimtvl4tqnmy",
           "name": "NQZ (Astana) on 2026-12-14",
           "status": "in_progress",
           "start": "2026-12-14T15:00:00.000Z",
-          "end": "2026-12-15T22:00:00.000Z"
+          "end": "2026-12-15T22:00:00.000Z",
+          "components": [
+            "Astana, Kazakhstan - (NQZ)"
+          ]
         },
         {
           "id": "2xmjq7ky9zbz",
           "name": "ADB (Izmir) on 2026-12-14",
           "status": "in_progress",
           "start": "2026-12-14T12:00:00.000Z",
-          "end": "2026-12-15T23:00:00.000Z"
+          "end": "2026-12-15T23:00:00.000Z",
+          "components": [
+            "Izmir, Turkey - (ADB)"
+          ]
         }
       ],
-      "updated": "2026-12-15T14:13:57.851Z"
+      "updated": "2026-12-15T16:45:36.260Z"
     },
     "gcp": {
       "incidents": [],
@@ -821,29 +1075,47 @@
           "id": "80myqd3ppj1k",
           "name": "Degraded user search and mentions in Jira, JSM and Confluence",
           "status": "resolved",
-          "time": "2026-12-15T11:52:08.235Z"
+          "impact": "minor",
+          "time": "2026-12-15T11:52:08.235Z",
+          "components": [
+            "Create and edit"
+          ]
         },
         {
           "id": "k24prtd561kw",
           "name": "Teams and users fields not populating for Bitbucket, Confluence, Jira, and JSM",
           "status": "resolved",
-          "time": "2026-12-09T16:44:42.353Z"
+          "impact": "minor",
+          "time": "2026-12-09T16:44:42.353Z",
+          "components": [
+            "Search"
+          ]
         },
         {
           "id": "djv1cptmlnr2",
           "name": "Issues with automation for Jira",
           "status": "resolved",
-          "time": "2026-12-10T14:58:43.750Z"
+          "impact": "none",
+          "time": "2026-12-10T14:58:43.750Z",
+          "components": [
+            "Automation for Jira"
+          ]
         },
         {
           "id": "0vhvg1y6xg9v",
           "name": "Degraded performance in EU region",
           "status": "resolved",
-          "time": "2026-12-10T08:57:53.747Z"
+          "impact": "minor",
+          "time": "2026-12-10T08:57:53.747Z",
+          "components": [
+            "Viewing content",
+            "Create and edit",
+            "Automation for Jira"
+          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-15T14:13:57.915Z"
+      "updated": "2026-12-15T16:45:36.191Z"
     },
     "aws": {
       "events": [
