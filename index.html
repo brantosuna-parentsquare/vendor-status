@@ -30,7 +30,27 @@
             </div>
         </header>
 
-        <div id="overall-banner" class="mb-6" role="status" aria-live="polite"></div>
+        <div id="overall-banner" class="mb-4" role="status" aria-live="polite"></div>
+
+        <!-- Status color legend. Colors match setSeverity() in js/feeds.js (rank -> color) and COLOR in js/app.js. -->
+        <ul id="status-legend" aria-label="Status color legend"
+            class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 text-xs text-slate-400">
+            <li class="flex items-center gap-1.5" title="No open issues">
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>Operational
+            </li>
+            <li class="flex items-center gap-1.5" title="Under maintenance, a notice or an informational advisory">
+                <span class="h-2.5 w-2.5 rounded-full bg-blue-500 shrink-0" aria-hidden="true"></span>Maintenance / notice
+            </li>
+            <li class="flex items-center gap-1.5" title="Degraded performance, an incident, a partial outage or a service disruption">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true"></span>Degraded / partial outage
+            </li>
+            <li class="flex items-center gap-1.5" title="Major outage (the dot pulses)">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true"></span>Major outage
+            </li>
+            <li class="flex items-center gap-1.5" title="The status page couldn't be reached or read">
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-500 shrink-0" aria-hidden="true"></span>Couldn't check
+            </li>
+        </ul>
 
         <div id="status-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"></div>
 
