@@ -48,6 +48,18 @@ const MAINTENANCE = { rank: 1, label: "Under Maintenance" };
 
 export const RESOLVED_STATUSES = ["resolved", "postmortem", "completed"];
 
+// ---------- long-running minor incidents ----------
+// An open incident that is not a major outage (red) and started OLDER_AFTER_DAYS or more ago is
+// set aside in result.olderIncidents: it doesn't color the tile, count in the tab title, or
+// trigger alerts, and the page only lists it on request. Major outages always count, whatever their age.
+export const OLDER_AFTER_DAYS = 14;
+const MAJOR_RANK = 4;
+
+function isOlderMinor(time, rank) {
+    const age = ageMs(time);
+    return isFinite(age) && age >= OLDER_AFTER_DAYS * DAY_MS && rank < MAJOR_RANK;
+}
+
 // ---------- location scope ----------
 // ONLY_US hides components, incidents and maintenance that only affect places outside the
 // United States (e.g. a Cloudflare data center in Seoul). Anything global, or with no location,
@@ -273,7 +285,7 @@ export async function readFeed(v, opts = {}) {
 
 function baseResult(v, data, source) {
     return { key: v.key, name: v.name, url: trimUrl(v.url), status: "Unknown", color: "slate", rank: -1,
-             affected: [], incidents: [], maintenance: [], updated: (data && data.updated) || null, source };
+             affected: [], incidents: [], olderIncidents: [], maintenance: [], updated: (data && data.updated) || null, source };
 }
 
 function setSeverity(result, rank, label) {
@@ -296,23 +308,35 @@ const EVALUATORS = {
         const filter = scoped(v);
         const useComponents = v.components !== false;
         const allBroken = data.components.filter(c => COMPONENT_STATUS[c.status]);
-        const keepComponent = c => !filter || componentLocation(c.name) !== "abroad";
-        const nonOperational = useComponents ? allBroken.filter(keepComponent) : [];
 
         const keep = i => !filter || inScope(i.name, i.components);
-        const incidents = data.incidents.filter(keep);
+        const inScopeIncidents = data.incidents.filter(keep);
         const maintenances = (data.maintenances || []).filter(keep);
-        const hidSomething = filter && (
+
+        // Long-running minor incidents are set aside. One that lists a component in major outage
+        // counts as major. Components that only those incidents list are set aside with them.
+        const majorComponents = new Set(allBroken.filter(c => c.status === "major_outage").map(c => c.name));
+        const impactRank = i => i.impact === "none" ? 0 : (INCIDENT_IMPACT[i.impact] || INCIDENT_IMPACT.minor).rank;
+        const isOlder = i => !RESOLVED_STATUSES.includes(i.status) && isOlderMinor(i.time, impactRank(i)) &&
+                             !(i.components || []).some(n => majorComponents.has(n));
+        const older = inScopeIncidents.filter(isOlder);
+        const incidents = inScopeIncidents.filter(i => !isOlder(i));
+        const stillListed = new Set(incidents.filter(i => !RESOLVED_STATUSES.includes(i.status)).flatMap(i => i.components || []));
+        const olderOnly = new Set(older.flatMap(i => i.components || []).filter(n => !stillListed.has(n)));
+
+        const keepComponent = c => (!filter || componentLocation(c.name) !== "abroad") && !olderOnly.has(c.name);
+        const nonOperational = useComponents ? allBroken.filter(keepComponent) : [];
+        const hidSomething = older.length > 0 || (filter && (
             allBroken.some(c => !keepComponent(c)) ||
-            incidents.length < data.incidents.length ||
-            maintenances.length < (data.maintenances || []).length);
+            inScopeIncidents.length < data.incidents.length ||
+            maintenances.length < (data.maintenances || []).length));
 
         const worst = worstOf(nonOperational, c => COMPONENT_STATUS[c.status]);
         const ind = data.indicator;
         if (hidSomething) {
-            // The page's overall status includes the places we hid, so work it out
-            // from what is left: components, open incidents and maintenance in progress.
-            // Hiding places can only make a tile calmer, never worse than the page itself says.
+            // The page's overall status includes the places and older incidents we hid, so work it
+            // out from what is left: components, open incidents and maintenance in progress.
+            // Hiding things can only make a tile calmer, never worse than the page itself says.
             const open = incidents.filter(i => !RESOLVED_STATUSES.includes(i.status));
             // An open incident with no impact recorded (older saved data) counts as minor.
             const worstIncident = worstOf(open, i => i.impact === "none" ? null : INCIDENT_IMPACT[i.impact] || INCIDENT_IMPACT.minor);
@@ -335,10 +359,12 @@ const EVALUATORS = {
             setSeverity(result, rank, worst ? worst.label : (data.description || "Issue Detected"));
         }
         result.affected = nonOperational.filter(c => !c.group).map(c => c.name);
-        result.incidents = incidents.map(i => ({
+        const toItem = i => ({
             title: i.name, time: i.time, status: i.status, vendor: v.name,
             url: `${result.url}/incidents/${encodeURIComponent(i.id)}`
-        }));
+        });
+        result.incidents = incidents.map(toItem);
+        result.olderIncidents = older.map(toItem);
         maintenances.forEach(m => {
             const item = { title: m.name, time: m.start, end: m.end, status: m.status, vendor: v.name,
                            url: `${result.url}/incidents/${encodeURIComponent(m.id)}` };
@@ -349,6 +375,9 @@ const EVALUATORS = {
 
     slack(v, data, result) {
         if (scoped(v)) data = { ...data, incidents: data.incidents.filter(i => textLocation(i.title) !== "abroad") };
+        const isOlder = i => i.status === "active" && isOlderMinor(i.time, (SLACK_TYPE[i.type] || SLACK_TYPE.incident).rank);
+        const older = data.incidents.filter(isOlder);
+        data = { ...data, incidents: data.incidents.filter(i => !isOlder(i)) };
         const active = data.incidents.filter(i => i.status === "active");
         if (data.status === "ok" || active.length === 0) {
             setSeverity(result, 0, "Operational");
@@ -357,11 +386,13 @@ const EVALUATORS = {
             setSeverity(result, worst.rank, worst.label);
             result.affected = [...new Set(active.flatMap(i => i.services))];
         }
-        result.incidents = data.incidents.map(i => ({
+        const toItem = i => ({
             title: i.title, time: i.time,
             status: i.status === "active" ? (i.type === "notice" ? "advisory" : "active") : i.status,
             vendor: v.name, url: i.url || result.url
-        }));
+        });
+        result.incidents = data.incidents.map(toItem);
+        result.olderIncidents = older.map(toItem);
     },
 
     gcp(v, data, result) {
@@ -373,18 +404,23 @@ const EVALUATORS = {
                 return textLocation(i.title) !== "abroad";
             }) };
         }
+        const isOlder = i => !i.end && isOlderMinor(i.begin, (GCP_IMPACT[i.impact] || GCP_IMPACT.SERVICE_DISRUPTION).rank);
+        const older = data.incidents.filter(isOlder);
+        data = { ...data, incidents: data.incidents.filter(i => !isOlder(i)) };
         const open = data.incidents.filter(i => !i.end);
         const worst = worstOf(open, i => GCP_IMPACT[i.impact] || GCP_IMPACT.SERVICE_DISRUPTION);
         setSeverity(result, worst ? worst.rank : 0, worst ? worst.label : "Operational");
         result.affected = [...new Set(open
             .filter(i => (GCP_IMPACT[i.impact] || {}).rank !== 0)
             .flatMap(i => i.products))];
-        result.incidents = data.incidents.map(i => ({
+        const toItem = i => ({
             title: i.title, time: i.begin,
             status: i.end ? "resolved" : (i.impact === "SERVICE_INFORMATION" ? "advisory" : "active"),
             vendor: v.name,
             url: i.uri ? `${result.url}/${String(i.uri).replace(/^\//, "")}` : result.url
-        }));
+        });
+        result.incidents = data.incidents.map(toItem);
+        result.olderIncidents = older.map(toItem);
     },
 
     aws(v, data, result) {
@@ -395,6 +431,10 @@ const EVALUATORS = {
         } else if (scoped(v)) {
             list = list.filter(e => { const r = awsRegion(e); return !r || isUsAwsRegion(r); });
         }
+        const eventTime = e => new Date(Number(e.date) * 1000).toISOString();
+        const isOlder = e => isOlderMinor(Number(e.date) * 1000, (AWS_STATUS[e.status] || { rank: 0 }).rank);
+        const older = list.filter(isOlder);
+        list = list.filter(e => !isOlder(e));
         const worst = worstOf(list, e => AWS_STATUS[e.status]);
         setSeverity(result, worst ? worst.rank : 0, worst ? worst.label : "Operational");
         const label = e => {
@@ -402,12 +442,14 @@ const EVALUATORS = {
             return e.region_name ? `${name} (${e.region_name})` : name;
         };
         result.affected = [...new Set(list.filter(e => e.status >= 2).map(label))];
-        result.incidents = list.map(e => ({
+        const toItem = e => ({
             title: `${label(e)}: ${e.summary || "Service event"}`,
-            time: new Date(Number(e.date) * 1000).toISOString(),
+            time: eventTime(e),
             status: e.status >= 2 ? "active" : "advisory",
             vendor: v.name, url: result.url
-        }));
+        });
+        result.incidents = list.map(toItem);
+        result.olderIncidents = older.map(toItem);
     }
 };
 
