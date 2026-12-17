@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T18:29:25.733Z",
+  "updated": "2026-12-17T22:50:23.756Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -10,21 +10,9 @@
       "updated": "2026-12-16T17:59:42.206Z"
     },
     "slack": {
-      "status": "active",
-      "incidents": [
-        {
-          "id": 1584,
-          "title": "Hybrid Post-Quantum Encryption Updates",
-          "type": "notice",
-          "status": "active",
-          "url": "https://slack-status.com/2026-12/fba5a1806dc01de1",
-          "time": "2026-12-08T14:21:22-08:00",
-          "services": [
-            "Connectivity"
-          ]
-        }
-      ],
-      "updated": "2026-12-15T14:13:57.470Z"
+      "status": "ok",
+      "incidents": [],
+      "updated": "2026-12-17T22:50:23.271Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -273,11 +261,6 @@
           "group": false
         },
         {
-          "name": "Ahmedabad, India - (AMD)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Albuquerque, United States - (ABQ)",
           "status": "partial_outage",
           "group": false
@@ -308,8 +291,8 @@
           "group": false
         },
         {
-          "name": "Erbil, Iraq - (EBL)",
-          "status": "under_maintenance",
+          "name": "Durban, South Africa - (DUR)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -319,11 +302,6 @@
         },
         {
           "name": "Gaborone, Botswana - (GBE)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Chennai, India - (MAA)",
           "status": "under_maintenance",
           "group": false
         },
@@ -338,28 +316,18 @@
           "group": false
         },
         {
-          "name": "Kigali, Rwanda - (KGL)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Lagos, Nigeria - (LOS)",
           "status": "under_maintenance",
           "group": false
         },
         {
-          "name": "Dhaka, Bangladesh - (DAC)",
+          "name": "Luanda, Angola - (LAD)",
           "status": "under_maintenance",
           "group": false
         },
         {
           "name": "Fortaleza, Brazil - (FOR)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Foshan, China - (FUO)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -374,7 +342,7 @@
         },
         {
           "name": "Fuzhou, China - (FOC)",
-          "status": "partial_outage",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -423,6 +391,11 @@
           "group": true
         },
         {
+          "name": "Juazeiro do Norte, Brazil - (JDO)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Oceania",
           "status": "partial_outage",
           "group": true
@@ -433,18 +406,8 @@
           "group": false
         },
         {
-          "name": "Hyderabad, India - (HYD)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Kampala, Uganda - (EBB)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -478,12 +441,12 @@
           "group": false
         },
         {
-          "name": "Kathmandu, Nepal - (KTM)",
+          "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
           "group": false
         },
         {
-          "name": "Kolkata, India - (CCU)",
+          "name": "Santiago, Chile - (SCL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -493,7 +456,17 @@
           "group": false
         },
         {
+          "name": "Constantine, Algeria - (CZL)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Richmond, United States - (RIC)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Sorocaba, Brazil - (SOD)",
           "status": "partial_outage",
           "group": false
         },
@@ -508,27 +481,7 @@
           "group": false
         },
         {
-          "name": "Uberlandia, Brazil - (UDI)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Mumbai, India - (BOM)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Nagpur, India - (NAG)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Tirana, Albania - (TIA)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "New Delhi, India - (DEL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -540,11 +493,6 @@
         {
           "name": "Warsaw, Poland - (WAW)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Patna, India - (PAT)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -578,12 +526,12 @@
           "group": false
         },
         {
-          "name": "Ulaanbaatar, Mongolia - (ULN)",
+          "name": "Taipei - (TPE)",
           "status": "under_maintenance",
           "group": false
         },
         {
-          "name": "Vientiane, Laos - (VTE)",
+          "name": "Ulaanbaatar, Mongolia - (ULN)",
           "status": "under_maintenance",
           "group": false
         },
@@ -763,39 +711,9 @@
           "components": [
             "R2"
           ]
-        },
-        {
-          "id": "elh0a0nqx1s3",
-          "name": "Delayed Domain Registration",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-10T19:39:36.126Z",
-          "components": [
-            "Registrar"
-          ]
         }
       ],
       "maintenances": [
-        {
-          "id": "3j39t7vna3py",
-          "name": "MNL (Manila) on 2026-12-17",
-          "status": "scheduled",
-          "start": "2026-12-17T18:30:00.000Z",
-          "end": "2026-12-18T05:30:00.000Z",
-          "components": [
-            "Manila, Philippines - (MNL)"
-          ]
-        },
-        {
-          "id": "136h9lt0k3a8",
-          "name": "DUR (Durban) on 2026-12-17",
-          "status": "scheduled",
-          "start": "2026-12-17T22:00:00.000Z",
-          "end": "2026-12-18T05:00:00.000Z",
-          "components": [
-            "Durban, South Africa - (DUR)"
-          ]
-        },
         {
           "id": "3qs2mpxvnvx3",
           "name": "LYS (Lyon) on 2026-12-17",
@@ -857,6 +775,26 @@
           ]
         },
         {
+          "id": "jcsvuhtaw4mr",
+          "name": "SJC (San Jose) on 2026-12-18",
+          "status": "scheduled",
+          "start": "2026-12-18T10:00:00.000Z",
+          "end": "2026-12-18T14:00:00.000Z",
+          "components": [
+            "San Jose, United States - (SJC)"
+          ]
+        },
+        {
+          "id": "7l29onzb7t1t",
+          "name": "SJC (San Jose) on 2026-12-18",
+          "status": "scheduled",
+          "start": "2026-12-18T10:00:00.000Z",
+          "end": "2026-12-18T14:00:00.000Z",
+          "components": [
+            "San Jose, United States - (SJC)"
+          ]
+        },
+        {
           "id": "54frper8fm1k",
           "name": "CWB (Curitiba) on 2026-12-21",
           "status": "scheduled",
@@ -865,9 +803,29 @@
           "components": [
             "Curitiba, Brazil - (CWB)"
           ]
+        },
+        {
+          "id": "136h9lt0k3a8",
+          "name": "DUR (Durban) on 2026-12-17",
+          "status": "in_progress",
+          "start": "2026-12-17T22:00:00.000Z",
+          "end": "2026-12-18T05:00:00.000Z",
+          "components": [
+            "Durban, South Africa - (DUR)"
+          ]
+        },
+        {
+          "id": "3j39t7vna3py",
+          "name": "MNL (Manila) on 2026-12-17",
+          "status": "in_progress",
+          "start": "2026-12-17T18:30:00.000Z",
+          "end": "2026-12-18T05:30:00.000Z",
+          "components": [
+            "Manila, Philippines - (MNL)"
+          ]
         }
       ],
-      "updated": "2026-12-17T18:29:25.611Z"
+      "updated": "2026-12-17T22:50:23.695Z"
     },
     "gcp": {
       "incidents": [],
