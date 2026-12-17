@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T00:10:10.123Z",
+  "updated": "2026-12-17T05:57:52.645Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -163,16 +163,6 @@
       ],
       "maintenances": [
         {
-          "id": "kx48jk9rp1vq",
-          "name": "Zoom Workforce Management Update: December 17, 2026 (No Operational Impact)",
-          "status": "scheduled",
-          "start": "2026-12-16T17:00:00.000-08:00",
-          "end": "2026-12-17T02:00:00.000-08:00",
-          "components": [
-            "Zoom Workforce Management"
-          ]
-        },
-        {
           "id": "5y5vr72x8kjt",
           "name": "Network Maintenance in Chennai Datacenter : December 18, 2026",
           "status": "scheduled",
@@ -184,16 +174,6 @@
           ]
         },
         {
-          "id": "36wccjqm3n7w",
-          "name": "Decommission of Audio Conferencing Nigeria Premium Toll Number: December 18, 2026 (No Operational Impact)",
-          "status": "scheduled",
-          "start": "2026-12-18T17:00:00.000-08:00",
-          "end": "2026-12-19T17:00:00.000-08:00",
-          "components": [
-            "Meeting Dial-in/Telephony"
-          ]
-        },
-        {
           "id": "fr5qjg6pr3hx",
           "name": "Zoom Contact Center Update: December 19, 2026 (No Operational Impact)",
           "status": "scheduled",
@@ -201,6 +181,16 @@
           "end": "2026-12-19T02:00:00.000-08:00",
           "components": [
             "Zoom Contact Center"
+          ]
+        },
+        {
+          "id": "36wccjqm3n7w",
+          "name": "Decommission of Audio Conferencing Nigeria Premium Toll Number: December 18, 2026 (No Operational Impact)",
+          "status": "scheduled",
+          "start": "2026-12-18T17:00:00.000-08:00",
+          "end": "2026-12-19T17:00:00.000-08:00",
+          "components": [
+            "Meeting Dial-in/Telephony"
           ]
         },
         {
@@ -255,6 +245,16 @@
           ]
         },
         {
+          "id": "kx48jk9rp1vq",
+          "name": "Zoom Workforce Management Update: December 17, 2026 (No Operational Impact)",
+          "status": "in_progress",
+          "start": "2026-12-16T17:00:00.000-08:00",
+          "end": "2026-12-17T02:00:00.000-08:00",
+          "components": [
+            "Zoom Workforce Management"
+          ]
+        },
+        {
           "id": "8569kmgbsd0w",
           "name": "Zoom Audio Conference Infrastructure Upgrade (Europe - FRA): December 16, 2026 (No Operational Impact)",
           "status": "in_progress",
@@ -276,7 +276,7 @@
           ]
         }
       ],
-      "updated": "2026-12-16T23:14:00.168Z"
+      "updated": "2026-12-17T05:57:52.617Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -354,6 +354,11 @@
         },
         {
           "name": "Lagos, Nigeria - (LOS)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Dhaka, Bangladesh - (DAC)",
           "status": "under_maintenance",
           "group": false
         },
@@ -443,22 +448,12 @@
           "group": false
         },
         {
-          "name": "Marseille, France - (MRS)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
           "group": false
         },
         {
           "name": "Porto Alegre, Brazil - (POA)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Moscow, Russia - (DME)",
           "status": "under_maintenance",
           "group": false
         },
@@ -500,11 +495,6 @@
         {
           "name": "Lilongwe, Malawi - (LLW)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Stockholm, Sweden - (ARN)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -778,26 +768,6 @@
       ],
       "maintenances": [
         {
-          "id": "w0k01jfoym2f",
-          "name": "MAA (Chennai) on 2026-12-17",
-          "status": "scheduled",
-          "start": "2026-12-17T01:15:00.000Z",
-          "end": "2026-12-17T03:15:00.000Z",
-          "components": [
-            "Chennai, India - (MAA)"
-          ]
-        },
-        {
-          "id": "zj4r6iguayis",
-          "name": "DEL (New Delhi) on 2026-12-17",
-          "status": "scheduled",
-          "start": "2026-12-17T03:15:00.000Z",
-          "end": "2026-12-17T05:15:00.000Z",
-          "components": [
-            "New Delhi, India - (DEL)"
-          ]
-        },
-        {
           "id": "iewf2xecgane",
           "name": "SCL (Santiago) on 2026-12-17",
           "status": "scheduled",
@@ -818,6 +788,16 @@
           ]
         },
         {
+          "id": "3j39t7vna3py",
+          "name": "MNL (Manila) on 2026-12-17",
+          "status": "scheduled",
+          "start": "2026-12-17T18:30:00.000Z",
+          "end": "2026-12-18T05:30:00.000Z",
+          "components": [
+            "Manila, Philippines - (MNL)"
+          ]
+        },
+        {
           "id": "136h9lt0k3a8",
           "name": "DUR (Durban) on 2026-12-17",
           "status": "scheduled",
@@ -825,6 +805,36 @@
           "end": "2026-12-18T05:00:00.000Z",
           "components": [
             "Durban, South Africa - (DUR)"
+          ]
+        },
+        {
+          "id": "3qs2mpxvnvx3",
+          "name": "LYS (Lyon) on 2026-12-17",
+          "status": "scheduled",
+          "start": "2026-12-17T23:00:00.000Z",
+          "end": "2026-12-18T06:00:00.000Z",
+          "components": [
+            "Lyon, France - (LYS)"
+          ]
+        },
+        {
+          "id": "tzeoxbi5vmtp",
+          "name": "OTP (Bucharest) on 2026-12-18",
+          "status": "scheduled",
+          "start": "2026-12-18T01:00:00.000Z",
+          "end": "2026-12-18T04:00:00.000Z",
+          "components": [
+            "Bucharest, Romania - (OTP)"
+          ]
+        },
+        {
+          "id": "nsbzirdphh93",
+          "name": "LIS (Lisbon) on 2026-12-18",
+          "status": "scheduled",
+          "start": "2026-12-18T03:00:00.000Z",
+          "end": "2026-12-18T06:00:00.000Z",
+          "components": [
+            "Lisbon, Portugal - (LIS)"
           ]
         },
         {
@@ -866,29 +876,9 @@
           "components": [
             "Curitiba, Brazil - (CWB)"
           ]
-        },
-        {
-          "id": "94d2g3oppbr9",
-          "name": "MAA (Chennai) on 2026-12-16",
-          "status": "in_progress",
-          "start": "2026-12-16T23:15:00.000Z",
-          "end": "2026-12-17T01:15:00.000Z",
-          "components": [
-            "Chennai, India - (MAA)"
-          ]
-        },
-        {
-          "id": "wrbc2p0sf9a0",
-          "name": "DME (Moscow) on 2026-12-16",
-          "status": "in_progress",
-          "start": "2026-12-16T23:00:00.000Z",
-          "end": "2026-12-17T06:00:00.000Z",
-          "components": [
-            "Moscow, Russia - (DME)"
-          ]
         }
       ],
-      "updated": "2026-12-17T00:10:09.981Z"
+      "updated": "2026-12-17T05:57:52.641Z"
     },
     "gcp": {
       "incidents": [],
