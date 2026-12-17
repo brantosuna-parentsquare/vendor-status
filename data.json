@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T15:35:04.404Z",
+  "updated": "2026-12-17T18:29:25.733Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -268,6 +268,11 @@
           "group": true
         },
         {
+          "name": "CDN/Cache",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
           "name": "Ahmedabad, India - (AMD)",
           "status": "partial_outage",
           "group": false
@@ -333,6 +338,11 @@
           "group": false
         },
         {
+          "name": "Kigali, Rwanda - (KGL)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Lagos, Nigeria - (LOS)",
           "status": "under_maintenance",
           "group": false
@@ -348,6 +358,11 @@
           "group": false
         },
         {
+          "name": "Foshan, China - (FUO)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Network",
           "status": "degraded_performance",
           "group": false
@@ -359,7 +374,7 @@
         },
         {
           "name": "Fuzhou, China - (FOC)",
-          "status": "under_maintenance",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -406,11 +421,6 @@
           "name": "Middle East",
           "status": "under_maintenance",
           "group": true
-        },
-        {
-          "name": "Juazeiro do Norte, Brazil - (JDO)",
-          "status": "partial_outage",
-          "group": false
         },
         {
           "name": "Oceania",
@@ -469,6 +479,11 @@
         },
         {
           "name": "Kathmandu, Nepal - (KTM)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
           "group": false
         },
@@ -563,6 +578,16 @@
           "group": false
         },
         {
+          "name": "Ulaanbaatar, Mongolia - (ULN)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Vientiane, Laos - (VTE)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Workers",
           "status": "degraded_performance",
           "group": false
@@ -629,6 +654,16 @@
         }
       ],
       "incidents": [
+        {
+          "id": "kd9clyqk8rp5",
+          "name": "Increased HTTP Response Times",
+          "status": "investigating",
+          "impact": "minor",
+          "time": "2026-12-17T17:15:05.364Z",
+          "components": [
+            "CDN/Cache"
+          ]
+        },
         {
           "id": "yjleq6nkou95",
           "name": "Network Performance Issues in Asia Pacific",
@@ -802,16 +837,6 @@
           ]
         },
         {
-          "id": "15jn8gynsmtd",
-          "name": "EWR (Newark) on 2026-12-18",
-          "status": "scheduled",
-          "start": "2026-12-18T04:00:00.000Z",
-          "end": "2026-12-18T12:00:00.000Z",
-          "components": [
-            "Newark, United States - (EWR)"
-          ]
-        },
-        {
           "id": "mopt24kufnt3",
           "name": "FOR (Fortaleza) on 2026-12-18",
           "status": "scheduled",
@@ -842,7 +867,7 @@
           ]
         }
       ],
-      "updated": "2026-12-17T15:35:04.313Z"
+      "updated": "2026-12-17T18:29:25.611Z"
     },
     "gcp": {
       "incidents": [],
