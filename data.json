@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T05:57:52.645Z",
+  "updated": "2026-12-17T13:13:48.054Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -149,16 +149,6 @@
           "components": [
             "Clinical Notes"
           ]
-        },
-        {
-          "id": "xd6vg7qtykrf",
-          "name": "Service Degradation Affecting Google Drive File sharing in Zoom Client",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-10T02:40:41.071-08:00",
-          "components": [
-            "File Transfers: File, Video, Pictures, Voice"
-          ]
         }
       ],
       "maintenances": [
@@ -245,16 +235,6 @@
           ]
         },
         {
-          "id": "kx48jk9rp1vq",
-          "name": "Zoom Workforce Management Update: December 17, 2026 (No Operational Impact)",
-          "status": "in_progress",
-          "start": "2026-12-16T17:00:00.000-08:00",
-          "end": "2026-12-17T02:00:00.000-08:00",
-          "components": [
-            "Zoom Workforce Management"
-          ]
-        },
-        {
           "id": "8569kmgbsd0w",
           "name": "Zoom Audio Conference Infrastructure Upgrade (Europe - FRA): December 16, 2026 (No Operational Impact)",
           "status": "in_progress",
@@ -276,7 +256,7 @@
           ]
         }
       ],
-      "updated": "2026-12-17T05:57:52.617Z"
+      "updated": "2026-12-17T13:13:47.580Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -358,13 +338,13 @@
           "group": false
         },
         {
-          "name": "Dhaka, Bangladesh - (DAC)",
+          "name": "Fortaleza, Brazil - (FOR)",
           "status": "under_maintenance",
           "group": false
         },
         {
-          "name": "Fortaleza, Brazil - (FOR)",
-          "status": "under_maintenance",
+          "name": "Network",
+          "status": "degraded_performance",
           "group": false
         },
         {
@@ -483,6 +463,21 @@
           "group": false
         },
         {
+          "name": "Kathmandu, Nepal - (KTM)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Santiago, Chile - (SCL)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Portland, United States - (PDX)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "São José dos Campos, Brazil - (SJK)",
           "status": "partial_outage",
           "group": false
@@ -503,11 +498,6 @@
           "group": false
         },
         {
-          "name": "San Diego, United States - (SAN)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Uberlandia, Brazil - (UDI)",
           "status": "partial_outage",
           "group": false
@@ -525,11 +515,6 @@
         {
           "name": "Tirana, Albania - (TIA)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Campos dos Goytacazes, Brazil - (CAW)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -588,6 +573,11 @@
           "group": false
         },
         {
+          "name": "Yerevan, Armenia - (EVN)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Queues",
           "status": "degraded_performance",
           "group": false
@@ -623,6 +613,11 @@
           "group": false
         },
         {
+          "name": "Lahore, Pakistan - (LHE)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Xingyi, China - (ACX)",
           "status": "partial_outage",
           "group": false
@@ -644,6 +639,16 @@
         }
       ],
       "incidents": [
+        {
+          "id": "yjleq6nkou95",
+          "name": "Network Performance Issues in Asia Pacific",
+          "status": "monitoring",
+          "impact": "minor",
+          "time": "2026-12-17T12:29:27.673Z",
+          "components": [
+            "Network"
+          ]
+        },
         {
           "id": "0ocqieaifg7h",
           "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
@@ -756,37 +761,9 @@
           "components": [
             "Registrar"
           ]
-        },
-        {
-          "id": "xgmf2gi54roi",
-          "name": "SSL Certificate Provisioning Delays",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-10T11:53:04.236Z",
-          "components": []
         }
       ],
       "maintenances": [
-        {
-          "id": "iewf2xecgane",
-          "name": "SCL (Santiago) on 2026-12-17",
-          "status": "scheduled",
-          "start": "2026-12-17T06:00:00.000Z",
-          "end": "2026-12-17T14:00:00.000Z",
-          "components": [
-            "Santiago, Chile - (SCL)"
-          ]
-        },
-        {
-          "id": "2rdpbod1u2f9",
-          "name": "PDX (Portland) on 2026-12-17",
-          "status": "scheduled",
-          "start": "2026-12-17T09:00:00.000Z",
-          "end": "2026-12-17T14:00:00.000Z",
-          "components": [
-            "Portland, United States - (PDX)"
-          ]
-        },
         {
           "id": "3j39t7vna3py",
           "name": "MNL (Manila) on 2026-12-17",
@@ -815,6 +792,16 @@
           "end": "2026-12-18T06:00:00.000Z",
           "components": [
             "Lyon, France - (LYS)"
+          ]
+        },
+        {
+          "id": "w3xlis6ze2xj",
+          "name": "ARN (Stockholm) on 2026-12-18",
+          "status": "scheduled",
+          "start": "2026-12-18T01:00:00.000Z",
+          "end": "2026-12-18T05:00:00.000Z",
+          "components": [
+            "Stockholm, Sweden - (ARN)"
           ]
         },
         {
@@ -876,9 +863,29 @@
           "components": [
             "Curitiba, Brazil - (CWB)"
           ]
+        },
+        {
+          "id": "2rdpbod1u2f9",
+          "name": "PDX (Portland) on 2026-12-17",
+          "status": "in_progress",
+          "start": "2026-12-17T09:00:00.000Z",
+          "end": "2026-12-17T14:00:00.000Z",
+          "components": [
+            "Portland, United States - (PDX)"
+          ]
+        },
+        {
+          "id": "iewf2xecgane",
+          "name": "SCL (Santiago) on 2026-12-17",
+          "status": "in_progress",
+          "start": "2026-12-17T06:00:00.000Z",
+          "end": "2026-12-17T14:00:00.000Z",
+          "components": [
+            "Santiago, Chile - (SCL)"
+          ]
         }
       ],
-      "updated": "2026-12-17T05:57:52.641Z"
+      "updated": "2026-12-17T13:13:47.694Z"
     },
     "gcp": {
       "incidents": [],
@@ -912,22 +919,10 @@
           "components": [
             "Automation for Jira"
           ]
-        },
-        {
-          "id": "0vhvg1y6xg9v",
-          "name": "Degraded performance in EU region",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-10T08:57:53.747Z",
-          "components": [
-            "Viewing content",
-            "Create and edit",
-            "Automation for Jira"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-16T17:59:42.530Z"
+      "updated": "2026-12-17T13:13:47.746Z"
     },
     "aws": {
       "events": [
