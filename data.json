@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T13:13:48.054Z",
+  "updated": "2026-12-17T15:35:04.404Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -338,6 +338,11 @@
           "group": false
         },
         {
+          "name": "Dhaka, Bangladesh - (DAC)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Fortaleza, Brazil - (FOR)",
           "status": "under_maintenance",
           "group": false
@@ -361,11 +366,6 @@
           "name": "Europe",
           "status": "under_maintenance",
           "group": true
-        },
-        {
-          "name": "Guatemala City, Guatemala - (GUA)",
-          "status": "under_maintenance",
-          "group": false
         },
         {
           "name": "Latin America & the Caribbean",
@@ -433,6 +433,11 @@
           "group": false
         },
         {
+          "name": "Kampala, Uganda - (EBB)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Porto Alegre, Brazil - (POA)",
           "status": "under_maintenance",
           "group": false
@@ -464,16 +469,6 @@
         },
         {
           "name": "Kathmandu, Nepal - (KTM)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Santiago, Chile - (SCL)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Portland, United States - (PDX)",
           "status": "under_maintenance",
           "group": false
         },
@@ -570,11 +565,6 @@
         {
           "name": "Workers",
           "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Yerevan, Armenia - (EVN)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -740,19 +730,6 @@
           ]
         },
         {
-          "id": "fcxza02y1yhq",
-          "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-10T14:57:27.599Z",
-          "components": [
-            "Beirut, Lebanon - (BEY)",
-            "Lagos, Nigeria - (LOS)",
-            "Luanda, Angola - (LAD)",
-            "Abidjan, Côte d’Ivoire - (ABJ)"
-          ]
-        },
-        {
           "id": "elh0a0nqx1s3",
           "name": "Delayed Domain Registration",
           "status": "resolved",
@@ -863,29 +840,9 @@
           "components": [
             "Curitiba, Brazil - (CWB)"
           ]
-        },
-        {
-          "id": "2rdpbod1u2f9",
-          "name": "PDX (Portland) on 2026-12-17",
-          "status": "in_progress",
-          "start": "2026-12-17T09:00:00.000Z",
-          "end": "2026-12-17T14:00:00.000Z",
-          "components": [
-            "Portland, United States - (PDX)"
-          ]
-        },
-        {
-          "id": "iewf2xecgane",
-          "name": "SCL (Santiago) on 2026-12-17",
-          "status": "in_progress",
-          "start": "2026-12-17T06:00:00.000Z",
-          "end": "2026-12-17T14:00:00.000Z",
-          "components": [
-            "Santiago, Chile - (SCL)"
-          ]
         }
       ],
-      "updated": "2026-12-17T13:13:47.694Z"
+      "updated": "2026-12-17T15:35:04.313Z"
     },
     "gcp": {
       "incidents": [],
@@ -909,20 +866,10 @@
           "components": [
             "Create and edit"
           ]
-        },
-        {
-          "id": "djv1cptmlnr2",
-          "name": "Issues with automation for Jira",
-          "status": "resolved",
-          "impact": "none",
-          "time": "2026-12-10T14:58:43.750Z",
-          "components": [
-            "Automation for Jira"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-17T13:13:47.746Z"
+      "updated": "2026-12-17T15:35:04.277Z"
     },
     "aws": {
       "events": [
