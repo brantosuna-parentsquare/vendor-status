@@ -3,7 +3,7 @@
 //
 // Each vendor is read live in the browser. When that fails, the page uses the Worker's
 // 5-minute snapshot ("relay"), and when that fails too, the workflow's data.json ("backup").
-import { readFeed, evaluate, openIncidents, trimUrl, HISTORY_DAYS, UPCOMING_DAYS, RESOLVED_STATUSES } from "./feeds.js";
+import { readFeed, evaluate, openIncidents, trimUrl, HISTORY_DAYS, UPCOMING_DAYS, RESOLVED_STATUSES, OLDER_AFTER_DAYS } from "./feeds.js";
 
 // The Cloudflare Worker (worker/status-relay.js). Its /status path serves the 5-minute snapshot.
 const RELAY_URL = "https://aws-status.brant-osuna.workers.dev";
@@ -46,6 +46,7 @@ let lastSyncAt = 0;
 // History view state
 let filterKey = null;       // show only this vendor's incidents
 let hideResolved = localStorage.getItem("hideResolved") === "on";
+let showOlder = false;      // list long-running minor incidents (open 14+ days) too
 
 const $ = id => document.getElementById(id);
 
@@ -319,10 +320,11 @@ function renderSkeleton() {
         `<div class="p-8 text-center text-slate-500 italic text-sm">Loading incidents…</div>`;
 }
 
-function incidentRow(inc, timeText) {
+function incidentRow(inc, timeText, older = false) {
     const badge = INCIDENT_BADGE[inc.status];
     return `
-        <a href="${escapeHtml(inc.url)}" target="_blank" rel="noopener noreferrer" class="block p-4 hover:bg-slate-800/40 transition-colors group no-underline">
+        <a href="${escapeHtml(inc.url)}" target="_blank" rel="noopener noreferrer" class="block p-4 hover:bg-slate-800/40 transition-colors group no-underline ${older ? "opacity-60" : ""}"
+           ${older ? `title="Open ${OLDER_AFTER_DAYS}+ days and not a major outage: doesn't affect the tile color or alerts"` : ""}>
             <div class="flex justify-between items-center gap-2 mb-1">
                 <span class="text-xs font-bold text-blue-300 uppercase tracking-wide">${escapeHtml(inc.vendor)}</span>
                 <span class="text-xs font-mono text-slate-400 shrink-0">${escapeHtml(timeText)}</span>
@@ -345,10 +347,14 @@ function renderHistory(results) {
     const filtered = results.find(r => r.key === filterKey);
     if (filterKey && !filtered) filterKey = null;
 
-    let list = (filtered ? [filtered] : results).flatMap(r => r.incidents);
+    const shownResults = filtered ? [filtered] : results;
+    let list = shownResults.flatMap(r => r.incidents);
     const resolvedCount = list.filter(i => RESOLVED_STATUSES.includes(i.status)).length;
     if (hideResolved) list = list.filter(i => !RESOLVED_STATUSES.includes(i.status));
     list.sort((a, b) => new Date(b.time) - new Date(a.time));
+    // Long-running minor incidents go after the rest, newest first, only when asked for.
+    const older = shownResults.flatMap(r => r.olderIncidents || [])
+        .sort((a, b) => new Date(b.time) - new Date(a.time));
 
     $('history-filter').innerHTML = filtered ? `
         <button type="button" id="clear-filter" class="normal-case tracking-normal font-medium text-xs px-2 py-1 rounded-full bg-slate-800 text-slate-200 hover:bg-slate-700">
@@ -361,9 +367,17 @@ function renderHistory(results) {
     const empty = hideResolved && resolvedCount
         ? `${filtered ? `${filtered.name} has` : "There are"} no open incidents (${resolvedCount} resolved hidden).`
         : `${who} reported incidents in the last ${HISTORY_DAYS} days.`;
-    $('history-container').innerHTML = list.length
-        ? list.map(inc => incidentRow(inc, formatDate(inc.time))).join('')
-        : `<div class="p-8 text-center text-slate-400 italic text-sm">${escapeHtml(empty)}</div>`;
+    const olderNote = older.length ? `
+        <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>${older.length} older minor incident${older.length > 1 ? "s" : ""} ${showOlder ? "shown" : "hidden"}
+                <span class="text-slate-500">· open ${OLDER_AFTER_DAYS}+ days, not a major outage, so not counted in the status</span></span>
+            <button type="button" id="toggle-older" aria-expanded="${showOlder}" class="px-2 py-1 rounded-full bg-slate-800 text-slate-200 hover:bg-slate-700">${showOlder ? "Hide" : "Show"}</button>
+        </div>` : "";
+    const rows = list.map(inc => incidentRow(inc, formatDate(inc.time)));
+    if (showOlder) rows.push(...older.map(inc => incidentRow(inc, formatDate(inc.time), true)));
+    $('history-container').innerHTML = (rows.length
+        ? rows.join('')
+        : `<div class="p-8 text-center text-slate-400 italic text-sm">${escapeHtml(empty)}</div>`) + olderNote;
 }
 
 function renderDashboard(results) {
@@ -398,6 +412,11 @@ $('status-container').addEventListener('keydown', e => {
         e.preventDefault();
         toggleFilter(tile.dataset.key);
     }
+});
+$('history-container').addEventListener('click', e => {
+    if (!e.target.closest('#toggle-older')) return;
+    showOlder = !showOlder;
+    if (lastResults) renderHistory(lastResults);
 });
 $('history-filter').addEventListener('click', e => {
     if (e.target.closest('#clear-filter')) toggleFilter(filterKey);

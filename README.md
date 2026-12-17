@@ -52,6 +52,10 @@ The dashboard hides components, incidents and maintenance that only affect place
 
 To show every region again, set `ONLY_US = false` in `js/feeds.js`, or `"all_regions": true` on one vendor.
 
+### Older minor incidents
+
+An incident that is still open after 14 days and isn't a major outage (red) is set aside, like a month-old Cloudflare "degraded" incident. It doesn't color the tile, count in the tab title, or trigger desktop or Slack alerts. The incident history ends with a note such as "1 older minor incident hidden" and a **Show** button that lists them, dimmed. Major outages always count, however old. A minor incident that lists a component in major outage counts as major. Change the cutoff with `OLDER_AFTER_DAYS` in `js/feeds.js`.
+
 Supported `type` values:
 
 - **`statuspage`**: Atlassian Statuspage. Most vendor status pages run on it; look for "Powered by Atlassian Statuspage" in the page footer. Only `url` is needed.
