@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T18:05:46.522Z",
+  "updated": "2026-12-18T18:08:55.589Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -369,11 +369,6 @@
           "group": true
         },
         {
-          "name": "Istanbul, Turkey - (IST)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Latin America & the Caribbean",
           "status": "partial_outage",
           "group": true
@@ -724,6 +719,16 @@
           ]
         },
         {
+          "id": "sstcjw28byuk",
+          "name": "KBP (Kyiv) on 2026-12-22",
+          "status": "scheduled",
+          "start": "2026-12-22T01:00:00.000Z",
+          "end": "2026-12-22T07:00:00.000Z",
+          "components": [
+            "Kyiv, Ukraine - (KBP)"
+          ]
+        },
+        {
           "id": "yuikobz24u3u",
           "name": "POA (Porto Alegre) on 2026-12-18",
           "status": "in_progress",
@@ -734,7 +739,7 @@
           ]
         }
       ],
-      "updated": "2026-12-18T18:05:46.263Z"
+      "updated": "2026-12-18T18:08:55.316Z"
     },
     "gcp": {
       "incidents": [],
