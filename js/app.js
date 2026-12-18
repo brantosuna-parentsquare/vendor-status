@@ -438,7 +438,7 @@ if (new URLSearchParams(location.search).has("debug")) $('debug-log').classList.
 $('history-days').textContent = HISTORY_DAYS;
 $('upcoming-days').textContent = UPCOMING_DAYS;
 renderAlertsButton();
-initSpeedTest($('speed-test'));
+initSpeedTest($('speed-test'), { getCloudflare: () => lastResults?.find(r => r.key === "cloudflare") ?? null });
 fetchAllData();
 
 // Auto-sync every 5 minutes. While the tab is hidden, skip it unless desktop alerts
