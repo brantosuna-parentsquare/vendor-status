@@ -2,9 +2,9 @@ name: Test
 
 on:
   push:
-    paths: ['js/**', 'worker/**', 'scripts/**', 'tests/**', 'vendors.json', 'package.json', '.github/workflows/test.yml']
+    paths: ['js/**', 'worker/**', 'scripts/**', 'tests/**', 'vendor/**', 'vendors.json', 'package.json', '.github/workflows/test.yml']
   pull_request:
-    paths: ['js/**', 'worker/**', 'scripts/**', 'tests/**', 'vendors.json', 'package.json', '.github/workflows/test.yml']
+    paths: ['js/**', 'worker/**', 'scripts/**', 'tests/**', 'vendor/**', 'vendors.json', 'package.json', '.github/workflows/test.yml']
   workflow_dispatch:
 
 permissions:

@@ -52,7 +52,41 @@
             </li>
         </ul>
 
-        <div id="status-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"></div>
+        <div id="status-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
+
+        <!-- "Is it me or them?" speed test (js/speedtest.js, Cloudflare's open-source engine). Runs only when clicked. -->
+        <section id="speed-test" aria-labelledby="speed-test-title" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-12">
+            <div class="flex flex-wrap gap-4 justify-between items-start">
+                <div class="min-w-0">
+                    <h2 id="speed-test-title" class="text-sm font-black text-slate-300 uppercase tracking-widest">Your connection</h2>
+                    <p class="text-xs text-slate-400 mt-1">Something slow but the vendor looks fine? Test your own internet against Cloudflare's network.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span data-st-status class="text-xs font-mono text-slate-400" aria-live="polite"></span>
+                    <button type="button" data-st-run aria-pressed="false"
+                            class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded-lg transition-all text-sm disabled:opacity-50 disabled:cursor-wait">Run speed test</button>
+                </div>
+            </div>
+            <dl class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="How fast you receive data (higher is better)">
+                    <dt class="text-xs uppercase tracking-wider text-slate-400">Download</dt>
+                    <dd class="mt-1 font-mono"><span data-st-value="download" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">Mbps</span></dd>
+                </div>
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="How fast you send data (higher is better)">
+                    <dt class="text-xs uppercase tracking-wider text-slate-400">Upload</dt>
+                    <dd class="mt-1 font-mono"><span data-st-value="upload" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">Mbps</span></dd>
+                </div>
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="Round-trip delay to Cloudflare while idle (lower is better)">
+                    <dt class="text-xs uppercase tracking-wider text-slate-400">Latency</dt>
+                    <dd class="mt-1 font-mono"><span data-st-value="latency" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">ms</span></dd>
+                </div>
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="How much the latency varies (lower is better; matters for calls)">
+                    <dt class="text-xs uppercase tracking-wider text-slate-400">Jitter</dt>
+                    <dd class="mt-1 font-mono"><span data-st-value="jitter" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">ms</span></dd>
+                </div>
+            </dl>
+            <div data-st-verdict role="status" hidden></div>
+        </section>
 
         <!-- Incident History on the left, Upcoming Maintenance in a narrower column on the right (stacked on small screens).
              When there is no maintenance, its section is hidden and the history takes the full width. -->
