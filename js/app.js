@@ -3,6 +3,7 @@
 //
 // Each vendor is read live in the browser. When that fails, the page uses the Worker's
 // 5-minute snapshot ("relay"), and when that fails too, the workflow's data.json ("backup").
+import { initSpeedTest } from "./speedtest.js";
 import { readFeed, evaluate, openIncidents, trimUrl, HISTORY_DAYS, UPCOMING_DAYS, RESOLVED_STATUSES, OLDER_AFTER_DAYS } from "./feeds.js";
 
 // The Cloudflare Worker (worker/status-relay.js). Its /status path serves the 5-minute snapshot.
@@ -437,6 +438,7 @@ if (new URLSearchParams(location.search).has("debug")) $('debug-log').classList.
 $('history-days').textContent = HISTORY_DAYS;
 $('upcoming-days').textContent = UPCOMING_DAYS;
 renderAlertsButton();
+initSpeedTest($('speed-test'));
 fetchAllData();
 
 // Auto-sync every 5 minutes. While the tab is hidden, skip it unless desktop alerts
