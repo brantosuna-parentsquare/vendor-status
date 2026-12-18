@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T02:24:20.218Z",
+  "updated": "2026-12-18T09:42:47.484Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -52,56 +52,26 @@
           "group": false
         },
         {
-          "name": "Zoom Phone",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Zoom Contact Center",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Zoom Contact Center",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Calling (Inbound/Outbound)",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Voice (Inbound/Outbound)",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Zoom CX - Global",
-          "status": "degraded_performance",
-          "group": true
-        },
-        {
-          "name": "Zoom CX - LATIN AMERICA",
-          "status": "degraded_performance",
-          "group": true
-        },
-        {
           "name": "Zoom CX - NORTH AMERICA",
-          "status": "degraded_performance",
-          "group": true
-        },
-        {
-          "name": "Zoom Phone - LATIN AMERICA",
           "status": "degraded_performance",
           "group": true
         }
       ],
       "incidents": [
         {
+          "id": "4pdgpnr84hfs",
+          "name": "Service Degradation Affecting Inbound Calls for a subset of users with Zoom Contact Center",
+          "status": "monitoring",
+          "impact": "minor",
+          "time": "2026-12-15T09:48:06.000-08:00",
+          "components": [
+            "Zoom Contact Center"
+          ]
+        },
+        {
           "id": "n6t0tqnx4cvd",
           "name": "Service Degradation Affecting Outbound Calling for a Subset of Users in Argentina",
-          "status": "identified",
+          "status": "resolved",
           "impact": "minor",
           "time": "2026-12-17T16:48:25.597-08:00",
           "components": [
@@ -109,16 +79,6 @@
             "Zoom Contact Center",
             "Calling (Inbound/Outbound)",
             "Voice (Inbound/Outbound)"
-          ]
-        },
-        {
-          "id": "4pdgpnr84hfs",
-          "name": "Service Degradation Affecting Inbound Calls for a subset of users with Zoom Contact Center",
-          "status": "identified",
-          "impact": "minor",
-          "time": "2026-12-15T09:48:06.000-08:00",
-          "components": [
-            "Zoom Contact Center"
           ]
         },
         {
@@ -266,16 +226,6 @@
           ]
         },
         {
-          "id": "8569kmgbsd0w",
-          "name": "Zoom Audio Conference Infrastructure Upgrade (Europe - FRA): December 16, 2026 (No Operational Impact)",
-          "status": "in_progress",
-          "start": "2026-12-16T08:00:00.000-08:00",
-          "end": "2026-12-17T20:00:00.000-08:00",
-          "components": [
-            "Meeting Dial-in/Telephony"
-          ]
-        },
-        {
           "id": "dxyqts5v1lxz",
           "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
           "status": "in_progress",
@@ -287,7 +237,7 @@
           ]
         }
       ],
-      "updated": "2026-12-18T02:24:20.044Z"
+      "updated": "2026-12-18T09:42:47.288Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -334,27 +284,7 @@
           "group": false
         },
         {
-          "name": "Bogotá, Colombia - (BOG)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Brasilia, Brazil - (BSB)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Bucharest, Romania - (OTP)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Durban, South Africa - (DUR)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Charlotte, United States - (CLT)",
+          "name": "Boston, United States - (BOS)",
           "status": "partial_outage",
           "group": false
         },
@@ -394,11 +324,6 @@
           "group": false
         },
         {
-          "name": "Network",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
           "name": "North America",
           "status": "partial_outage",
           "group": true
@@ -410,7 +335,7 @@
         },
         {
           "name": "Europe",
-          "status": "partial_outage",
+          "status": "under_maintenance",
           "group": true
         },
         {
@@ -444,6 +369,11 @@
           "group": true
         },
         {
+          "name": "Lisbon, Portugal - (LIS)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Hengshui, China - (SJW)",
           "status": "under_maintenance",
           "group": false
@@ -454,22 +384,12 @@
           "group": true
         },
         {
-          "name": "Juazeiro do Norte, Brazil - (JDO)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Oceania",
           "status": "partial_outage",
           "group": true
         },
         {
           "name": "Kinshasa, Congo - Kinshasa - (FIH)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Lyon, France - (LYS)",
           "status": "partial_outage",
           "group": false
         },
@@ -504,17 +424,12 @@
           "group": false
         },
         {
-          "name": "Paris, France - (CDG)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
           "group": false
         },
         {
-          "name": "Santiago, Chile - (SCL)",
+          "name": "Kuala Lumpur, Malaysia - (KUL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -526,11 +441,6 @@
         {
           "name": "Constantine, Algeria - (CZL)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "São Paulo, Brazil - (GRU)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -546,11 +456,6 @@
         {
           "name": "Lilongwe, Malawi - (LLW)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Stockholm, Sweden - (ARN)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -609,11 +514,6 @@
           "group": false
         },
         {
-          "name": "Ulaanbaatar, Mongolia - (ULN)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Workers",
           "status": "degraded_performance",
           "group": false
@@ -626,6 +526,11 @@
         {
           "name": "Kochi, India - (COK)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "WARP",
+          "status": "degraded_performance",
           "group": false
         },
         {
@@ -681,23 +586,23 @@
       ],
       "incidents": [
         {
+          "id": "qknwl1v68721",
+          "name": "Incorrect geo location for some Cloudflare WARP users",
+          "status": "investigating",
+          "impact": "minor",
+          "time": "2026-12-18T07:25:49.797Z",
+          "components": [
+            "WARP"
+          ]
+        },
+        {
           "id": "kd9clyqk8rp5",
           "name": "Increased HTTP Response Times",
-          "status": "investigating",
+          "status": "identified",
           "impact": "minor",
           "time": "2026-12-17T17:15:05.364Z",
           "components": [
             "CDN/Cache"
-          ]
-        },
-        {
-          "id": "yjleq6nkou95",
-          "name": "Network Performance Issues in Asia Pacific",
-          "status": "monitoring",
-          "impact": "minor",
-          "time": "2026-12-17T12:29:27.673Z",
-          "components": [
-            "Network"
           ]
         },
         {
@@ -709,6 +614,27 @@
           "components": [
             "Workers",
             "Queues"
+          ]
+        },
+        {
+          "id": "2m7q8p369qhi",
+          "name": "Increased latency and packet loss in Mumbai and New Delhi.",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-18T06:34:29.812Z",
+          "components": [
+            "Mumbai, India - (BOM)",
+            "New Delhi, India - (DEL)"
+          ]
+        },
+        {
+          "id": "yjleq6nkou95",
+          "name": "Network Performance Issues in Asia Pacific",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-17T12:29:27.673Z",
+          "components": [
+            "Network"
           ]
         },
         {
@@ -793,36 +719,6 @@
       ],
       "maintenances": [
         {
-          "id": "nsbzirdphh93",
-          "name": "LIS (Lisbon) on 2026-12-18",
-          "status": "scheduled",
-          "start": "2026-12-18T03:00:00.000Z",
-          "end": "2026-12-18T06:00:00.000Z",
-          "components": [
-            "Lisbon, Portugal - (LIS)"
-          ]
-        },
-        {
-          "id": "mopt24kufnt3",
-          "name": "FOR (Fortaleza) on 2026-12-18",
-          "status": "scheduled",
-          "start": "2026-12-18T06:00:00.000Z",
-          "end": "2026-12-18T14:00:00.000Z",
-          "components": [
-            "Fortaleza, Brazil - (FOR)"
-          ]
-        },
-        {
-          "id": "lcemr9kzmh1c",
-          "name": "BOS (Boston) on 2026-12-18",
-          "status": "scheduled",
-          "start": "2026-12-18T07:00:00.000Z",
-          "end": "2026-12-18T12:00:00.000Z",
-          "components": [
-            "Boston, United States - (BOS)"
-          ]
-        },
-        {
           "id": "jcsvuhtaw4mr",
           "name": "SJC (San Jose) on 2026-12-18",
           "status": "scheduled",
@@ -843,6 +739,16 @@
           ]
         },
         {
+          "id": "yuikobz24u3u",
+          "name": "POA (Porto Alegre) on 2026-12-18",
+          "status": "scheduled",
+          "start": "2026-12-18T18:00:00.000Z",
+          "end": "2026-12-18T21:00:00.000Z",
+          "components": [
+            "Porto Alegre, Brazil - (POA)"
+          ]
+        },
+        {
           "id": "54frper8fm1k",
           "name": "CWB (Curitiba) on 2026-12-21",
           "status": "scheduled",
@@ -853,57 +759,27 @@
           ]
         },
         {
-          "id": "w3xlis6ze2xj",
-          "name": "ARN (Stockholm) on 2026-12-18",
+          "id": "lcemr9kzmh1c",
+          "name": "BOS (Boston) on 2026-12-18",
           "status": "in_progress",
-          "start": "2026-12-18T01:00:00.000Z",
-          "end": "2026-12-18T05:00:00.000Z",
+          "start": "2026-12-18T07:00:00.000Z",
+          "end": "2026-12-18T12:00:00.000Z",
           "components": [
-            "Stockholm, Sweden - (ARN)"
+            "Boston, United States - (BOS)"
           ]
         },
         {
-          "id": "tzeoxbi5vmtp",
-          "name": "OTP (Bucharest) on 2026-12-18",
+          "id": "mopt24kufnt3",
+          "name": "FOR (Fortaleza) on 2026-12-18",
           "status": "in_progress",
-          "start": "2026-12-18T01:00:00.000Z",
-          "end": "2026-12-18T04:00:00.000Z",
+          "start": "2026-12-18T06:00:00.000Z",
+          "end": "2026-12-18T14:00:00.000Z",
           "components": [
-            "Bucharest, Romania - (OTP)"
-          ]
-        },
-        {
-          "id": "3qs2mpxvnvx3",
-          "name": "LYS (Lyon) on 2026-12-17",
-          "status": "in_progress",
-          "start": "2026-12-17T23:00:00.000Z",
-          "end": "2026-12-18T06:00:00.000Z",
-          "components": [
-            "Lyon, France - (LYS)"
-          ]
-        },
-        {
-          "id": "136h9lt0k3a8",
-          "name": "DUR (Durban) on 2026-12-17",
-          "status": "in_progress",
-          "start": "2026-12-17T22:00:00.000Z",
-          "end": "2026-12-18T05:00:00.000Z",
-          "components": [
-            "Durban, South Africa - (DUR)"
-          ]
-        },
-        {
-          "id": "3j39t7vna3py",
-          "name": "MNL (Manila) on 2026-12-17",
-          "status": "in_progress",
-          "start": "2026-12-17T18:30:00.000Z",
-          "end": "2026-12-18T05:30:00.000Z",
-          "components": [
-            "Manila, Philippines - (MNL)"
+            "Fortaleza, Brazil - (FOR)"
           ]
         }
       ],
-      "updated": "2026-12-18T02:24:20.209Z"
+      "updated": "2026-12-18T09:42:47.484Z"
     },
     "gcp": {
       "incidents": [],
