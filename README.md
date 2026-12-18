@@ -33,7 +33,7 @@ The **Your connection** panel (`js/speedtest.js`) measures download, upload, lat
 **Cloudflare (default).** Cloudflare's open-source engine, [`@cloudflare/speedtest`](https://github.com/cloudflare/speedtest) (MIT), against `speed.cloudflare.com`. No account or key.
 
 - It steps up file sizes and stops once requests take over a second, so a slow connection uses little data and a fast one uses up to about 190 MB. The steps are `MEASUREMENTS`. It's capped at a minute and can be stopped early.
-- Results stay in the viewer's browser (the last one is shown again on the next visit). They aren't sent to Cloudflare's results log or anywhere else.
+- Results stay in the viewer's browser and aren't sent to Cloudflare's results log or anywhere else. The last result is shown again on the next visit for up to 30 minutes (`RESULT_TTL_MIN`), then cleared, also on a page left open. Reloading the page clears it straight away (any reload: a page can't tell a hard refresh from a normal one).
 
 **M-Lab (backup).** [M-Lab](https://www.measurementlab.net/)'s ndt7 test, [`@m-lab/ndt7`](https://github.com/m-lab/ndt7-js) (Apache-2.0), the test behind Google's speed test. It's offered instead of Cloudflare when:
 

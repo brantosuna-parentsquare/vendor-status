@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { verdict, verdictText, formatMbps, formatMs, MEASUREMENTS, mlabValues, CLOUDFLARE_UNTRUSTED_RANK } from "../js/speedtest.js";
+import { verdict, verdictText, formatMbps, formatMs, MEASUREMENTS, mlabValues, CLOUDFLARE_UNTRUSTED_RANK, isExpired, RESULT_TTL_MIN } from "../js/speedtest.js";
 
 const Mbps = n => n * 1e6;
 
@@ -84,4 +84,12 @@ test("the vendored M-Lab client is present and needs the data-policy flag", () =
     assert.match(src, /window\.ndt7 = ndt7/);
     for (const f of ["ndt7-download-worker.js", "ndt7-upload-worker.js", "LICENSE"])
         assert.ok(readFileSync(new URL(`../vendor/mlab-ndt7/${f}`, import.meta.url), "utf8").length > 100, f);
+});
+
+test(`a saved result expires after ${RESULT_TTL_MIN} minutes`, () => {
+    const now = Date.now();
+    assert.equal(isExpired(now - 5 * 60000, now), false);
+    assert.equal(isExpired(now - RESULT_TTL_MIN * 60000, now), true);
+    assert.equal(isExpired(now - 3 * 3600e3, now), true);
+    assert.equal(isExpired(undefined, now), true);
 });
