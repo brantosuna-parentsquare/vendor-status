@@ -18,6 +18,8 @@ A single-page dashboard (`index.html`, served by GitHub Pages) showing the statu
 | `js/app.js` | The page's behaviour: loading, tiles, history, alerts |
 | `js/feeds.js` | Feed readers and status rules (shared) |
 | `js/speedtest.js` | The "Your connection" speed test panel |
+| `js/browser-check.js` | The browser update check in that panel |
+| `browsers.json` | Latest browser versions, refreshed by the **Browser Versions** workflow |
 | `vendor/` | The speed test engines (Cloudflare and M-Lab), copied in |
 | `css/app.css` | Built styles. Don't edit: change `css/input.css` or the classes in the HTML/JS, and the **Build CSS** workflow rebuilds it |
 | `worker/` | The Cloudflare Worker |
@@ -48,6 +50,18 @@ Both engines are copied in so the page doesn't depend on a CDN:
 |---|---|---|---|
 | `vendor/cloudflare-speedtest/` | `@cloudflare/speedtest` | 1.17.0 | `npm pack @cloudflare/speedtest`, copy `dist/speedtest.js` and `LICENSE` |
 | `vendor/mlab-ndt7/` | `@m-lab/ndt7` | 0.1.5 | `npm pack @m-lab/ndt7`, copy `src/ndt7.js`, `src/ndt7-download-worker.js`, `src/ndt7-upload-worker.js` and `LICENSE` |
+
+## Browser check
+
+Below the speed test, the **Your connection** panel says whether the viewer's browser is up to date, because an old browser, or one with an update waiting for a restart, can make a vendor's site look broken. It runs on page load (`js/browser-check.js`).
+
+- A page can't see that an update is downloaded and waiting. It reads which browser and version is running and compares it with `browsers.json`.
+- `browsers.json` holds the latest stable Chrome, Edge and Firefox for each platform, and the latest Safari for each major version. The **Browser Versions** workflow refreshes it every 6 hours with `scripts/browser-versions.mjs`, from Google's Version History API, Microsoft's Edge update feed, Mozilla's product-details and endoflife.date (Safari has no official feed). A source that fails keeps its previous values.
+- How exact it is depends on the browser. Chrome and Edge report their full version, so a point update waiting for a restart is caught. Firefox only gives its major version, Safari its major.minor.
+- Results: up to date (green), a small update or a new version rolling out (blue), one major version behind (amber, "update and restart recommended"), two or more behind (red). Each non-green result says how to update, for example "⋮ menu > Help > About Google Chrome".
+- New releases roll out over days, so being behind isn't flagged straight away: 7 days for a new major version (`ROLLOUT_GRACE_DAYS`) and 3 days for a point update (`MINOR_GRACE_DAYS`), counted from when the workflow first saw it.
+- Safari only updates with macOS / iOS. An older Safari major version on an older system shows as blue ("comes with a newer macOS / iOS"), not as out of date.
+- Brave is compared by its Chromium version. Other browsers (Opera, Vivaldi, Samsung Internet and so on) show "couldn't check".
 
 ## Add a vendor
 
