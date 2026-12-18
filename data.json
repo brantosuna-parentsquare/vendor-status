@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:17:21.616Z",
+  "updated": "2026-12-18T18:05:46.522Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -289,11 +289,6 @@
           "group": true
         },
         {
-          "name": "CDN/Cache",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
           "name": "Albuquerque, United States - (ABQ)",
           "status": "partial_outage",
           "group": false
@@ -310,11 +305,6 @@
         },
         {
           "name": "Bangalore, India - (BLR)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Belém, Brazil - (BEL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -349,11 +339,6 @@
           "group": false
         },
         {
-          "name": "Kigali, Rwanda - (KGL)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Lagos, Nigeria - (LOS)",
           "status": "under_maintenance",
           "group": false
@@ -382,6 +367,11 @@
           "name": "Europe",
           "status": "under_maintenance",
           "group": true
+        },
+        {
+          "name": "Istanbul, Turkey - (IST)",
+          "status": "under_maintenance",
+          "group": false
         },
         {
           "name": "Latin America & the Caribbean",
@@ -524,11 +514,6 @@
           "group": false
         },
         {
-          "name": "Taipei - (TPE)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Workers",
           "status": "degraded_performance",
           "group": false
@@ -606,16 +591,6 @@
           ]
         },
         {
-          "id": "kd9clyqk8rp5",
-          "name": "Increased HTTP Response Times",
-          "status": "identified",
-          "impact": "minor",
-          "time": "2026-12-17T17:15:05.364Z",
-          "components": [
-            "CDN/Cache"
-          ]
-        },
-        {
           "id": "0ocqieaifg7h",
           "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
           "status": "identified",
@@ -624,6 +599,16 @@
           "components": [
             "Workers",
             "Queues"
+          ]
+        },
+        {
+          "id": "kd9clyqk8rp5",
+          "name": "Increased HTTP Response Times",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-17T17:15:05.364Z",
+          "components": [
+            "CDN/Cache"
           ]
         },
         {
@@ -719,33 +704,13 @@
       ],
       "maintenances": [
         {
-          "id": "yr9015f7zg6c",
-          "name": "DEL (New Delhi) on 2026-12-18",
+          "id": "cazkiyiead2d",
+          "name": "BLR (Bangalore) on 2026-12-18",
           "status": "scheduled",
-          "start": "2026-12-18T16:30:00.000Z",
-          "end": "2026-12-18T17:30:00.000Z",
+          "start": "2026-12-18T20:00:00.000Z",
+          "end": "2026-12-18T22:00:00.000Z",
           "components": [
-            "New Delhi, India - (DEL)"
-          ]
-        },
-        {
-          "id": "iapg10m4xi5y",
-          "name": "MAA (Chennai) on 2026-12-18",
-          "status": "scheduled",
-          "start": "2026-12-18T16:45:00.000Z",
-          "end": "2026-12-18T17:30:00.000Z",
-          "components": [
-            "Chennai, India - (MAA)"
-          ]
-        },
-        {
-          "id": "yuikobz24u3u",
-          "name": "POA (Porto Alegre) on 2026-12-18",
-          "status": "scheduled",
-          "start": "2026-12-18T18:00:00.000Z",
-          "end": "2026-12-18T21:00:00.000Z",
-          "components": [
-            "Porto Alegre, Brazil - (POA)"
+            "Bangalore, India - (BLR)"
           ]
         },
         {
@@ -757,9 +722,19 @@
           "components": [
             "Curitiba, Brazil - (CWB)"
           ]
+        },
+        {
+          "id": "yuikobz24u3u",
+          "name": "POA (Porto Alegre) on 2026-12-18",
+          "status": "in_progress",
+          "start": "2026-12-18T18:00:00.000Z",
+          "end": "2026-12-18T21:00:00.000Z",
+          "components": [
+            "Porto Alegre, Brazil - (POA)"
+          ]
         }
       ],
-      "updated": "2026-12-18T16:17:21.423Z"
+      "updated": "2026-12-18T18:05:46.263Z"
     },
     "gcp": {
       "incidents": [],
@@ -787,6 +762,28 @@
       ],
       "maintenances": [],
       "updated": "2026-12-17T15:35:04.277Z"
+    },
+    "claude": {
+      "indicator": "none",
+      "description": "All Systems Operational",
+      "components": [],
+      "incidents": [
+        {
+          "id": "2bh29nlrjdcv",
+          "name": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
+          "status": "resolved",
+          "impact": "major",
+          "time": "2026-12-18T15:27:46.138Z",
+          "components": [
+            "claude.ai",
+            "Claude API (api.anthropic.com)",
+            "Claude Code",
+            "Claude Cowork"
+          ]
+        }
+      ],
+      "maintenances": [],
+      "updated": "2026-12-18T18:05:46.342Z"
     },
     "aws": {
       "events": [
