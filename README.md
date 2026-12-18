@@ -56,11 +56,11 @@ Both engines are copied in so the page doesn't depend on a CDN:
 Below the speed test, the **Your connection** panel says whether the viewer's browser is up to date, because an old browser, or one with an update waiting for a restart, can make a vendor's site look broken. It runs on page load (`js/browser-check.js`).
 
 - A page can't see that an update is downloaded and waiting. It reads which browser and version is running and compares it with `browsers.json`.
-- `browsers.json` holds the latest stable Chrome, Edge and Firefox for each platform, and the latest Safari for each major version. The **Browser Versions** workflow refreshes it every 6 hours with `scripts/browser-versions.mjs`, from Google's Version History API, Microsoft's Edge update feed, Mozilla's product-details and endoflife.date's v1 API (Safari has no official feed). A source that fails keeps its previous values.
-- How exact it is depends on the browser. Chrome and Edge report their full version, so a point update waiting for a restart is caught. Firefox only gives its major version, Safari its major.minor.
+- `browsers.json` holds the latest stable Chrome, Edge and Firefox for each platform. The **Browser Versions** workflow refreshes it every 6 hours with `scripts/browser-versions.mjs`, from Google's Version History API, Microsoft's Edge update feed and Mozilla's product-details. A source that fails keeps its previous values.
+- How exact it is depends on the browser. Chrome and Edge report their full version, so a point update waiting for a restart is caught. Firefox only gives its major version.
 - Results: up to date (green), a small update or a new version rolling out (blue), one major version behind (amber, "update and restart recommended"), two or more behind (red). Each non-green result says how to update, for example "⋮ menu > Help > About Google Chrome".
 - New releases roll out over days, so being behind isn't flagged straight away: 7 days for a new major version (`ROLLOUT_GRACE_DAYS`) and 3 days for a point update (`MINOR_GRACE_DAYS`), counted from when the workflow first saw it.
-- Safari only updates with macOS / iOS. An older Safari major version on an older system shows as blue ("comes with a newer macOS / iOS"), not as out of date.
+- **Safari** isn't compared: there's no public feed of its latest version, and it only updates with macOS / iOS. Safari users get a blue tip to keep the system updated, with where to find Software Update.
 - Brave is compared by its Chromium version. Other browsers (Opera, Vivaldi, Samsung Internet and so on) show "couldn't check".
 
 ## Add a vendor

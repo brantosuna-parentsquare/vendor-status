@@ -6,7 +6,8 @@
 // refreshed daily by the "Browser Versions" workflow (scripts/browser-versions.mjs).
 //
 // Precision depends on the browser: Chrome and Edge give their full version (so point updates
-// are caught); Firefox only its major version; Safari its major.minor.
+// are caught); Firefox only its major version. Safari isn't compared (no public feed): it
+// gets a tip to use Software Update instead.
 
 // A new major version gets this many days to roll out before being one behind is flagged.
 export const ROLLOUT_GRACE_DAYS = 7;
@@ -84,17 +85,10 @@ export function checkBrowser(b, latest) {
     const label = `${b.name} ${shown}`;
     const how = howTo(b);
 
-    if (b.key === "safari") {
-        const cycles = latest?.safari || {};
-        const newestMajor = Math.max(...Object.keys(cycles).map(Number).filter(Number.isFinite));
-        const same = cycles[String(major(b.version))]?.version;
-        if (!same && !Number.isFinite(newestMajor)) return { level: "unknown", text: `${label}. Couldn't check for the latest version.` };
-        if (same && compareVersions(shown, cut(same, 2)) < 0)
-            return { level: "update", text: `${label}, latest is ${cut(same, 2)}. Update macOS / iOS to get it.`, how };
-        if (major(b.version) < newestMajor)
-            return { level: "minor", text: `${label} is current for this system. Safari ${newestMajor} comes with a newer macOS / iOS.`, how };
-        return { level: "current", text: `${label} is up to date.` };
-    }
+    // Safari has no public feed of its latest version, and it only updates with macOS / iOS,
+    // so point people to Software Update instead of comparing versions.
+    if (b.key === "safari")
+        return { level: "minor", text: `${label}. Safari updates come with macOS / iOS, so keeping the system updated keeps Safari current.`, how };
 
     // Brave's own versions differ from Chrome's; compare its Chromium major version.
     const source = b.key === "brave" ? "chrome" : b.key;

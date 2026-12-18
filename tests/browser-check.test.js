@@ -17,7 +17,6 @@ const LATEST = {
     chrome: { win: { version: "160.0.8195.45", since: old }, mac: { version: "160.0.8195.45", since: old }, ios: { version: "160.0.8195.43", since: old } },
     edge: { win: { version: "160.0.3100.10", since: daysAgo(2) } },
     firefox: { mac: { version: "146.0.1", since: old } },
-    safari: { "26": { version: "26.2", since: old }, "18": { version: "18.6", since: old } },
 };
 const chromeBrands = v => [{ brand: "Chromium", version: v }, { brand: "Google Chrome", version: v }, { brand: "Not_A Brand", version: "99.0.0.0" }];
 
@@ -71,13 +70,12 @@ test("Firefox compares by major version (its user agent hides point releases)", 
     assert.equal(checkBrowser(detectBrowser(UA.firefoxMac), LATEST).level, "current");
 });
 
-test("Safari: behind within its version is an update; an older major needs a system update", () => {
+test("Safari isn't compared: it gets a Software Update tip", () => {
     const mac = checkBrowser(detectBrowser(UA.safariMac), LATEST);
-    assert.equal(mac.level, "update");
-    assert.match(mac.how, /Software Update/);
-    const phone = checkBrowser(detectBrowser(UA.safariIphone), LATEST);
-    assert.equal(phone.level, "minor");
-    assert.match(phone.text, /Safari 26 comes with a newer macOS \/ iOS/);
+    assert.equal(mac.level, "minor");
+    assert.match(mac.text, /^Safari 26\.1\. Safari updates come with macOS \/ iOS/);
+    assert.equal(mac.how, "System Settings > General > Software Update");
+    assert.equal(checkBrowser(detectBrowser(UA.safariIphone), null).how, "Settings > General > Software Update");
 });
 
 test("iPhone Chrome is compared with the iOS release", () => {
@@ -89,5 +87,4 @@ test("iPhone Chrome is compared with the iOS release", () => {
 test("unknown browser or missing data: says it couldn't check", () => {
     assert.equal(checkBrowser(detectBrowser(UA.opera), LATEST).level, "unknown");
     assert.equal(checkBrowser(detectBrowser(UA.firefoxMac), null).level, "unknown");
-    assert.equal(checkBrowser(detectBrowser(UA.safariMac), { safari: {} }).level, "unknown");
 });
