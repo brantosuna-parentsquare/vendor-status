@@ -16,9 +16,10 @@
 const CLOUDFLARE_URL = "../vendor/cloudflare-speedtest/speedtest.js";   // relative to this module
 const MLAB_DIR = new URL("../vendor/mlab-ndt7/", import.meta.url).href;
 const MLAB_POLICY_URL = "https://www.measurementlab.net/privacy/";
-const LAST_RESULT_KEY = "speedTestLast";
-// A result is shown for this long, then cleared (on screen and in storage). Reloading the
-// page also clears it: a page can't tell a hard refresh from a normal one, so any reload counts.
+// Results aren't saved: they're only on screen, so a reload (or a new tab) starts blank.
+// Earlier versions saved the last result under this key; it's removed on load.
+const OLD_RESULT_KEY = "speedTestLast";
+// A result left on screen is cleared after this long.
 export const RESULT_TTL_MIN = 30;
 
 // Cloudflare's dashboard rank at or above which its own test isn't trusted:
@@ -214,15 +215,6 @@ const METRICS = [
     { key: "jitter",   fmt: formatMs },
 ];
 
-function timeAgo(ms) {
-    const min = Math.round((Date.now() - ms) / 60000);
-    if (min < 1) return "just now";
-    if (min < 60) return `${min} min ago`;
-    const h = Math.round(min / 60);
-    if (h < 24) return `${h} hr ago`;
-    return new Date(ms).toLocaleDateString();
-}
-
 const esc = str => String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // getCloudflare() returns the dashboard's Cloudflare result ({ rank, status }) or null.
@@ -231,7 +223,8 @@ export function initSpeedTest(root, { getCloudflare = () => null } = {}) {
     const button = $("[data-st-run]");
     const status = $("[data-st-status]");
     const box = $("[data-st-verdict]");
-    let run = null;   // { stop } while a test is running
+    let run = null;       // { stop } while a test is running
+    let shownAt = null;   // when the result on screen was measured
 
     function renderValues(vals, running) {
         for (const m of METRICS) {
@@ -308,8 +301,8 @@ export function initSpeedTest(root, { getCloudflare = () => null } = {}) {
         renderValues(result.vals, false);
         showVerdict(result.vals);
         const at = Date.now();
-        status.textContent = wasStopped ? `Stopped early · partial results · ${PROVIDER_LABEL[provider]}` : `Tested ${timeAgo(at)} · ${PROVIDER_LABEL[provider]}`;
-        try { localStorage.setItem(LAST_RESULT_KEY, JSON.stringify({ at, provider, ...result.vals })); } catch { /* private mode */ }
+        status.textContent = wasStopped ? `Stopped early · partial results · ${PROVIDER_LABEL[provider]}` : `Tested at ${new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · ${PROVIDER_LABEL[provider]}`;
+        shownAt = at;
     }
 
     function stop() {
@@ -337,10 +330,8 @@ export function initSpeedTest(root, { getCloudflare = () => null } = {}) {
     // Clear the shown result once it's older than RESULT_TTL_MIN (checked every minute, and
     // when coming back to the tab). Leaves a running test, or a fallback offer, alone.
     function expireIfOld() {
-        let last = null;
-        try { last = JSON.parse(localStorage.getItem(LAST_RESULT_KEY)); } catch { /* none */ }
-        if (run || !last?.at || !isExpired(last.at)) return;
-        clearSaved();
+        if (run || !shownAt || !isExpired(shownAt)) return;
+        shownAt = null;
         if (box.querySelector("[data-st-provider]")) return;
         renderValues({}, false);
         box.hidden = true;
@@ -349,26 +340,7 @@ export function initSpeedTest(root, { getCloudflare = () => null } = {}) {
     setInterval(expireIfOld, 60000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) expireIfOld(); });
 
-    // Show the last result from this browser, unless the page was reloaded or it's too old.
-    if (pageWasReloaded()) clearSaved();
-    try {
-        const last = JSON.parse(localStorage.getItem(LAST_RESULT_KEY));
-        if (last?.at && isExpired(last.at)) clearSaved();
-        else if (last?.at) {
-            renderValues(last, false);
-            showVerdict(last);
-            status.textContent = `Last tested ${timeAgo(last.at)} · ${PROVIDER_LABEL[last.provider] || "Cloudflare"}`;
-        }
-    } catch { /* nothing saved */ }
+    try { localStorage.removeItem(OLD_RESULT_KEY); } catch { /* private mode */ }
 }
 
 export const isExpired = (at, now = Date.now()) => !(now - at < RESULT_TTL_MIN * 60000);
-
-function clearSaved() {
-    try { localStorage.removeItem(LAST_RESULT_KEY); } catch { /* private mode */ }
-}
-
-function pageWasReloaded() {
-    const nav = performance.getEntriesByType?.("navigation")?.[0];
-    return nav ? nav.type === "reload" : performance.navigation?.type === 1;
-}
