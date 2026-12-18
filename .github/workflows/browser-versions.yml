@@ -1,0 +1,38 @@
+name: Browser Versions
+
+# Refreshes browsers.json, the latest stable version of Chrome, Edge, Firefox and Safari,
+# which the page's browser check compares against. Only committed when a version changed.
+on:
+  schedule:
+    - cron: '43 */6 * * *'   # every 6 hours
+  push:
+    branches: [main]
+    paths: ['scripts/browser-versions.mjs', 'js/browser-check.js']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: browser-versions
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch versions
+        run: node scripts/browser-versions.mjs browsers.json
+      - name: Commit and push
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add browsers.json
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -m "Update browser versions [skip ci]"
+          git pull --rebase --quiet
+          git push

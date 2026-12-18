@@ -59,7 +59,7 @@
             <div class="flex flex-wrap gap-4 justify-between items-start">
                 <div class="min-w-0">
                     <h2 id="speed-test-title" class="text-sm font-black text-slate-300 uppercase tracking-widest">Your connection</h2>
-                    <p class="text-xs text-slate-400 mt-1">Something slow but the vendor looks fine? Test your own internet against Cloudflare's network.</p>
+                    <p class="text-xs text-slate-400 mt-1">Something slow but the vendor looks fine? Check your browser below, or test your internet against Cloudflare's network.</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <span data-st-status class="text-xs font-mono text-slate-400" aria-live="polite"></span>
@@ -86,6 +86,8 @@
                 </div>
             </dl>
             <div data-st-verdict role="status" hidden></div>
+            <!-- Browser update check (js/browser-check.js), filled on load from browsers.json -->
+            <div id="browser-check" role="status" hidden></div>
         </section>
 
         <!-- Incident History on the left, Upcoming Maintenance in a narrower column on the right (stacked on small screens).
