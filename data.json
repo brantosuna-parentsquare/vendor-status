@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T18:08:55.589Z",
+  "updated": "2026-12-18T21:10:32.074Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -72,26 +72,16 @@
           "group": true
         },
         {
-          "name": "Zoom Meetings",
-          "status": "degraded_performance",
-          "group": true
-        },
-        {
           "name": "Zoom Phone - APAC",
           "status": "under_maintenance",
           "group": true
-        },
-        {
-          "name": "Zoom Webinars",
-          "status": "degraded_performance",
-          "group": false
         }
       ],
       "incidents": [
         {
           "id": "83qcp5krjj71",
           "name": "Service Degradation Affecting Zoom Simulive Webinar",
-          "status": "identified",
+          "status": "resolved",
           "impact": "minor",
           "time": "2026-12-18T03:50:30.746-08:00",
           "components": [
@@ -101,7 +91,7 @@
         {
           "id": "4pdgpnr84hfs",
           "name": "Service Degradation Affecting Inbound Calls for a subset of users with Zoom Contact Center",
-          "status": "monitoring",
+          "status": "resolved",
           "impact": "minor",
           "time": "2026-12-15T09:48:06.000-08:00",
           "components": [
@@ -277,7 +267,7 @@
           ]
         }
       ],
-      "updated": "2026-12-18T16:17:21.365Z"
+      "updated": "2026-12-18T21:10:31.834Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -334,11 +324,6 @@
           "group": false
         },
         {
-          "name": "Córdoba, Argentina - (COR)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Lagos, Nigeria - (LOS)",
           "status": "under_maintenance",
           "group": false
@@ -357,6 +342,11 @@
           "name": "North America",
           "status": "partial_outage",
           "group": true
+        },
+        {
+          "name": "Nairobi, Kenya - (NBO)",
+          "status": "under_maintenance",
+          "group": false
         },
         {
           "name": "Fuzhou, China - (FOC)",
@@ -699,16 +689,6 @@
       ],
       "maintenances": [
         {
-          "id": "cazkiyiead2d",
-          "name": "BLR (Bangalore) on 2026-12-18",
-          "status": "scheduled",
-          "start": "2026-12-18T20:00:00.000Z",
-          "end": "2026-12-18T22:00:00.000Z",
-          "components": [
-            "Bangalore, India - (BLR)"
-          ]
-        },
-        {
           "id": "54frper8fm1k",
           "name": "CWB (Curitiba) on 2026-12-21",
           "status": "scheduled",
@@ -729,17 +709,17 @@
           ]
         },
         {
-          "id": "yuikobz24u3u",
-          "name": "POA (Porto Alegre) on 2026-12-18",
+          "id": "cazkiyiead2d",
+          "name": "BLR (Bangalore) on 2026-12-18",
           "status": "in_progress",
-          "start": "2026-12-18T18:00:00.000Z",
-          "end": "2026-12-18T21:00:00.000Z",
+          "start": "2026-12-18T20:00:00.000Z",
+          "end": "2026-12-18T22:00:00.000Z",
           "components": [
-            "Porto Alegre, Brazil - (POA)"
+            "Bangalore, India - (BLR)"
           ]
         }
       ],
-      "updated": "2026-12-18T18:08:55.316Z"
+      "updated": "2026-12-18T21:10:31.902Z"
     },
     "gcp": {
       "incidents": [],
