@@ -1,4 +1,5 @@
-// Writes browsers.json: the latest stable version of each major browser, per platform.
+// Writes browsers.json: the latest stable Chrome, Edge and Firefox, per platform.
+// (Safari isn't included: it has no public feed, and the page just points to Software Update.)
 // The page's browser check (js/browser-check.js) compares the viewer's browser to it.
 // Run daily by the "Browser Versions" workflow.
 //
@@ -42,23 +43,6 @@ const SOURCES = {
         if (desktop.LATEST_FIREFOX_VERSION) for (const p of ["win", "mac", "linux"]) out[p] = desktop.LATEST_FIREFOX_VERSION;
         if (mobile.version) out.android = mobile.version;
         if (mobile.ios_version) out.ios = mobile.ios_version;
-        return out;
-    },
-    // Safari has no official feed; endoflife.date lists the latest release of each major
-    // version. Safari only updates with macOS / iOS, so the page compares within a major
-    // version and treats an older major as "needs a system update".
-    safari: async () => {
-        // v1 API: { result: { releases: [{ name: "26", latest: { name: "26.2" } }] } }.
-        // The old /api/safari.json ([{ cycle, latest }]) now returns 404; kept as a fallback.
-        const out = {};
-        try {
-            const j = await getJSON("https://endoflife.date/api/v1/products/safari");
-            for (const r of j.result?.releases || []) if (r.name && r.latest?.name) out[String(r.name)] = String(r.latest.name);
-        } catch (err) {
-            console.log(`safari: v1 API failed (${err.message}), trying the old API`);
-            const cycles = await getJSON("https://endoflife.date/api/safari.json");
-            for (const c of cycles) if (c.cycle && c.latest) out[String(c.cycle)] = String(c.latest);
-        }
         return out;
     },
 };
