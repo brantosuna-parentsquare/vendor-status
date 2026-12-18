@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { verdict, verdictText, formatMbps, formatMs, MEASUREMENTS } from "../js/speedtest.js";
+import { verdict, verdictText, formatMbps, formatMs, MEASUREMENTS, mlabValues, CLOUDFLARE_UNTRUSTED_RANK } from "../js/speedtest.js";
 
 const Mbps = n => n * 1e6;
 
@@ -52,4 +52,36 @@ test("the vendored engine is present and turns off results logging when asked", 
     const src = readFileSync(new URL("../vendor/cloudflare-speedtest/speedtest.js", import.meta.url), "utf8");
     assert.match(src, /export \{ SpeedTestEngine as default \}/);
     assert.match(src, /const apiUrl = this\.config\.logAimApiUrl;\s*if \(!apiUrl/);
+});
+
+test("M-Lab (ndt7) measurements become the same four values", () => {
+    const v = mlabValues({
+        downClient: { MeanClientMbps: 94.2 },
+        downServer: { TCPInfo: { MinRTT: 18500, RTTVar: 3200 } },            // microseconds
+        upClient:   { MeanClientMbps: 30 },                                   // browser over-reports
+        upServer:   { TCPInfo: { BytesReceived: 25e6, ElapsedTime: 10e6 } },  // 25 MB in 10 s = 20 Mbps
+    });
+    assert.equal(v.download, 94.2e6);
+    assert.equal(v.upload, 20e6);
+    assert.equal(v.latency, 18.5);
+    assert.equal(v.jitter, 3.2);
+    assert.equal(verdict(v).level, "good");
+});
+
+test("M-Lab: upload falls back to the client figure; nothing measured is unknown", () => {
+    assert.equal(mlabValues({ upClient: { MeanClientMbps: 12 } }).upload, 12e6);
+    assert.equal(verdict(mlabValues({})).level, "unknown");
+    assert.equal(mlabValues({ downClient: { MeanClientMbps: 0 } }).download, undefined);
+});
+
+test("only a partial or major Cloudflare outage skips Cloudflare's own test", () => {
+    assert.equal(CLOUDFLARE_UNTRUSTED_RANK, 3);
+});
+
+test("the vendored M-Lab client is present and needs the data-policy flag", () => {
+    const src = readFileSync(new URL("../vendor/mlab-ndt7/ndt7.js", import.meta.url), "utf8");
+    assert.match(src, /userAcceptedDataPolicy !== true/);
+    assert.match(src, /window\.ndt7 = ndt7/);
+    for (const f of ["ndt7-download-worker.js", "ndt7-upload-worker.js", "LICENSE"])
+        assert.ok(readFileSync(new URL(`../vendor/mlab-ndt7/${f}`, import.meta.url), "utf8").length > 100, f);
 });

@@ -7,7 +7,7 @@ A single-page dashboard (`index.html`, served by GitHub Pages) showing the statu
 - When the Worker can't be reached either, the page uses `data.json`, a backup written hourly by `.github/workflows/fetch-status.yml` (only committed when something changed). Those tiles say "backup".
 - **`vendors.json` is the single list of vendors.** The page, the Worker and the workflow all read it.
 - **`js/feeds.js` holds the feed readers and status rules**, shared by all three.
-- **Your connection**: a "Run speed test" button below the tiles measures download, upload, latency and jitter from the viewer's browser to Cloudflare's network, so they can tell whether a slow vendor is really their own internet. See [Speed test](#speed-test).
+- **Your connection**: a "Run speed test" button below the tiles measures download, upload, latency and jitter from the viewer's browser to Cloudflare's network (or M-Lab's, as a backup when Cloudflare is down), so they can tell whether a slow vendor is really their own internet. See [Speed test](#speed-test).
 - Click a tile to show only that vendor's incidents. Upcoming maintenance from Statuspage vendors is listed beside the history on wide screens (below it on narrow ones).
 
 ## Files
@@ -18,7 +18,7 @@ A single-page dashboard (`index.html`, served by GitHub Pages) showing the statu
 | `js/app.js` | The page's behaviour: loading, tiles, history, alerts |
 | `js/feeds.js` | Feed readers and status rules (shared) |
 | `js/speedtest.js` | The "Your connection" speed test panel |
-| `vendor/cloudflare-speedtest/` | Cloudflare's speed test engine (MIT), copied in |
+| `vendor/` | The speed test engines (Cloudflare and M-Lab), copied in |
 | `css/app.css` | Built styles. Don't edit: change `css/input.css` or the classes in the HTML/JS, and the **Build CSS** workflow rebuilds it |
 | `worker/` | The Cloudflare Worker |
 | `scripts/` | The backup script and the `vendors.json` check |
@@ -26,15 +26,28 @@ A single-page dashboard (`index.html`, served by GitHub Pages) showing the statu
 
 ## Speed test
 
-The **Your connection** panel (`js/speedtest.js`) runs Cloudflare's open-source speed test engine, [`@cloudflare/speedtest`](https://github.com/cloudflare/speedtest) (MIT), against `speed.cloudflare.com`. It needs no account or key.
+The **Your connection** panel (`js/speedtest.js`) measures download, upload, latency and jitter from the viewer's browser, then gives a one-line verdict: fine, usable but not great, or slow. The limits are in `LIMITS` in `js/speedtest.js`. It only runs when someone clicks **Run speed test**, and the test code is only downloaded then.
 
-- It only runs when someone clicks **Run speed test**, and the engine is only downloaded then. It takes up to a minute and can be stopped early.
-- It shows download and upload (Mbps), latency and jitter (ms, measured while idle), then a one-line verdict: fine, usable but not great, or slow. The limits are in `LIMITS` in `js/speedtest.js`.
-- The test steps up file sizes and stops once requests take over a second, so a slow connection uses little data and a fast one uses up to about 190 MB. The steps are `MEASUREMENTS` in `js/speedtest.js`.
+**Cloudflare (default).** Cloudflare's open-source engine, [`@cloudflare/speedtest`](https://github.com/cloudflare/speedtest) (MIT), against `speed.cloudflare.com`. No account or key.
+
+- It steps up file sizes and stops once requests take over a second, so a slow connection uses little data and a fast one uses up to about 190 MB. The steps are `MEASUREMENTS`. It's capped at a minute and can be stopped early.
 - Results stay in the viewer's browser (the last one is shown again on the next visit). They aren't sent to Cloudflare's results log or anywhere else.
-- A network that blocks `speed.cloudflare.com` gets a "Couldn't reach Cloudflare's test servers" message.
 
-The engine is copied into `vendor/cloudflare-speedtest/` (version 1.17.0) so the page doesn't depend on a CDN. To update it: `npm pack @cloudflare/speedtest`, then copy `dist/speedtest.js` and `LICENSE` from the package over the files there.
+**M-Lab (backup).** [M-Lab](https://www.measurementlab.net/)'s ndt7 test, [`@m-lab/ndt7`](https://github.com/m-lab/ndt7-js) (Apache-2.0), the test behind Google's speed test. It's offered instead of Cloudflare when:
+
+- the dashboard shows Cloudflare with a **partial or major outage** (rank 3 or higher, `CLOUDFLARE_UNTRUSTED_RANK`), because Cloudflare's own test would then make the viewer's connection look slow. A "Use Cloudflare anyway" button is offered too. Minor "degraded" Cloudflare incidents don't count.
+- Cloudflare's test servers can't be reached or its test fails to load.
+
+M-Lab publishes every test result, including the viewer's IP address, as open data ([privacy policy](https://www.measurementlab.net/privacy/)), and its client refuses to run until the user accepts that. So the backup never starts on its own: the panel explains why and shows **Accept and run backup test**. It takes about 20 seconds (10 s download, 10 s upload). Its latency is the server's minimum TCP round-trip time and its jitter is the TCP RTT variation, so they're close to, but not the same as, Cloudflare's figures. If both fail, the panel says the viewer is probably offline or on a network that blocks speed tests.
+
+Neither is Speedtest.net: an embedded Ookla test needs a paid plan.
+
+Both engines are copied in so the page doesn't depend on a CDN:
+
+| Folder | Package | Version | To update |
+|---|---|---|---|
+| `vendor/cloudflare-speedtest/` | `@cloudflare/speedtest` | 1.17.0 | `npm pack @cloudflare/speedtest`, copy `dist/speedtest.js` and `LICENSE` |
+| `vendor/mlab-ndt7/` | `@m-lab/ndt7` | 0.1.5 | `npm pack @m-lab/ndt7`, copy `src/ndt7.js`, `src/ndt7-download-worker.js`, `src/ndt7-upload-worker.js` and `LICENSE` |
 
 ## Add a vendor
 
