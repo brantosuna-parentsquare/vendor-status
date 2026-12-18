@@ -48,9 +48,17 @@ const SOURCES = {
     // version. Safari only updates with macOS / iOS, so the page compares within a major
     // version and treats an older major as "needs a system update".
     safari: async () => {
-        const cycles = await getJSON("https://endoflife.date/api/safari.json");
+        // v1 API: { result: { releases: [{ name: "26", latest: { name: "26.2" } }] } }.
+        // The old /api/safari.json ([{ cycle, latest }]) now returns 404; kept as a fallback.
         const out = {};
-        for (const c of cycles) if (c.cycle && c.latest) out[String(c.cycle)] = String(c.latest);
+        try {
+            const j = await getJSON("https://endoflife.date/api/v1/products/safari");
+            for (const r of j.result?.releases || []) if (r.name && r.latest?.name) out[String(r.name)] = String(r.latest.name);
+        } catch (err) {
+            console.log(`safari: v1 API failed (${err.message}), trying the old API`);
+            const cycles = await getJSON("https://endoflife.date/api/safari.json");
+            for (const c of cycles) if (c.cycle && c.latest) out[String(c.cycle)] = String(c.latest);
+        }
         return out;
     },
 };
