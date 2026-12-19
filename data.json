@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T21:10:32.074Z",
+  "updated": "2026-12-19T00:33:53.207Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -43,40 +43,9 @@
       "updated": "2026-12-16T17:59:42.431Z"
     },
     "zoom": {
-      "indicator": "minor",
-      "description": "Partially Degraded Service",
-      "components": [
-        {
-          "name": "Zoom Contact Center",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Zoom Phone",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Zoom Contact Center",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Zoom CX - APAC",
-          "status": "under_maintenance",
-          "group": true
-        },
-        {
-          "name": "Zoom CX - NORTH AMERICA",
-          "status": "degraded_performance",
-          "group": true
-        },
-        {
-          "name": "Zoom Phone - APAC",
-          "status": "under_maintenance",
-          "group": true
-        }
-      ],
+      "indicator": "none",
+      "description": "All Systems Operational",
+      "components": [],
       "incidents": [
         {
           "id": "83qcp5krjj71",
@@ -160,16 +129,6 @@
           "components": [
             "3rd Party Integration Clients (e.g. Salesforce, ServiceNow, Zendesk, Meta)"
           ]
-        },
-        {
-          "id": "yrmsrrbg9153",
-          "name": "Service Degradation Affecting Zoom Clinical Notes in United States",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-11T16:01:00.272-08:00",
-          "components": [
-            "Clinical Notes"
-          ]
         }
       ],
       "maintenances": [
@@ -245,17 +204,6 @@
           ]
         },
         {
-          "id": "5y5vr72x8kjt",
-          "name": "Network Maintenance in Chennai Datacenter : December 18, 2026",
-          "status": "in_progress",
-          "start": "2026-12-18T06:00:00.000-08:00",
-          "end": "2026-12-18T14:00:00.000-08:00",
-          "components": [
-            "Zoom Phone",
-            "Zoom Contact Center"
-          ]
-        },
-        {
           "id": "dxyqts5v1lxz",
           "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
           "status": "in_progress",
@@ -267,7 +215,7 @@
           ]
         }
       ],
-      "updated": "2026-12-18T21:10:31.834Z"
+      "updated": "2026-12-19T00:33:52.880Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -291,11 +239,6 @@
         {
           "name": "Annaba, Algeria - (AAE)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Bangalore, India - (BLR)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -342,11 +285,6 @@
           "name": "North America",
           "status": "partial_outage",
           "group": true
-        },
-        {
-          "name": "Nairobi, Kenya - (NBO)",
-          "status": "under_maintenance",
-          "group": false
         },
         {
           "name": "Fuzhou, China - (FOC)",
@@ -420,6 +358,11 @@
         },
         {
           "name": "Kolkata, India - (CCU)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Santiago, Chile - (SCL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -707,19 +650,9 @@
           "components": [
             "Kyiv, Ukraine - (KBP)"
           ]
-        },
-        {
-          "id": "cazkiyiead2d",
-          "name": "BLR (Bangalore) on 2026-12-18",
-          "status": "in_progress",
-          "start": "2026-12-18T20:00:00.000Z",
-          "end": "2026-12-18T22:00:00.000Z",
-          "components": [
-            "Bangalore, India - (BLR)"
-          ]
         }
       ],
-      "updated": "2026-12-18T21:10:31.902Z"
+      "updated": "2026-12-19T00:33:53.001Z"
     },
     "gcp": {
       "incidents": [],
