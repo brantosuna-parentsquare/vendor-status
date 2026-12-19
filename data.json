@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T13:16:55.626Z",
+  "updated": "2026-12-19T17:42:54.045Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -341,11 +341,6 @@
           "group": false
         },
         {
-          "name": "Rio de Janeiro, Brazil - (GIG)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
           "group": false
@@ -514,6 +509,16 @@
           ]
         },
         {
+          "id": "t5adk43k0vij",
+          "name": "PagerDuty Alert Delivery Delays",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-19T14:46:32.464Z",
+          "components": [
+            "Notifications"
+          ]
+        },
+        {
           "id": "kd9clyqk8rp5",
           "name": "Increased HTTP Response Times",
           "status": "resolved",
@@ -636,7 +641,7 @@
           ]
         }
       ],
-      "updated": "2026-12-19T13:16:55.386Z"
+      "updated": "2026-12-19T17:42:53.782Z"
     },
     "gcp": {
       "incidents": [],
