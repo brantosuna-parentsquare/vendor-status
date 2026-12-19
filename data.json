@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T17:42:54.045Z",
+  "updated": "2026-12-19T21:23:53.458Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -346,6 +346,16 @@
           "group": false
         },
         {
+          "name": "Santiago, Chile - (SCL)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Santo Domingo, Dominican Republic - (SDQ)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "São José dos Campos, Brazil - (SJK)",
           "status": "partial_outage",
           "group": false
@@ -353,6 +363,11 @@
         {
           "name": "Constantine, Algeria - (CZL)",
           "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "São Paulo, Brazil - (GRU)",
+          "status": "degraded_performance",
           "group": false
         },
         {
@@ -487,6 +502,16 @@
         }
       ],
       "incidents": [
+        {
+          "id": "1se6byabmz0c",
+          "name": "Network Performance Issues in São Paulo, Brazil",
+          "status": "identified",
+          "impact": "minor",
+          "time": "2026-12-19T19:35:20.033Z",
+          "components": [
+            "São Paulo, Brazil - (GRU)"
+          ]
+        },
         {
           "id": "qknwl1v68721",
           "name": "Incorrect geo location for some Cloudflare WARP users",
@@ -641,7 +666,7 @@
           ]
         }
       ],
-      "updated": "2026-12-19T17:42:53.782Z"
+      "updated": "2026-12-19T21:23:53.458Z"
     },
     "gcp": {
       "incidents": [],
@@ -671,10 +696,26 @@
       "updated": "2026-12-17T15:35:04.277Z"
     },
     "claude": {
-      "indicator": "none",
-      "description": "All Systems Operational",
-      "components": [],
+      "indicator": "minor",
+      "description": "Partially Degraded Service",
+      "components": [
+        {
+          "name": "claude.ai",
+          "status": "degraded_performance",
+          "group": false
+        }
+      ],
       "incidents": [
+        {
+          "id": "km1ylh66ddcx",
+          "name": "Some users unable to sign in with Apple on the Claude iOS app",
+          "status": "investigating",
+          "impact": "minor",
+          "time": "2026-12-19T17:55:43.002Z",
+          "components": [
+            "claude.ai"
+          ]
+        },
         {
           "id": "2bh29nlrjdcv",
           "name": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
@@ -690,7 +731,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-18T18:05:46.342Z"
+      "updated": "2026-12-19T21:23:53.183Z"
     },
     "aws": {
       "events": [
