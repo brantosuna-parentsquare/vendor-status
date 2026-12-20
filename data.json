@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T18:28:39.102Z",
+  "updated": "2026-12-20T22:27:58.740Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -266,6 +266,11 @@
           "group": false
         },
         {
+          "name": "Ouagadougou, Burkina Faso - (OUA)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Asia",
           "status": "partial_outage",
           "group": true
@@ -296,11 +301,6 @@
           "group": false
         },
         {
-          "name": "Kampala, Uganda - (EBB)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Porto Alegre, Brazil - (POA)",
           "status": "under_maintenance",
           "group": false
@@ -323,11 +323,6 @@
         {
           "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Santo Domingo, Dominican Republic - (SDQ)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -368,6 +363,11 @@
         {
           "name": "Sioux Falls, United States - (FSD)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Bridgetown, Barbados - (BGI)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -636,7 +636,7 @@
           ]
         }
       ],
-      "updated": "2026-12-20T18:28:38.933Z"
+      "updated": "2026-12-20T22:27:58.697Z"
     },
     "gcp": {
       "incidents": [],
