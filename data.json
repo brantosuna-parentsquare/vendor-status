@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T06:26:30.473Z",
+  "updated": "2026-12-20T13:25:18.442Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -168,16 +168,6 @@
           ]
         },
         {
-          "id": "kfx6rqqv5njm",
-          "name": "Zoom Phone Update: December 20, 2026 (No Operational Impact)",
-          "status": "in_progress",
-          "start": "2026-12-19T17:00:00.000-08:00",
-          "end": "2026-12-20T02:00:00.000-08:00",
-          "components": [
-            "Zoom Phone"
-          ]
-        },
-        {
           "id": "dxyqts5v1lxz",
           "name": "Zoom FileServer Release : December, 2026 (No Operational Impact)",
           "status": "in_progress",
@@ -189,7 +179,7 @@
           ]
         }
       ],
-      "updated": "2026-12-20T01:01:53.522Z"
+      "updated": "2026-12-20T13:25:18.117Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -256,11 +246,6 @@
           "group": false
         },
         {
-          "name": "Dhaka, Bangladesh - (DAC)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Fortaleza, Brazil - (FOR)",
           "status": "under_maintenance",
           "group": false
@@ -309,6 +294,11 @@
           "name": "Oceania",
           "status": "partial_outage",
           "group": true
+        },
+        {
+          "name": "Kingston, Jamaica - (KIN)",
+          "status": "under_maintenance",
+          "group": false
         },
         {
           "name": "Jinan, China - (TNA)",
@@ -495,7 +485,7 @@
         {
           "id": "1se6byabmz0c",
           "name": "Network Performance Issues in São Paulo, Brazil",
-          "status": "identified",
+          "status": "monitoring",
           "impact": "minor",
           "time": "2026-12-19T19:35:20.033Z",
           "components": [
@@ -622,16 +612,6 @@
           "components": [
             "Network"
           ]
-        },
-        {
-          "id": "21nr44vfl9we",
-          "name": "Network Performance Issues in Paris, France",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-13T10:56:00.000Z",
-          "components": [
-            "Network"
-          ]
         }
       ],
       "maintenances": [
@@ -656,7 +636,7 @@
           ]
         }
       ],
-      "updated": "2026-12-20T06:26:30.235Z"
+      "updated": "2026-12-20T13:25:18.216Z"
     },
     "gcp": {
       "incidents": [],
