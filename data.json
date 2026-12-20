@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T01:01:53.841Z",
+  "updated": "2026-12-20T06:26:30.473Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -252,6 +252,11 @@
         },
         {
           "name": "Luanda, Angola - (LAD)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Dhaka, Bangladesh - (DAC)",
           "status": "under_maintenance",
           "group": false
         },
@@ -651,7 +656,7 @@
           ]
         }
       ],
-      "updated": "2026-12-20T01:01:53.771Z"
+      "updated": "2026-12-20T06:26:30.235Z"
     },
     "gcp": {
       "incidents": [],
