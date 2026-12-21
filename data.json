@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T09:00:01.838Z",
+  "updated": "2026-12-21T19:03:22.700Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -18,9 +18,18 @@
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
-      "incidents": [],
+      "incidents": [
+        {
+          "id": "whdrz1583q6d",
+          "name": "HubSpot is experiencing issues",
+          "status": "resolved",
+          "impact": "none",
+          "time": "2026-12-21T06:51:19.439-05:00",
+          "components": []
+        }
+      ],
       "maintenances": [],
-      "updated": "2026-12-15T14:13:57.564Z"
+      "updated": "2026-12-21T19:03:21.798Z"
     },
     "asana": {
       "indicator": "none",
@@ -47,6 +56,17 @@
       "description": "All Systems Operational",
       "components": [],
       "incidents": [
+        {
+          "id": "ynlgp6grmqp1",
+          "name": "Service degradation caused call drops for Zoom Contact Center and Zoom Phone in the Europe region",
+          "status": "resolved",
+          "impact": "none",
+          "time": "2026-12-21T07:44:37.202-08:00",
+          "components": [
+            "Calling (Inbound/Outbound)",
+            "Voice (Inbound/Outbound)"
+          ]
+        },
         {
           "id": "2tv1xzmbqn1k",
           "name": "Service Degradation Affecting Zoom Canvas in US Region",
@@ -101,16 +121,6 @@
           ]
         },
         {
-          "id": "98k7b83w28w0",
-          "name": "Service Degradation Affecting Zoom billing & payments pages.",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-14T02:39:26.212-08:00",
-          "components": [
-            "Zoom Subscriptions"
-          ]
-        },
-        {
           "id": "v3tgxdp1pfn5",
           "name": "Service Degradation Affecting a subset of users with ZVA",
           "status": "resolved",
@@ -118,26 +128,6 @@
           "time": "2026-12-14T14:21:53.294-08:00",
           "components": [
             "Zoom Virtual Agent"
-          ]
-        },
-        {
-          "id": "fjsk0ncpzk3j",
-          "name": "Subset of users may have experienced issues with Zoom Phone Voicemail and Recording",
-          "status": "resolved",
-          "impact": "none",
-          "time": "2026-12-14T06:53:44.455-08:00",
-          "components": [
-            "Voicemail/Recording/Call Log"
-          ]
-        },
-        {
-          "id": "19x7tlf7cnb8",
-          "name": "Service Degradation Affecting Zoom Phone Outbound Calls in China Region",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-14T02:14:51.134-08:00",
-          "components": [
-            "Calling (Inbound/Outbound)"
           ]
         }
       ],
@@ -158,7 +148,7 @@
           ]
         }
       ],
-      "updated": "2026-12-21T09:00:01.522Z"
+      "updated": "2026-12-21T19:03:22.148Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -200,6 +190,11 @@
           "group": false
         },
         {
+          "name": "Dar es Salaam, Tanzania - (DAR)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Sydney, Australia - (SYD)",
           "status": "under_maintenance",
           "group": false
@@ -221,11 +216,6 @@
         },
         {
           "name": "Luanda, Angola - (LAD)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Dhaka, Bangladesh - (DAC)",
           "status": "under_maintenance",
           "group": false
         },
@@ -288,11 +278,6 @@
           "name": "Oceania",
           "status": "partial_outage",
           "group": true
-        },
-        {
-          "name": "Kingston, Jamaica - (KIN)",
-          "status": "under_maintenance",
-          "group": false
         },
         {
           "name": "Jinan, China - (TNA)",
@@ -461,7 +446,12 @@
         },
         {
           "name": "Astana, Kazakhstan - (NQZ)",
-          "status": "under_maintenance",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "“Jaipur”, India - (JAI)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -493,6 +483,16 @@
           ]
         },
         {
+          "id": "afbqfnpw4xve",
+          "name": "Increased HTTP Errors in Amsterdam",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-21T14:27:17.125Z",
+          "components": [
+            "Amsterdam, Netherlands - (AMS)"
+          ]
+        },
+        {
           "id": "1se6byabmz0c",
           "name": "Network Performance Issues in São Paulo, Brazil",
           "status": "resolved",
@@ -501,6 +501,14 @@
           "components": [
             "São Paulo, Brazil - (GRU)"
           ]
+        },
+        {
+          "id": "l5wiasj8yc5m",
+          "name": "Elevated R2 error rates in Europe",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-19T00:34:00.000Z",
+          "components": []
         },
         {
           "id": "t5adk43k0vij",
@@ -595,13 +603,23 @@
       ],
       "maintenances": [
         {
-          "id": "sstcjw28byuk",
-          "name": "KBP (Kyiv) on 2026-12-22",
+          "id": "8i3cr1ukaein",
+          "name": "NQZ (Astana) on 2026-12-21",
           "status": "scheduled",
-          "start": "2026-12-22T01:00:00.000Z",
-          "end": "2026-12-22T07:00:00.000Z",
+          "start": "2026-12-21T20:30:00.000Z",
+          "end": "2026-12-22T00:30:00.000Z",
           "components": [
-            "Kyiv, Ukraine - (KBP)"
+            "Astana, Kazakhstan - (NQZ)"
+          ]
+        },
+        {
+          "id": "fcmxa9hhevi7",
+          "name": "VIE (Vienna) on 2026-12-22",
+          "status": "scheduled",
+          "start": "2026-12-22T00:30:00.000Z",
+          "end": "2026-12-22T06:30:00.000Z",
+          "components": [
+            "Vienna, Austria - (VIE)"
           ]
         },
         {
@@ -615,6 +633,46 @@
           ]
         },
         {
+          "id": "3y8xaew2yp8x",
+          "name": "ATL (Atlanta) on 2026-12-22",
+          "status": "scheduled",
+          "start": "2026-12-22T08:00:00.000Z",
+          "end": "2026-12-22T09:30:00.000Z",
+          "components": [
+            "Atlanta, United States - (ATL)"
+          ]
+        },
+        {
+          "id": "62c8rpfwja90",
+          "name": "ORD (Chicago) on 2026-12-22",
+          "status": "scheduled",
+          "start": "2026-12-22T09:30:00.000Z",
+          "end": "2026-12-22T13:30:00.000Z",
+          "components": [
+            "Chicago, United States - (ORD)"
+          ]
+        },
+        {
+          "id": "41f1zummjtqd",
+          "name": "VNO (Vilnius) on 2026-12-22",
+          "status": "scheduled",
+          "start": "2026-12-22T22:00:00.000Z",
+          "end": "2026-12-23T06:00:00.000Z",
+          "components": [
+            "Vilnius, Lithuania - (VNO)"
+          ]
+        },
+        {
+          "id": "sstcjw28byuk",
+          "name": "KBP (Kyiv) on 2026-12-23",
+          "status": "scheduled",
+          "start": "2026-12-23T01:00:00.000Z",
+          "end": "2026-12-23T07:00:00.000Z",
+          "components": [
+            "Kyiv, Ukraine - (KBP)"
+          ]
+        },
+        {
           "id": "dd356gsf08do",
           "name": "SJC (San Jose) on 2026-12-23",
           "status": "scheduled",
@@ -623,9 +681,19 @@
           "components": [
             "San Jose, United States - (SJC)"
           ]
+        },
+        {
+          "id": "5z3l0i5ws5b1",
+          "name": "GOT (Gothenburg) on 2026-12-23",
+          "status": "scheduled",
+          "start": "2026-12-23T23:00:00.000Z",
+          "end": "2026-12-24T06:00:00.000Z",
+          "components": [
+            "Gothenburg, Sweden - (GOT)"
+          ]
         }
       ],
-      "updated": "2026-12-21T09:00:01.719Z"
+      "updated": "2026-12-21T19:03:22.306Z"
     },
     "gcp": {
       "incidents": [],
@@ -655,20 +723,14 @@
       "updated": "2026-12-17T15:35:04.277Z"
     },
     "claude": {
-      "indicator": "minor",
-      "description": "Partially Degraded Service",
-      "components": [
-        {
-          "name": "claude.ai",
-          "status": "degraded_performance",
-          "group": false
-        }
-      ],
+      "indicator": "none",
+      "description": "All Systems Operational",
+      "components": [],
       "incidents": [
         {
           "id": "km1ylh66ddcx",
           "name": "Some users unable to sign in with Apple on the Claude iOS app",
-          "status": "investigating",
+          "status": "resolved",
           "impact": "minor",
           "time": "2026-12-19T17:55:43.002Z",
           "components": [
@@ -690,7 +752,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-19T21:23:53.183Z"
+      "updated": "2026-12-21T19:03:22.491Z"
     },
     "aws": {
       "events": [
