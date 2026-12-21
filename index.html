@@ -16,7 +16,7 @@
     <div class="max-w-6xl mx-auto">
         <header class="flex flex-wrap gap-4 justify-between items-center mb-8 border-b border-slate-800 pb-6">
             <div>
-                <h1 class="text-4xl font-black tracking-tight text-white uppercase italic">System Health</h1>
+                <h1 id="page-title" class="text-4xl focus:outline-none font-black tracking-tight text-white uppercase italic">System Health</h1>
                 <p class="text-slate-400 mt-1">Automated monitor of PSQ and other vendor status pages</p>
             </div>
             <div class="flex flex-col items-end">
@@ -113,6 +113,12 @@
                 <div id="maintenance-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
             </section>
         </div>
+
+        <!-- Back to top (js/back-to-top.js): appears once the page is scrolled down -->
+        <button type="button" id="back-to-top" hidden aria-label="Back to top" title="Back to top"
+                class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-slate-800/90 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-full shadow-lg shadow-black/40 border border-slate-700 backdrop-blur transition-colors text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300">
+            <span aria-hidden="true">↑</span><span class="hidden sm:inline">Top</span>
+        </button>
 
         <div id="debug-log" class="mt-12">
             <h2 class="text-xs font-mono text-rose-500 mb-2">RAW_JSON_OUTPUT:</h2>
