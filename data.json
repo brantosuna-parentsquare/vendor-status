@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T22:27:58.740Z",
+  "updated": "2026-12-21T02:12:21.739Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -206,6 +206,11 @@
           "group": false
         },
         {
+          "name": "Budapest, Hungary - (BUD)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Sydney, Australia - (SYD)",
           "status": "under_maintenance",
           "group": false
@@ -252,7 +257,7 @@
         },
         {
           "name": "Europe",
-          "status": "under_maintenance",
+          "status": "partial_outage",
           "group": true
         },
         {
@@ -293,6 +298,11 @@
         {
           "name": "Kingston, Jamaica - (KIN)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Kinshasa, Congo - Kinshasa - (FIH)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -363,11 +373,6 @@
         {
           "name": "Sioux Falls, United States - (FSD)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Bridgetown, Barbados - (BGI)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -636,7 +641,7 @@
           ]
         }
       ],
-      "updated": "2026-12-20T22:27:58.697Z"
+      "updated": "2026-12-21T02:12:21.425Z"
     },
     "gcp": {
       "incidents": [],
