@@ -463,12 +463,12 @@ function awsRegion(e) {
 export function evaluate(v, data, source) {
     const result = baseResult(v, data, source);
     const evaluator = EVALUATORS[v.type];
-    if (!evaluator || !data || data.error) { setSeverity(result, -1, "Fetch Error"); return result; }
+    if (!evaluator || !data || data.error) { setSeverity(result, -1, "Couldn't check"); return result; }
     try {
         evaluator(v, data, result);
     } catch (err) {
         // Data in an older or unexpected shape
-        setSeverity(result, -1, "Fetch Error");
+        setSeverity(result, -1, "Couldn't check");
     }
     return result;
 }

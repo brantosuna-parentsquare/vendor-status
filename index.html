@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PSQ Vendor Health Dashboard</title>
+    <title>Vendor Health</title>
     <link id="favicon" rel="icon" type="image/x-icon" href="https://www.parentsquare.com/favicon.ico">
     <link rel="apple-touch-icon" href="https://www.parentsquare.com/apple-touch-icon.png">
     <!-- Built from css/input.css by the "Build CSS" workflow (or `npm run build:css`). Don't edit by hand. -->
@@ -16,17 +16,17 @@
     <div class="max-w-6xl mx-auto">
         <header class="flex flex-wrap gap-4 justify-between items-center mb-8 border-b border-slate-800 pb-6">
             <div>
-                <h1 id="page-title" class="text-4xl focus:outline-none font-black tracking-tight text-white uppercase italic">System Health</h1>
-                <p class="text-slate-400 mt-1">Automated monitor of PSQ and other vendor status pages</p>
+                <h1 id="page-title" class="text-4xl focus:outline-none font-black tracking-tight text-white uppercase italic">Vendor Health</h1>
+                <p class="text-slate-400 mt-1">Live status of ParentSquare and the vendors we rely on</p>
             </div>
-            <div class="flex flex-col items-end">
+            <div class="flex flex-col items-start sm:items-end">
                 <div class="flex gap-2 mb-2">
                     <button type="button" id="alerts-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-4 rounded-lg transition-all text-sm" title="Desktop notifications when a vendor's status changes">🔕 Alerts off</button>
                     <button type="button" id="refresh-btn" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded-lg transition-all flex items-center gap-2 text-sm">
-                        <span id="refresh-icon" aria-hidden="true">🔄</span> Sync Data
+                        <span id="refresh-icon" aria-hidden="true">🔄</span> Refresh
                     </button>
                 </div>
-                <div id="last-update" class="text-xs font-mono text-slate-400 tracking-tight" aria-live="polite">Initializing...</div>
+                <div id="last-update" class="text-xs font-mono text-slate-400 tracking-tight" aria-live="polite">Checking vendors…</div>
             </div>
         </header>
 
@@ -52,10 +52,34 @@
             </li>
         </ul>
 
-        <div id="status-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
+        <div id="status-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mb-10"></div>
+
+        <!-- Incident History on the left, Upcoming Maintenance in a narrower column on the right (stacked on small screens).
+             When there is no maintenance, its section is hidden and the history takes the full width. -->
+        <div class="flex flex-col lg:flex-row lg:items-start gap-12 lg:gap-6 mb-12">
+            <section id="history-section" class="scroll-mt-6 flex-1 min-w-0 w-full">
+                <h2 id="history-title" tabindex="-1" class="focus:outline-none text-sm font-black mb-4 text-slate-400 uppercase tracking-widest flex flex-wrap gap-3 justify-between items-center">
+                    <span class="flex flex-wrap items-center gap-2">
+                        <span>Incident History <span class="normal-case font-medium tracking-normal text-slate-400">· last <span id="history-days"></span> days</span></span>
+                        <span id="history-filter"></span>
+                    </span>
+                    <label class="normal-case tracking-normal font-medium text-xs text-slate-400 flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="hide-resolved" class="accent-slate-400"> Hide resolved
+                    </label>
+                </h2>
+                <div id="history-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
+            </section>
+
+            <section id="maintenance-section" class="w-full lg:w-80 lg:shrink-0" hidden>
+                <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest">
+                    Upcoming Maintenance <span class="normal-case font-medium tracking-normal text-slate-400">· next <span id="upcoming-days"></span> days</span>
+                </h2>
+                <div id="maintenance-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
+            </section>
+        </div>
 
         <!-- "Is it me or them?" speed test (js/speedtest.js): Cloudflare, with M-Lab as a backup. Runs only when clicked. -->
-        <section id="speed-test" aria-labelledby="speed-test-title" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-12">
+        <section id="speed-test" aria-labelledby="speed-test-title" class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
             <div class="flex flex-wrap gap-4 justify-between items-start">
                 <div class="min-w-0">
                     <h2 id="speed-test-title" class="text-sm font-black text-slate-300 uppercase tracking-widest">Your connection</h2>
@@ -70,49 +94,25 @@
             <dl class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
                 <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="How fast you receive data (higher is better)">
                     <dt class="text-xs uppercase tracking-wider text-slate-400">Download</dt>
-                    <dd class="mt-1 font-mono"><span data-st-value="download" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">Mbps</span></dd>
+                    <dd class="mt-1 font-mono"><span data-st-value="download" class="text-2xl font-bold text-slate-400">—</span> <span class="text-xs text-slate-400">Mbps</span></dd>
                 </div>
                 <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="How fast you send data (higher is better)">
                     <dt class="text-xs uppercase tracking-wider text-slate-400">Upload</dt>
-                    <dd class="mt-1 font-mono"><span data-st-value="upload" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">Mbps</span></dd>
+                    <dd class="mt-1 font-mono"><span data-st-value="upload" class="text-2xl font-bold text-slate-400">—</span> <span class="text-xs text-slate-400">Mbps</span></dd>
                 </div>
                 <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="Round-trip delay to Cloudflare while idle (lower is better)">
                     <dt class="text-xs uppercase tracking-wider text-slate-400">Latency</dt>
-                    <dd class="mt-1 font-mono"><span data-st-value="latency" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">ms</span></dd>
+                    <dd class="mt-1 font-mono"><span data-st-value="latency" class="text-2xl font-bold text-slate-400">—</span> <span class="text-xs text-slate-400">ms</span></dd>
                 </div>
                 <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3" title="How much the latency varies (lower is better; matters for calls)">
                     <dt class="text-xs uppercase tracking-wider text-slate-400">Jitter</dt>
-                    <dd class="mt-1 font-mono"><span data-st-value="jitter" class="text-2xl font-bold text-slate-500">—</span> <span class="text-xs text-slate-400">ms</span></dd>
+                    <dd class="mt-1 font-mono"><span data-st-value="jitter" class="text-2xl font-bold text-slate-400">—</span> <span class="text-xs text-slate-400">ms</span></dd>
                 </div>
             </dl>
             <div data-st-verdict role="status" hidden></div>
             <!-- Browser update check (js/browser-check.js), filled on load from browsers.json -->
             <div id="browser-check" role="status" hidden></div>
         </section>
-
-        <!-- Incident History on the left, Upcoming Maintenance in a narrower column on the right (stacked on small screens).
-             When there is no maintenance, its section is hidden and the history takes the full width. -->
-        <div class="flex flex-col lg:flex-row lg:items-start gap-12 lg:gap-6">
-            <section id="history-section" class="scroll-mt-6 flex-1 min-w-0 w-full">
-                <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest flex flex-wrap gap-3 justify-between items-center">
-                    <span class="flex flex-wrap items-center gap-2">
-                        <span>Incident History <span class="normal-case font-medium tracking-normal text-slate-500">· last <span id="history-days"></span> days</span></span>
-                        <span id="history-filter"></span>
-                    </span>
-                    <label class="normal-case tracking-normal font-medium text-xs text-slate-400 flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" id="hide-resolved" class="accent-slate-400"> Hide resolved
-                    </label>
-                </h2>
-                <div id="history-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
-            </section>
-
-            <section id="maintenance-section" class="w-full lg:w-80 lg:shrink-0" hidden>
-                <h2 class="text-sm font-black mb-4 text-slate-400 uppercase tracking-widest">
-                    Upcoming Maintenance <span class="normal-case font-medium tracking-normal text-slate-500">· next <span id="upcoming-days"></span> days</span>
-                </h2>
-                <div id="maintenance-container" class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-y-auto max-h-[480px] custom-scrollbar"></div>
-            </section>
-        </div>
 
         <!-- Back to top (js/back-to-top.js): appears once the page is scrolled down -->
         <button type="button" id="back-to-top" hidden aria-label="Back to top" title="Back to top"

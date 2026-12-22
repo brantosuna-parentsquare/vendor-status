@@ -6,6 +6,7 @@
 import { initSpeedTest } from "./speedtest.js";
 import { initBrowserCheck } from "./browser-check.js";
 import { initBackToTop } from "./back-to-top.js";
+import { summarize } from "./summary.js";
 import { readFeed, evaluate, openIncidents, trimUrl, HISTORY_DAYS, UPCOMING_DAYS, RESOLVED_STATUSES, OLDER_AFTER_DAYS } from "./feeds.js";
 
 // The Cloudflare Worker (worker/status-relay.js). Its /status path serves the 5-minute snapshot.
@@ -38,13 +39,15 @@ const INCIDENT_BADGE = {
     postmortem:    { label: "Postmortem",    cls: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" },
     completed:     { label: "Completed",     cls: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" }
 };
-const SOURCE_LABEL = { live: "live", relay: "via relay", backup: "backup" };
+// Where a tile's data came from; shown when hovering its "Updated" text.
+const SOURCE_LABEL = { live: "Read live", relay: "From the 5-minute check", backup: "From the backup copy" };
 
 let vendors = [];
 let lastResults = null;
 let previousRanks = null;   // for desktop alerts: vendor key -> rank at the previous sync
 let syncing = false;
 let lastSyncAt = 0;
+let lastBanner = "";
 
 // History view state
 let filterKey = null;       // show only this vendor's incidents
@@ -147,7 +150,7 @@ async function fetchAllData() {
     lastSyncAt = Date.now();
     const btn = $('refresh-btn');
     const icon = $('refresh-icon');
-    if (btn) btn.disabled = true;
+    if (btn) btn.setAttribute('aria-disabled', 'true');   // not "disabled", which would drop keyboard focus
     if (icon) icon.classList.add('loading-spin');
 
     try {
@@ -162,13 +165,13 @@ async function fetchAllData() {
         notifyChanges(results);
         lastResults = results;
         renderDashboard(results);
-        $('last-update').innerText = `Refreshed: ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+        $('last-update').innerText = `Last refreshed: ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
     } catch (err) {
         console.error("Dashboard error:", err);
         $('status-container').innerHTML = `<div class="col-span-full p-4 bg-rose-900/20 border border-rose-500 text-rose-400 rounded-xl text-sm font-mono">ERROR: Failed to load vendor status (${escapeHtml(err.message)}). Check vendors.json and GitHub Actions.</div>`;
     } finally {
         syncing = false;
-        if (btn) btn.disabled = false;
+        if (btn) btn.removeAttribute('aria-disabled');
         if (icon) icon.classList.remove('loading-spin');
     }
 }
@@ -178,10 +181,11 @@ async function fetchAllData() {
 function updateTab(results) {
     const issues = results.filter(r => r.rank >= 2);
     const worst = results.reduce((w, r) => (r.rank > w.rank ? r : w), results[0]);
+    const unchecked = results.some(r => r.rank < 0);   // no all-clear when something couldn't be checked
     document.title = issues.length
         ? `⚠ ${issues.length} issue${issues.length > 1 ? "s" : ""} · Vendor Health`
-        : "✓ Vendor Health";
-    const color = DOT_COLORS[issues.length ? worst.color : "emerald"];
+        : unchecked ? "? Vendor Health" : "✓ Vendor Health";
+    const color = DOT_COLORS[issues.length ? worst.color : unchecked ? "slate" : "emerald"];
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="${color}"/></svg>`;
     const link = $('favicon');
     if (link) { link.type = "image/svg+xml"; link.href = "data:image/svg+xml," + encodeURIComponent(svg); }
@@ -231,39 +235,17 @@ function notifyChanges(results) {
 // ---------- rendering ----------
 
 function renderBanner(results) {
-    const issues = results.filter(r => r.rank >= 2);
-    const maint = results.filter(r => r.rank === 1);
-    const errors = results.filter(r => r.rank < 0);
-    const stale = results.filter(r => r.rank >= 0 && isStale(r));
-    const worst = Math.max(...results.map(r => r.rank));
-
-    let color, icon, text;
-    if (issues.length) {
-        color = worst >= 4 ? "rose" : "amber";
-        icon = worst >= 4 ? "⛔" : "⚠️";
-        text = `${issues.length} vendor${issues.length > 1 ? "s" : ""} reporting issues: ${issues.map(r => r.name).join(", ")}`;
-    } else if (maint.length) {
-        color = "blue"; icon = "🛠️";
-        text = `All systems operational · maintenance or notices at ${maint.map(r => r.name).join(", ")}`;
-    } else if (errors.length === results.length) {
-        color = "slate"; icon = "❔";
-        text = "Vendor status could not be checked";
-    } else {
-        color = "emerald"; icon = "✅";
-        text = "All systems operational";
-    }
-    const notes = [];
-    if (errors.length && errors.length < results.length) notes.push(`couldn't check ${errors.map(r => r.name).join(", ")}`);
-    if (stale.length) notes.push(`showing old data for ${stale.map(r => r.name).join(", ")}`);
+    const { color, icon, text, notes } = summarize(results, isStale);
     const noteHtml = notes.length
         ? `<span class="block sm:inline sm:ml-2 text-sm font-medium text-slate-400">· ${escapeHtml(notes.join(" · "))}</span>`
         : "";
-
-    $('overall-banner').innerHTML = `
+    const html = `
         <div class="flex items-center gap-3 p-4 rounded-2xl border ${COLOR[color].banner}">
             <span class="text-xl" aria-hidden="true">${icon}</span>
             <p class="${COLOR[color].bannerText} font-bold text-base">${escapeHtml(text)}${noteHtml}</p>
         </div>`;
+    // Only touch the page when the message changed, so screen readers don't repeat it every minute.
+    if (html !== lastBanner) $('overall-banner').innerHTML = lastBanner = html;
 }
 
 function renderTile(res) {
@@ -271,20 +253,23 @@ function renderTile(res) {
     const open = res.rank >= 1 ? openIncidents(res) : [];
     const headlineHtml = open.length ? `
         <p class="mt-2 text-sm text-slate-100 font-medium leading-snug line-clamp-2" title="${escapeHtml(open[0].title)}">
-            ${escapeHtml(open[0].title)}${open.length > 1 ? ` <span class="text-xs text-slate-500 font-normal">+${open.length - 1} more</span>` : ""}
+            ${escapeHtml(open[0].title)}${open.length > 1 ? ` <span class="text-xs text-slate-400 font-normal">+${open.length - 1} more</span>` : ""}
         </p>` : "";
     const shown = res.affected.slice(0, MAX_COMPONENTS_SHOWN);
     const more = res.affected.length - shown.length;
     const affectedHtml = res.rank >= 1 && shown.length ? `
         <p class="mt-2 text-xs text-slate-300 leading-snug">
-            <span class="text-slate-500">Affected:</span> ${escapeHtml(shown.join(", "))}${more > 0 ? ` <span class="text-slate-500">+${more} more</span>` : ""}
+            <span class="text-slate-400">Affected:</span> ${escapeHtml(shown.join(", "))}${more > 0 ? ` <span class="text-slate-400">+${more} more</span>` : ""}
         </p>` : "";
     const stale = isStale(res);
     const footer = !res.updated
         ? "No data yet"
         : stale
-            ? `<span class="text-amber-400">⚠ Data ${timeAgo(res.updated).replace(" ago", "")} old · ${SOURCE_LABEL[res.source]}</span>`
-            : `Updated ${timeAgo(res.updated)} · ${SOURCE_LABEL[res.source] || res.source}`;
+            ? `<span class="text-amber-400">⚠ Data ${timeAgo(res.updated).replace(" ago", "")} old</span>`
+            : `Updated ${timeAgo(res.updated)}`;
+    const footerTitle = res.updated ? `${SOURCE_LABEL[res.source] || res.source}, ${new Date(res.updated).toLocaleString()}` : "";
+    // On phones, a healthy vendor is one compact row (its footer only shows when the data is old).
+    const compact = res.rank === 0;
     const selected = filterKey === res.key;
     const count = res.incidents.length;
 
@@ -292,22 +277,22 @@ function renderTile(res) {
     return `
         <div role="button" tabindex="0" data-key="${escapeHtml(res.key)}" aria-pressed="${selected}"
              title="${selected ? "Show all vendors' incidents" : `Show only ${escapeHtml(res.name)} incidents`}"
-             class="tile cursor-pointer bg-slate-900 border ${res.rank >= 2 ? c.border : 'border-slate-800'} ${selected ? `ring-2 ${c.ring}` : ''} p-5 rounded-2xl flex flex-col justify-between min-h-[130px] transition-all hover:border-slate-500 hover:bg-slate-800/50 group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300">
-            <div>
-                <div class="flex justify-between items-start gap-2">
-                    <span class="text-sm font-black uppercase text-slate-300 tracking-wider group-hover:text-white transition-colors">${escapeHtml(res.name)}</span>
-                    <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="vendor-link -m-1 p-1 text-slate-500 hover:text-white text-xs" title="Open ${escapeHtml(res.name)} status page" aria-label="Open ${escapeHtml(res.name)} status page">↗</a>
+             class="tile cursor-pointer bg-slate-900 border ${res.rank >= 2 ? c.border : 'border-slate-800'} ${selected ? `ring-2 ${c.ring}` : ''} ${compact ? 'px-5 py-2 sm:p-5 sm:min-h-[130px]' : 'p-5 min-h-[130px]'} rounded-2xl flex flex-col justify-between transition-all hover:border-slate-500 hover:bg-slate-800/50 group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300">
+            <div class="${compact ? 'flex items-center gap-3 sm:block' : ''}">
+                <div class="${compact ? 'contents sm:flex' : 'flex'} justify-between items-start gap-2">
+                    <span class="${compact ? 'order-1 mr-auto' : ''} text-sm font-black uppercase text-slate-300 tracking-wider group-hover:text-white transition-colors">${escapeHtml(res.name)}</span>
+                    <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="vendor-link ${compact ? 'order-3' : ''} -my-2 -mr-2.5 h-9 w-9 shrink-0 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 text-base" title="Open ${escapeHtml(res.name)} status page" aria-label="Open ${escapeHtml(res.name)} status page">↗</a>
                 </div>
-                <div class="flex items-center mt-3">
+                <div class="flex items-center ${compact ? 'order-2 sm:mt-3' : 'mt-3'}">
                     <span class="h-2.5 w-2.5 rounded-full ${c.dot} mr-2 shrink-0 ${res.rank >= 4 ? 'pulse-red' : ''}" aria-hidden="true"></span>
-                    <span class="${c.text} font-mono text-sm font-bold uppercase tracking-wide">${escapeHtml(res.status)}</span>
+                    <span class="${c.text} font-mono ${compact ? 'text-xs sm:text-sm' : 'text-sm'} font-bold uppercase tracking-wide">${escapeHtml(res.status)}</span>
                 </div>
                 ${headlineHtml}
                 ${affectedHtml}
             </div>
-            <div class="flex justify-between gap-2 text-xs font-mono text-slate-400 mt-4">
-                <span title="${res.updated ? escapeHtml(new Date(res.updated).toLocaleString()) : ''}">${footer}</span>
-                ${count ? `<span class="text-slate-500 shrink-0" title="Incidents in the history below">${count} ⌄</span>` : ""}
+            <div class="${!compact ? 'flex mt-4' : stale ? 'flex mt-1 mb-1 sm:mb-0 sm:mt-4' : 'hidden sm:flex mt-4'} flex-wrap justify-between gap-x-2 text-xs font-mono text-slate-400">
+                <span title="${escapeHtml(footerTitle)}">${footer}</span>
+                ${count ? `<span class="text-slate-400 shrink-0" title="Incidents in the history below">${count} incident${count > 1 ? "s" : ""}</span>` : ""}
             </div>
         </div>`;
 }
@@ -315,26 +300,26 @@ function renderTile(res) {
 function renderSkeleton() {
     $('status-container').innerHTML = vendors.map(v => `
         <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl min-h-[130px] animate-pulse">
-            <span class="text-sm font-black uppercase text-slate-500 tracking-wider">${escapeHtml(v.name)}</span>
+            <span class="text-sm font-black uppercase text-slate-400 tracking-wider">${escapeHtml(v.name)}</span>
             <div class="mt-4 h-3 w-28 rounded bg-slate-800"></div>
             <div class="mt-8 h-2 w-20 rounded bg-slate-800"></div>
         </div>`).join('');
     $('history-container').innerHTML =
-        `<div class="p-8 text-center text-slate-500 italic text-sm">Loading incidents…</div>`;
+        `<div class="p-8 text-center text-slate-400 italic text-sm">Loading incidents…</div>`;
 }
 
 function incidentRow(inc, timeText, older = false) {
     const badge = INCIDENT_BADGE[inc.status];
     return `
-        <a href="${escapeHtml(inc.url)}" target="_blank" rel="noopener noreferrer" class="block p-4 hover:bg-slate-800/40 transition-colors group no-underline ${older ? "opacity-60" : ""}"
+        <a href="${escapeHtml(inc.url)}" target="_blank" rel="noopener noreferrer" class="block p-4 hover:bg-slate-800/40 transition-colors group no-underline ${older ? "opacity-80" : ""}"
            ${older ? `title="Open ${OLDER_AFTER_DAYS}+ days and not a major outage: doesn't affect the tile color or alerts"` : ""}>
-            <div class="flex justify-between items-center gap-2 mb-1">
+            <div class="flex flex-wrap justify-between items-center gap-x-2 mb-1">
                 <span class="text-xs font-bold text-blue-300 uppercase tracking-wide">${escapeHtml(inc.vendor)}</span>
-                <span class="text-xs font-mono text-slate-400 shrink-0">${escapeHtml(timeText)}</span>
+                <span class="text-xs font-mono text-slate-400">${escapeHtml(timeText)}</span>
             </div>
             <p class="text-slate-200 group-hover:text-white font-medium text-sm leading-snug">
                 ${badge ? `<span class="inline-block align-middle mr-2 px-2 py-0.5 rounded-full border text-[11px] font-bold uppercase tracking-wide ${badge.cls}">${badge.label}</span>` : ''}${escapeHtml(inc.title)}
-                <span class="text-slate-500 group-hover:text-slate-300 text-xs" aria-hidden="true">↗</span>
+                <span class="text-slate-400 group-hover:text-slate-300 text-xs" aria-hidden="true">↗</span>
             </p>
         </a>`;
 }
@@ -373,7 +358,7 @@ function renderHistory(results) {
     const olderNote = older.length ? `
         <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <span>${older.length} older minor incident${older.length > 1 ? "s" : ""} ${showOlder ? "shown" : "hidden"}
-                <span class="text-slate-500">· open ${OLDER_AFTER_DAYS}+ days, not a major outage, so not counted in the status</span></span>
+                <span class="text-slate-400">· open ${OLDER_AFTER_DAYS}+ days, not a major outage, so not counted in the status</span></span>
             <button type="button" id="toggle-older" aria-expanded="${showOlder}" class="px-2 py-1 rounded-full bg-slate-800 text-slate-200 hover:bg-slate-700">${showOlder ? "Hide" : "Show"}</button>
         </div>` : "";
     const rows = list.map(inc => incidentRow(inc, formatDate(inc.time)));
@@ -383,7 +368,29 @@ function renderHistory(results) {
         : `<div class="p-8 text-center text-slate-400 italic text-sm">${escapeHtml(empty)}</div>`) + olderNote;
 }
 
+// Rendering replaces the tiles and lists, which would drop keyboard focus. This puts it back on
+// the same tile, link or button, so Tab carries on from where the person was.
+function keepFocus(render) {
+    const el = document.activeElement;
+    const area = el && el.closest('#status-container, #history-section, #maintenance-section');
+    let find = null;
+    if (area) {
+        const tile = el.closest('.tile');
+        const same = tile
+            ? n => n.closest('.tile')?.dataset.key === tile.dataset.key && n.matches('.vendor-link') === el.matches('.vendor-link')
+            : el.id ? n => n.id === el.id
+            : n => n.href && n.href === el.href;
+        find = () => [...area.querySelectorAll('.tile, a, button')].find(same);
+    }
+    render();
+    if (area && !el.isConnected) (find() || (area.id === 'history-section' ? $('history-title') : null))?.focus({ preventScroll: true });
+}
+
 function renderDashboard(results) {
+    keepFocus(() => renderAll(results));
+}
+
+function renderAll(results) {
     renderBanner(results);
     updateTab(results);
 
@@ -419,7 +426,7 @@ $('status-container').addEventListener('keydown', e => {
 $('history-container').addEventListener('click', e => {
     if (!e.target.closest('#toggle-older')) return;
     showOlder = !showOlder;
-    if (lastResults) renderHistory(lastResults);
+    if (lastResults) keepFocus(() => renderHistory(lastResults));
 });
 $('history-filter').addEventListener('click', e => {
     if (e.target.closest('#clear-filter')) toggleFilter(filterKey);
@@ -427,7 +434,7 @@ $('history-filter').addEventListener('click', e => {
 $('hide-resolved').addEventListener('change', e => {
     hideResolved = e.target.checked;
     localStorage.setItem("hideResolved", hideResolved ? "on" : "off");
-    if (lastResults) renderHistory(lastResults);
+    if (lastResults) keepFocus(() => renderHistory(lastResults));
 });
 $('alerts-btn').addEventListener('click', toggleAlerts);
 $('refresh-btn').addEventListener('click', fetchAllData);

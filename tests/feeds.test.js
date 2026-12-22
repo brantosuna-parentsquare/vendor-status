@@ -51,7 +51,7 @@ test("aws through the proxy when asked", async () => {
     assert.equal(calls[0].url, "https://relay.test/");
 });
 
-test("errors become Fetch Error tiles, not exceptions", async () => {
+test("errors become Couldn't check tiles, not exceptions", async () => {
     mockFetch({});
     const snap = await readAll(VENDORS);
     for (const v of VENDORS) {

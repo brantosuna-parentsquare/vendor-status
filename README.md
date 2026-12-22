@@ -1,13 +1,14 @@
-# PSQ Vendor Health Dashboard
+# Vendor Health Dashboard
 
 A single-page dashboard (`index.html`, served by GitHub Pages) showing the status of the vendors we depend on.
 
 - The page reads each vendor's status **live** in the browser every 5 minutes, and right away when you come back to the tab.
-- When a live check fails, the page uses the **Cloudflare Worker's** snapshot (`worker/`), which checks every vendor every 5 minutes and also sends the **Slack alerts**. Those tiles say "via relay". See [`worker/README.md`](worker/README.md).
-- When the Worker can't be reached either, the page uses `data.json`, a backup written hourly by `.github/workflows/fetch-status.yml` (only committed when something changed). Those tiles say "backup".
+- When a live check fails, the page uses the **Cloudflare Worker's** snapshot (`worker/`), which checks every vendor every 5 minutes and also sends the **Slack alerts**. See [`worker/README.md`](worker/README.md).
+- When the Worker can't be reached either, the page uses `data.json`, a backup written hourly by `.github/workflows/fetch-status.yml` (only committed when something changed, or every 6 hours to refresh the check times).
+- Tiles say when their data was last checked, with a warning when it's more than 30 minutes old. Hover that text to see which of the three sources it came from. The banner is only green when every vendor could be checked.
 - **`vendors.json` is the single list of vendors.** The page, the Worker and the workflow all read it.
 - **`js/feeds.js` holds the feed readers and status rules**, shared by all three.
-- **Your connection**: a "Run speed test" button below the tiles measures download, upload, latency and jitter from the viewer's browser to Cloudflare's network (or M-Lab's, as a backup when Cloudflare is down), so they can tell whether a slow vendor is really their own internet. See [Speed test](#speed-test).
+- **Your connection**: a "Run speed test" button at the bottom of the page measures download, upload, latency and jitter from the viewer's browser to Cloudflare's network (or M-Lab's, as a backup when Cloudflare is down), so they can tell whether a slow vendor is really their own internet. See [Speed test](#speed-test).
 - Click a tile to show only that vendor's incidents. Upcoming maintenance from Statuspage vendors is listed beside the history on wide screens (below it on narrow ones).
 
 ## Files
@@ -16,6 +17,7 @@ A single-page dashboard (`index.html`, served by GitHub Pages) showing the statu
 |---|---|
 | `index.html` | The page layout |
 | `js/app.js` | The page's behaviour: loading, tiles, history, alerts |
+| `js/summary.js` | The summary line in the banner |
 | `js/feeds.js` | Feed readers and status rules (shared) |
 | `js/speedtest.js` | The "Your connection" speed test panel |
 | `js/browser-check.js` | The browser update check in that panel |

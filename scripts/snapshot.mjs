@@ -2,10 +2,13 @@
 // the live check and the Worker's snapshot fail. Run by the "Sync Vendor Status" workflow.
 //
 // Usage: node scripts/snapshot.mjs [vendors.json] [data.json]
-// Leaves data.json untouched when nothing but timestamps changed, so the workflow
-// doesn't commit a new copy every run.
+// Each vendor's "updated" is when it was last checked successfully. When nothing but those times
+// changed, data.json is only rewritten every REFRESH_HOURS, so the workflow doesn't commit a new
+// copy every run but the page never shows recently checked data as days old.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { readAll } from "../js/feeds.js";
+
+const REFRESH_HOURS = 6;
 
 const [vendorsPath = "vendors.json", outPath = "data.json"] = process.argv.slice(2);
 const vendors = JSON.parse(readFileSync(vendorsPath, "utf8"));
@@ -26,13 +29,16 @@ for (const v of vendors) {
     }
 }
 
-// Compare without the "updated" stamps; keep the old stamp for unchanged vendors.
+// Compare without the "updated" stamps.
 const strip = d => JSON.stringify(d, (k, val) => (k === "updated" ? undefined : val));
 let changed = !previous || !previous.vendors;
 for (const v of vendors) {
     const before = prevVendors[v.key];
-    if (before && strip(before) === strip(snapshot.vendors[v.key])) snapshot.vendors[v.key] = before;
-    else changed = true;
+    const now = snapshot.vendors[v.key];
+    if (!before || strip(before) !== strip(now)) changed = true;
+    // Same status, but the saved check time is getting old. (A failed check keeps its old copy
+    // and time, so a vendor that keeps failing doesn't cause a rewrite.)
+    else if (!now.error && now.updated !== before.updated && !(Date.parse(now.updated) - Date.parse(before.updated) < REFRESH_HOURS * 36e5)) changed = true;
 }
 if (previous && previous.vendors && Object.keys(prevVendors).some(k => !(k in snapshot.vendors))) changed = true;
 
@@ -40,7 +46,7 @@ if (changed) {
     writeFileSync(outPath, JSON.stringify(snapshot, null, 2) + "\n");
     console.log(`Wrote ${outPath}`);
 } else {
-    console.log("No status changes; data.json left as is.");
+    console.log("No status changes, and the last check times are recent; data.json left as is.");
 }
 
 function safeParse(text) {
