@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T08:59:14.590Z",
+  "updated": "2026-12-22T16:51:30.266Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -56,6 +56,16 @@
       "description": "All Systems Operational",
       "components": [],
       "incidents": [
+        {
+          "id": "l8lk2p2v9sgr",
+          "name": "Service Degradation Affecting ZoomMate in US Region",
+          "status": "monitoring",
+          "impact": "none",
+          "time": "2026-12-22T08:47:44.435-08:00",
+          "components": [
+            "ZoomMate"
+          ]
+        },
         {
           "id": "ynlgp6grmqp1",
           "name": "Service degradation caused call drops for Zoom Contact Center and Zoom Phone in the Europe region",
@@ -138,7 +148,7 @@
           ]
         }
       ],
-      "updated": "2026-12-22T01:29:28.904Z"
+      "updated": "2026-12-22T16:51:29.875Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -165,17 +175,17 @@
           "group": false
         },
         {
-          "name": "Atlanta, United States - (ATL)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Bangkok, Thailand - (BKK)",
           "status": "under_maintenance",
           "group": false
         },
         {
           "name": "Belo Horizonte, Brazil - (CNF)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Beirut, Lebanon - (BEY)",
           "status": "under_maintenance",
           "group": false
         },
@@ -190,6 +200,11 @@
           "group": false
         },
         {
+          "name": "Changde, China - (CGD)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Gaborone, Botswana - (GBE)",
           "status": "under_maintenance",
           "group": false
@@ -201,11 +216,6 @@
         },
         {
           "name": "Lagos, Nigeria - (LOS)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Curitiba, Brazil - (CWB)",
           "status": "under_maintenance",
           "group": false
         },
@@ -265,9 +275,14 @@
           "group": true
         },
         {
-          "name": "Tunis, Tunisia - (TUN)",
+          "name": "Hengshui, China - (SJW)",
           "status": "under_maintenance",
           "group": false
+        },
+        {
+          "name": "Middle East",
+          "status": "under_maintenance",
+          "group": true
         },
         {
           "name": "Hong Kong - (HKG)",
@@ -297,11 +312,6 @@
         {
           "name": "Johor Bahru, Malaysia - (JHB)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Kaohsiung City - (KHH)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -341,11 +351,6 @@
         },
         {
           "name": "Manila, Philippines - (MNL)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Mumbai, India - (BOM)",
           "status": "under_maintenance",
           "group": false
         },
@@ -420,6 +425,11 @@
           "group": false
         },
         {
+          "name": "Guiyang, China - (KWE)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Changzhou, China - (CZX)",
           "status": "partial_outage",
           "group": false
@@ -451,6 +461,11 @@
         },
         {
           "name": "Luoyang, China - (LYA)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Anshun, China - (AVA)",
           "status": "partial_outage",
           "group": false
         },
@@ -581,16 +596,6 @@
           ]
         },
         {
-          "id": "v7x1svm4k0n6",
-          "name": "AI Gateway Meta models returning 503 errors",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-15T16:23:22.215Z",
-          "components": [
-            "AI Gateway"
-          ]
-        },
-        {
           "id": "opouehn312z5",
           "name": "Cloudflare Workers API Error",
           "status": "resolved",
@@ -602,16 +607,6 @@
         }
       ],
       "maintenances": [
-        {
-          "id": "62c8rpfwja90",
-          "name": "ORD (Chicago) on 2026-12-22",
-          "status": "scheduled",
-          "start": "2026-12-22T09:30:00.000Z",
-          "end": "2026-12-22T13:30:00.000Z",
-          "components": [
-            "Chicago, United States - (ORD)"
-          ]
-        },
         {
           "id": "9i7eut7zndcb",
           "name": "NRT (Tokyo) on 2026-12-22",
@@ -653,16 +648,6 @@
           ]
         },
         {
-          "id": "sstcjw28byuk",
-          "name": "KBP (Kyiv) on 2026-12-23",
-          "status": "scheduled",
-          "start": "2026-12-23T01:00:00.000Z",
-          "end": "2026-12-23T07:00:00.000Z",
-          "components": [
-            "Kyiv, Ukraine - (KBP)"
-          ]
-        },
-        {
           "id": "w3rmvetkm4ij",
           "name": "EWR (Newark) on 2026-12-23",
           "status": "scheduled",
@@ -691,39 +676,9 @@
           "components": [
             "Gothenburg, Sweden - (GOT)"
           ]
-        },
-        {
-          "id": "egghmbnkijt4",
-          "name": "BOM (Mumbai) on 2026-12-22",
-          "status": "in_progress",
-          "start": "2026-12-22T08:45:00.000Z",
-          "end": "2026-12-22T10:45:00.000Z",
-          "components": [
-            "Mumbai, India - (BOM)"
-          ]
-        },
-        {
-          "id": "3y8xaew2yp8x",
-          "name": "ATL (Atlanta) on 2026-12-22",
-          "status": "in_progress",
-          "start": "2026-12-22T08:00:00.000Z",
-          "end": "2026-12-22T09:30:00.000Z",
-          "components": [
-            "Atlanta, United States - (ATL)"
-          ]
-        },
-        {
-          "id": "54frper8fm1k",
-          "name": "CWB (Curitiba) on 2026-12-22",
-          "status": "in_progress",
-          "start": "2026-12-22T04:00:00.000Z",
-          "end": "2026-12-22T10:00:00.000Z",
-          "components": [
-            "Curitiba, Brazil - (CWB)"
-          ]
         }
       ],
-      "updated": "2026-12-22T08:59:14.546Z"
+      "updated": "2026-12-22T16:51:29.978Z"
     },
     "gcp": {
       "incidents": [],
@@ -737,20 +692,9 @@
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
-      "incidents": [
-        {
-          "id": "80myqd3ppj1k",
-          "name": "Degraded user search and mentions in Jira, JSM and Confluence",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-15T11:52:08.235Z",
-          "components": [
-            "Create and edit"
-          ]
-        }
-      ],
+      "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-17T15:35:04.277Z"
+      "updated": "2026-12-22T16:51:30.103Z"
     },
     "claude": {
       "indicator": "none",
