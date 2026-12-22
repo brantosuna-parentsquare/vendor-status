@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T16:51:30.266Z",
+  "updated": "2026-12-22T20:49:59.604Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-16T17:59:42.206Z"
+      "updated": "2026-12-22T20:49:59.122Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-17T22:50:23.271Z"
+      "updated": "2026-12-22T20:49:59.116Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-21T19:03:21.798Z"
+      "updated": "2026-12-22T20:49:59.184Z"
     },
     "asana": {
       "indicator": "none",
@@ -49,7 +49,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-16T17:59:42.431Z"
+      "updated": "2026-12-22T20:49:59.259Z"
     },
     "zoom": {
       "indicator": "none",
@@ -59,7 +59,7 @@
         {
           "id": "l8lk2p2v9sgr",
           "name": "Service Degradation Affecting ZoomMate in US Region",
-          "status": "monitoring",
+          "status": "resolved",
           "impact": "none",
           "time": "2026-12-22T08:47:44.435-08:00",
           "components": [
@@ -108,16 +108,6 @@
           ]
         },
         {
-          "id": "4pdgpnr84hfs",
-          "name": "Service Degradation Affecting Inbound Calls for a subset of users with Zoom Contact Center",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-15T09:48:06.000-08:00",
-          "components": [
-            "Zoom Contact Center"
-          ]
-        },
-        {
           "id": "n6t0tqnx4cvd",
           "name": "Service Degradation Affecting Outbound Calling for a Subset of Users in Argentina",
           "status": "resolved",
@@ -148,7 +138,7 @@
           ]
         }
       ],
-      "updated": "2026-12-22T16:51:29.875Z"
+      "updated": "2026-12-22T20:49:59.294Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -185,11 +175,6 @@
           "group": false
         },
         {
-          "name": "Beirut, Lebanon - (BEY)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Hagatna, Guam - (GUM)",
           "status": "partial_outage",
           "group": false
@@ -197,11 +182,6 @@
         {
           "name": "Sydney, Australia - (SYD)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Changde, China - (CGD)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -216,11 +196,6 @@
         },
         {
           "name": "Lagos, Nigeria - (LOS)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Luanda, Angola - (LAD)",
           "status": "under_maintenance",
           "group": false
         },
@@ -276,13 +251,8 @@
         },
         {
           "name": "Hengshui, China - (SJW)",
-          "status": "under_maintenance",
+          "status": "partial_outage",
           "group": false
-        },
-        {
-          "name": "Middle East",
-          "status": "under_maintenance",
-          "group": true
         },
         {
           "name": "Hong Kong - (HKG)",
@@ -320,6 +290,16 @@
           "group": false
         },
         {
+          "name": "Karachi, Pakistan - (KHI)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Rio de Janeiro, Brazil - (GIG)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
           "group": false
@@ -336,11 +316,6 @@
         },
         {
           "name": "Richmond, United States - (RIC)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Sorocaba, Brazil - (SOD)",
           "status": "partial_outage",
           "group": false
         },
@@ -425,12 +400,12 @@
           "group": false
         },
         {
-          "name": "Guiyang, China - (KWE)",
+          "name": "Changzhou, China - (CZX)",
           "status": "partial_outage",
           "group": false
         },
         {
-          "name": "Changzhou, China - (CZX)",
+          "name": "Yangquan, China - (TYN)",
           "status": "partial_outage",
           "group": false
         },
@@ -442,6 +417,11 @@
         {
           "name": "Baoji, China - (XIY)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Taizhou, China - (HYN)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -461,11 +441,6 @@
         },
         {
           "name": "Luoyang, China - (LYA)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Anshun, China - (AVA)",
           "status": "partial_outage",
           "group": false
         },
@@ -594,29 +569,9 @@
             "Chicago, United States - (ORD)",
             "R2"
           ]
-        },
-        {
-          "id": "opouehn312z5",
-          "name": "Cloudflare Workers API Error",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-15T18:34:23.270Z",
-          "components": [
-            "Workers"
-          ]
         }
       ],
       "maintenances": [
-        {
-          "id": "9i7eut7zndcb",
-          "name": "NRT (Tokyo) on 2026-12-22",
-          "status": "scheduled",
-          "start": "2026-12-22T17:00:00.000Z",
-          "end": "2026-12-22T19:00:00.000Z",
-          "components": [
-            "Tokyo, Japan - (NRT)"
-          ]
-        },
         {
           "id": "41f1zummjtqd",
           "name": "VNO (Vilnius) on 2026-12-22",
@@ -648,16 +603,6 @@
           ]
         },
         {
-          "id": "w3rmvetkm4ij",
-          "name": "EWR (Newark) on 2026-12-23",
-          "status": "scheduled",
-          "start": "2026-12-23T06:00:00.000Z",
-          "end": "2026-12-23T15:00:00.000Z",
-          "components": [
-            "Newark, United States - (EWR)"
-          ]
-        },
-        {
           "id": "dd356gsf08do",
           "name": "SJC (San Jose) on 2026-12-23",
           "status": "scheduled",
@@ -678,15 +623,15 @@
           ]
         }
       ],
-      "updated": "2026-12-22T16:51:29.978Z"
+      "updated": "2026-12-22T20:49:59.596Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-15T14:13:57.793Z"
+      "updated": "2026-12-22T20:49:59.356Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-15T14:13:57.765Z"
+      "updated": "2026-12-22T20:49:59.345Z"
     },
     "jira": {
       "indicator": "none",
@@ -694,7 +639,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-22T16:51:30.103Z"
+      "updated": "2026-12-22T20:49:59.409Z"
     },
     "claude": {
       "indicator": "none",
@@ -726,7 +671,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-21T19:03:22.491Z"
+      "updated": "2026-12-22T20:49:59.452Z"
     },
     "aws": {
       "events": [
@@ -747,7 +692,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-15T14:13:57.979Z"
+      "updated": "2026-12-22T20:49:59.604Z"
     }
   }
 }
