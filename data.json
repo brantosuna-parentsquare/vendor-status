@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T19:03:22.700Z",
+  "updated": "2026-12-22T01:29:29.318Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -119,16 +119,6 @@
             "Calling (Inbound/Outbound)",
             "Voice (Inbound/Outbound)"
           ]
-        },
-        {
-          "id": "v3tgxdp1pfn5",
-          "name": "Service Degradation Affecting a subset of users with ZVA",
-          "status": "resolved",
-          "impact": "none",
-          "time": "2026-12-14T14:21:53.294-08:00",
-          "components": [
-            "Zoom Virtual Agent"
-          ]
         }
       ],
       "maintenances": [
@@ -148,7 +138,7 @@
           ]
         }
       ],
-      "updated": "2026-12-21T19:03:22.148Z"
+      "updated": "2026-12-22T01:29:28.904Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -187,11 +177,6 @@
         {
           "name": "Hagatna, Guam - (GUM)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Dar es Salaam, Tanzania - (DAR)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -255,11 +240,6 @@
           "group": false
         },
         {
-          "name": "Ouagadougou, Burkina Faso - (OUA)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Asia",
           "status": "partial_outage",
           "group": true
@@ -275,9 +255,24 @@
           "group": true
         },
         {
+          "name": "Tunis, Tunisia - (TUN)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Hong Kong - (HKG)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Oceania",
           "status": "partial_outage",
           "group": true
+        },
+        {
+          "name": "Kinshasa, Congo - Kinshasa - (FIH)",
+          "status": "partial_outage",
+          "group": false
         },
         {
           "name": "Jinan, China - (TNA)",
@@ -286,6 +281,11 @@
         },
         {
           "name": "Porto Alegre, Brazil - (POA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Moscow, Russia - (DME)",
           "status": "under_maintenance",
           "group": false
         },
@@ -341,6 +341,11 @@
         },
         {
           "name": "Tirana, Albania - (TIA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Vienna, Austria - (VIE)",
           "status": "under_maintenance",
           "group": false
         },
@@ -441,16 +446,6 @@
         },
         {
           "name": "Luoyang, China - (LYA)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Astana, Kazakhstan - (NQZ)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "“Jaipur”, India - (JAI)",
           "status": "partial_outage",
           "group": false
         },
@@ -603,26 +598,6 @@
       ],
       "maintenances": [
         {
-          "id": "8i3cr1ukaein",
-          "name": "NQZ (Astana) on 2026-12-21",
-          "status": "scheduled",
-          "start": "2026-12-21T20:30:00.000Z",
-          "end": "2026-12-22T00:30:00.000Z",
-          "components": [
-            "Astana, Kazakhstan - (NQZ)"
-          ]
-        },
-        {
-          "id": "fcmxa9hhevi7",
-          "name": "VIE (Vienna) on 2026-12-22",
-          "status": "scheduled",
-          "start": "2026-12-22T00:30:00.000Z",
-          "end": "2026-12-22T06:30:00.000Z",
-          "components": [
-            "Vienna, Austria - (VIE)"
-          ]
-        },
-        {
           "id": "54frper8fm1k",
           "name": "CWB (Curitiba) on 2026-12-22",
           "status": "scheduled",
@@ -633,6 +608,16 @@
           ]
         },
         {
+          "id": "g0zjho6q98fh",
+          "name": "BOM (Mumbai) on 2026-12-22",
+          "status": "scheduled",
+          "start": "2026-12-22T06:45:00.000Z",
+          "end": "2026-12-22T08:45:00.000Z",
+          "components": [
+            "Mumbai, India - (BOM)"
+          ]
+        },
+        {
           "id": "3y8xaew2yp8x",
           "name": "ATL (Atlanta) on 2026-12-22",
           "status": "scheduled",
@@ -640,6 +625,16 @@
           "end": "2026-12-22T09:30:00.000Z",
           "components": [
             "Atlanta, United States - (ATL)"
+          ]
+        },
+        {
+          "id": "egghmbnkijt4",
+          "name": "BOM (Mumbai) on 2026-12-22",
+          "status": "scheduled",
+          "start": "2026-12-22T08:45:00.000Z",
+          "end": "2026-12-22T10:45:00.000Z",
+          "components": [
+            "Mumbai, India - (BOM)"
           ]
         },
         {
@@ -663,6 +658,16 @@
           ]
         },
         {
+          "id": "18iv3tjsi3kc",
+          "name": "BCN (Barcelona) on 2026-12-23",
+          "status": "scheduled",
+          "start": "2026-12-23T01:00:00.000Z",
+          "end": "2026-12-23T03:00:00.000Z",
+          "components": [
+            "Barcelona, Spain - (BCN)"
+          ]
+        },
+        {
           "id": "sstcjw28byuk",
           "name": "KBP (Kyiv) on 2026-12-23",
           "status": "scheduled",
@@ -670,6 +675,16 @@
           "end": "2026-12-23T07:00:00.000Z",
           "components": [
             "Kyiv, Ukraine - (KBP)"
+          ]
+        },
+        {
+          "id": "w3rmvetkm4ij",
+          "name": "EWR (Newark) on 2026-12-23",
+          "status": "scheduled",
+          "start": "2026-12-23T06:00:00.000Z",
+          "end": "2026-12-23T15:00:00.000Z",
+          "components": [
+            "Newark, United States - (EWR)"
           ]
         },
         {
@@ -691,9 +706,29 @@
           "components": [
             "Gothenburg, Sweden - (GOT)"
           ]
+        },
+        {
+          "id": "fcmxa9hhevi7",
+          "name": "VIE (Vienna) on 2026-12-22",
+          "status": "in_progress",
+          "start": "2026-12-22T00:30:00.000Z",
+          "end": "2026-12-22T06:30:00.000Z",
+          "components": [
+            "Vienna, Austria - (VIE)"
+          ]
+        },
+        {
+          "id": "5w6cvi8qzcbz",
+          "name": "DME (Moscow) on 2026-12-22",
+          "status": "in_progress",
+          "start": "2026-12-22T00:15:00.000Z",
+          "end": "2026-12-22T06:00:00.000Z",
+          "components": [
+            "Moscow, Russia - (DME)"
+          ]
         }
       ],
-      "updated": "2026-12-21T19:03:22.306Z"
+      "updated": "2026-12-22T01:29:29.000Z"
     },
     "gcp": {
       "incidents": [],
