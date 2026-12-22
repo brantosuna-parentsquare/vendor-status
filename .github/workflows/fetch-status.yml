@@ -2,7 +2,7 @@ name: Sync Vendor Status
 
 # Backup copy of every vendor's status in data.json. The page reads vendors live, then falls
 # back to the Worker's 5-minute snapshot, and only uses data.json when both fail.
-# data.json is only committed when a vendor's status actually changed.
+# data.json is only committed when a vendor's status changed, or every 6 hours to refresh the check times.
 on:
   schedule:
     - cron: '17 * * * *'   # hourly (GitHub often runs scheduled jobs late, which is fine for a backup)

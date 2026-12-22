@@ -231,7 +231,7 @@ export function initSpeedTest(root, { getCloudflare = () => null } = {}) {
             const el = $(`[data-st-value="${m.key}"]`);
             const text = m.fmt(vals[m.key]);
             el.textContent = text ?? (running ? "…" : "—");
-            el.classList.toggle("text-slate-500", text == null);
+            el.classList.toggle("text-slate-400", text == null);
             el.classList.toggle("text-white", text != null);
         }
     }

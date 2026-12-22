@@ -6,7 +6,7 @@
    page reads it through the Worker, which adds CORS headers and converts AWS's UTF-16 to plain JSON.
 2. **5-minute check** (`GET /status`): every 5 minutes the Worker checks every vendor in
    `vendors.json` and saves the result in a KV namespace. The page uses this snapshot for any vendor
-   it can't read live, and labels those tiles "via relay".
+   it can't read live.
 3. **Slack alerts**: when a vendor reaches Incident level or gets worse, or recovers, the Worker
    posts to a Slack channel. This works even when nobody has the dashboard open.
 
