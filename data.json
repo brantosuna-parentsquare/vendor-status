@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T20:49:59.604Z",
+  "updated": "2026-12-22T22:02:05.008Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-22T20:49:59.122Z"
+      "updated": "2026-12-22T22:02:04.411Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-22T20:49:59.116Z"
+      "updated": "2026-12-22T22:02:04.295Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-22T20:49:59.184Z"
+      "updated": "2026-12-22T22:02:04.275Z"
     },
     "asana": {
       "indicator": "none",
@@ -49,7 +49,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-22T20:49:59.259Z"
+      "updated": "2026-12-22T22:02:04.566Z"
     },
     "zoom": {
       "indicator": "none",
@@ -138,7 +138,7 @@
           ]
         }
       ],
-      "updated": "2026-12-22T20:49:59.294Z"
+      "updated": "2026-12-22T22:02:04.518Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -251,7 +251,7 @@
         },
         {
           "name": "Hengshui, China - (SJW)",
-          "status": "partial_outage",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -335,6 +335,11 @@
           "group": false
         },
         {
+          "name": "Vilnius, Lithuania - (VNO)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Sioux Falls, United States - (FSD)",
           "status": "under_maintenance",
           "group": false
@@ -390,6 +395,11 @@
           "group": false
         },
         {
+          "name": "Email Sending",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
           "name": "WARP",
           "status": "degraded_performance",
           "group": false
@@ -405,7 +415,7 @@
           "group": false
         },
         {
-          "name": "Yangquan, China - (TYN)",
+          "name": "Zhengzhou, China - (CGO)",
           "status": "partial_outage",
           "group": false
         },
@@ -417,11 +427,6 @@
         {
           "name": "Baoji, China - (XIY)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Taizhou, China - (HYN)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -451,6 +456,16 @@
         }
       ],
       "incidents": [
+        {
+          "id": "ajr2y78eq34b",
+          "name": "Cloudflare Email Sending Setup Issues",
+          "status": "investigating",
+          "impact": "minor",
+          "time": "2026-12-22T21:01:56.301Z",
+          "components": [
+            "Email Sending"
+          ]
+        },
         {
           "id": "qknwl1v68721",
           "name": "Incorrect geo location for some Cloudflare WARP users",
@@ -573,16 +588,6 @@
       ],
       "maintenances": [
         {
-          "id": "41f1zummjtqd",
-          "name": "VNO (Vilnius) on 2026-12-22",
-          "status": "scheduled",
-          "start": "2026-12-22T22:00:00.000Z",
-          "end": "2026-12-23T06:00:00.000Z",
-          "components": [
-            "Vilnius, Lithuania - (VNO)"
-          ]
-        },
-        {
           "id": "2qxk0ebu6057",
           "name": "VIE (Vienna) on 2026-12-23",
           "status": "scheduled",
@@ -621,17 +626,27 @@
           "components": [
             "Gothenburg, Sweden - (GOT)"
           ]
+        },
+        {
+          "id": "41f1zummjtqd",
+          "name": "VNO (Vilnius) on 2026-12-22",
+          "status": "in_progress",
+          "start": "2026-12-22T22:00:00.000Z",
+          "end": "2026-12-23T06:00:00.000Z",
+          "components": [
+            "Vilnius, Lithuania - (VNO)"
+          ]
         }
       ],
-      "updated": "2026-12-22T20:49:59.596Z"
+      "updated": "2026-12-22T22:02:04.760Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-22T20:49:59.356Z"
+      "updated": "2026-12-22T22:02:04.682Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-22T20:49:59.345Z"
+      "updated": "2026-12-22T22:02:04.611Z"
     },
     "jira": {
       "indicator": "none",
@@ -639,7 +654,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-22T20:49:59.409Z"
+      "updated": "2026-12-22T22:02:04.756Z"
     },
     "claude": {
       "indicator": "none",
@@ -671,7 +686,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-22T20:49:59.452Z"
+      "updated": "2026-12-22T22:02:04.806Z"
     },
     "aws": {
       "events": [
@@ -692,7 +707,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-22T20:49:59.604Z"
+      "updated": "2026-12-22T22:02:05.008Z"
     }
   }
 }
