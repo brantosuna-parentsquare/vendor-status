@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T22:02:05.008Z",
+  "updated": "2026-12-23T02:26:50.112Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-22T22:02:04.411Z"
+      "updated": "2026-12-23T02:26:49.467Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-22T22:02:04.295Z"
+      "updated": "2026-12-23T02:26:49.528Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-22T22:02:04.275Z"
+      "updated": "2026-12-23T02:26:49.540Z"
     },
     "asana": {
       "indicator": "none",
@@ -49,7 +49,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-22T22:02:04.566Z"
+      "updated": "2026-12-23T02:26:49.747Z"
     },
     "zoom": {
       "indicator": "none",
@@ -138,7 +138,7 @@
           ]
         }
       ],
-      "updated": "2026-12-22T22:02:04.518Z"
+      "updated": "2026-12-23T02:26:49.851Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -157,6 +157,11 @@
         {
           "name": "Arica, Chile - (ARI)",
           "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Barcelona, Spain - (BCN)",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -250,11 +255,6 @@
           "group": true
         },
         {
-          "name": "Hengshui, China - (SJW)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Hong Kong - (HKG)",
           "status": "under_maintenance",
           "group": false
@@ -287,11 +287,6 @@
         {
           "name": "Norfolk, United States - (ORF)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Karachi, Pakistan - (KHI)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -331,6 +326,11 @@
         },
         {
           "name": "Tirana, Albania - (TIA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Vienna, Austria - (VIE)",
           "status": "under_maintenance",
           "group": false
         },
@@ -380,7 +380,32 @@
           "group": false
         },
         {
+          "name": "AI Search",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
           "name": "Workers",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
+          "name": "Durable Objects",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
+          "name": "Artifacts",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
+          "name": "Containers",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
+          "name": "D1",
           "status": "degraded_performance",
           "group": false
         },
@@ -395,7 +420,12 @@
           "group": false
         },
         {
-          "name": "Email Sending",
+          "name": "Workers Assets",
+          "status": "degraded_performance",
+          "group": false
+        },
+        {
+          "name": "Workflows",
           "status": "degraded_performance",
           "group": false
         },
@@ -411,11 +441,6 @@
         },
         {
           "name": "Changzhou, China - (CZX)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Zhengzhou, China - (CGO)",
           "status": "partial_outage",
           "group": false
         },
@@ -457,13 +482,19 @@
       ],
       "incidents": [
         {
-          "id": "ajr2y78eq34b",
-          "name": "Cloudflare Email Sending Setup Issues",
+          "id": "h3h17rt2ph5g",
+          "name": "Durable Objects and Downstream Service Errors in Western North America",
           "status": "investigating",
           "impact": "minor",
-          "time": "2026-12-22T21:01:56.301Z",
+          "time": "2026-12-23T02:02:42.333Z",
           "components": [
-            "Email Sending"
+            "Durable Objects",
+            "Artifacts",
+            "AI Search",
+            "Containers",
+            "D1",
+            "Workers Assets",
+            "Workflows"
           ]
         },
         {
@@ -485,6 +516,16 @@
           "components": [
             "Workers",
             "Queues"
+          ]
+        },
+        {
+          "id": "ajr2y78eq34b",
+          "name": "Cloudflare Email Sending Setup Issues",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-22T21:01:56.301Z",
+          "components": [
+            "Email Sending"
           ]
         },
         {
@@ -588,26 +629,6 @@
       ],
       "maintenances": [
         {
-          "id": "2qxk0ebu6057",
-          "name": "VIE (Vienna) on 2026-12-23",
-          "status": "scheduled",
-          "start": "2026-12-23T00:00:00.000Z",
-          "end": "2026-12-23T06:00:00.000Z",
-          "components": [
-            "Vienna, Austria - (VIE)"
-          ]
-        },
-        {
-          "id": "18iv3tjsi3kc",
-          "name": "BCN (Barcelona) on 2026-12-23",
-          "status": "scheduled",
-          "start": "2026-12-23T01:00:00.000Z",
-          "end": "2026-12-23T03:00:00.000Z",
-          "components": [
-            "Barcelona, Spain - (BCN)"
-          ]
-        },
-        {
           "id": "dd356gsf08do",
           "name": "SJC (San Jose) on 2026-12-23",
           "status": "scheduled",
@@ -615,6 +636,16 @@
           "end": "2026-12-23T17:00:00.000Z",
           "components": [
             "San Jose, United States - (SJC)"
+          ]
+        },
+        {
+          "id": "spvyhmzss3ob",
+          "name": "YUL (Montréal) on 2026-12-23",
+          "status": "scheduled",
+          "start": "2026-12-23T10:00:00.000Z",
+          "end": "2026-12-23T12:00:00.000Z",
+          "components": [
+            "Montréal, Canada - (YUL)"
           ]
         },
         {
@@ -628,6 +659,26 @@
           ]
         },
         {
+          "id": "18iv3tjsi3kc",
+          "name": "BCN (Barcelona) on 2026-12-23",
+          "status": "in_progress",
+          "start": "2026-12-23T01:00:00.000Z",
+          "end": "2026-12-23T03:00:00.000Z",
+          "components": [
+            "Barcelona, Spain - (BCN)"
+          ]
+        },
+        {
+          "id": "2qxk0ebu6057",
+          "name": "VIE (Vienna) on 2026-12-23",
+          "status": "in_progress",
+          "start": "2026-12-23T00:00:00.000Z",
+          "end": "2026-12-23T06:00:00.000Z",
+          "components": [
+            "Vienna, Austria - (VIE)"
+          ]
+        },
+        {
           "id": "41f1zummjtqd",
           "name": "VNO (Vilnius) on 2026-12-22",
           "status": "in_progress",
@@ -638,15 +689,15 @@
           ]
         }
       ],
-      "updated": "2026-12-22T22:02:04.760Z"
+      "updated": "2026-12-23T02:26:49.880Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-22T22:02:04.682Z"
+      "updated": "2026-12-23T02:26:49.877Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-22T22:02:04.611Z"
+      "updated": "2026-12-23T02:26:49.875Z"
     },
     "jira": {
       "indicator": "none",
@@ -654,7 +705,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-22T22:02:04.756Z"
+      "updated": "2026-12-23T02:26:49.933Z"
     },
     "claude": {
       "indicator": "none",
@@ -686,7 +737,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-22T22:02:04.806Z"
+      "updated": "2026-12-23T02:26:50.004Z"
     },
     "aws": {
       "events": [
@@ -707,7 +758,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-22T22:02:05.008Z"
+      "updated": "2026-12-23T02:26:50.112Z"
     }
   }
 }
