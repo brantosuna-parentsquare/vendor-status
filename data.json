@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T02:26:50.112Z",
+  "updated": "2026-12-23T10:12:29.009Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T02:26:49.467Z"
+      "updated": "2026-12-23T10:12:28.373Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-23T02:26:49.528Z"
+      "updated": "2026-12-23T10:12:28.358Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T02:26:49.540Z"
+      "updated": "2026-12-23T10:12:28.388Z"
     },
     "asana": {
       "indicator": "none",
@@ -49,7 +49,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T02:26:49.747Z"
+      "updated": "2026-12-23T10:12:28.468Z"
     },
     "zoom": {
       "indicator": "none",
@@ -138,7 +138,7 @@
           ]
         }
       ],
-      "updated": "2026-12-23T02:26:49.851Z"
+      "updated": "2026-12-23T10:12:28.592Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -160,18 +160,8 @@
           "group": false
         },
         {
-          "name": "Barcelona, Spain - (BCN)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Annaba, Algeria - (AAE)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Bangkok, Thailand - (BKK)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -192,6 +182,11 @@
         {
           "name": "Gaborone, Botswana - (GBE)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Harare, Zimbabwe - (HRE)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -225,17 +220,17 @@
           "group": true
         },
         {
+          "name": "Istanbul, Turkey - (IST)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Latin America & the Caribbean",
           "status": "partial_outage",
           "group": true
         },
         {
           "name": "Guayaquil, Ecuador - (GYE)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Chengmai, China - (HAK)",
           "status": "under_maintenance",
           "group": false
         },
@@ -255,6 +250,11 @@
           "group": true
         },
         {
+          "name": "Hengshui, China - (SJW)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Hong Kong - (HKG)",
           "status": "under_maintenance",
           "group": false
@@ -271,6 +271,11 @@
         },
         {
           "name": "Jinan, China - (TNA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Montréal, Canada - (YUL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -325,17 +330,17 @@
           "group": false
         },
         {
+          "name": "San Jose, United States - (SJC)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Tirana, Albania - (TIA)",
           "status": "under_maintenance",
           "group": false
         },
         {
           "name": "Vienna, Austria - (VIE)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Vilnius, Lithuania - (VNO)",
           "status": "under_maintenance",
           "group": false
         },
@@ -380,32 +385,7 @@
           "group": false
         },
         {
-          "name": "AI Search",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
           "name": "Workers",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Durable Objects",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Artifacts",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Containers",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "D1",
           "status": "degraded_performance",
           "group": false
         },
@@ -417,16 +397,6 @@
         {
           "name": "Kochi, India - (COK)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Workers Assets",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Workflows",
-          "status": "degraded_performance",
           "group": false
         },
         {
@@ -482,22 +452,6 @@
       ],
       "incidents": [
         {
-          "id": "h3h17rt2ph5g",
-          "name": "Durable Objects and Downstream Service Errors in Western North America",
-          "status": "investigating",
-          "impact": "minor",
-          "time": "2026-12-23T02:02:42.333Z",
-          "components": [
-            "Durable Objects",
-            "Artifacts",
-            "AI Search",
-            "Containers",
-            "D1",
-            "Workers Assets",
-            "Workflows"
-          ]
-        },
-        {
           "id": "qknwl1v68721",
           "name": "Incorrect geo location for some Cloudflare WARP users",
           "status": "investigating",
@@ -516,6 +470,34 @@
           "components": [
             "Workers",
             "Queues"
+          ]
+        },
+        {
+          "id": "hbkppuwxmyjw",
+          "name": "Increased latency and cache purge delays in London, UK",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-23T03:12:47.401Z",
+          "components": [
+            "CDN/Cache",
+            "CDN Cache Purge",
+            "London, United Kingdom - (LHR)"
+          ]
+        },
+        {
+          "id": "h3h17rt2ph5g",
+          "name": "Durable Objects and Downstream Service Errors in Western North America",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-23T02:02:42.333Z",
+          "components": [
+            "Durable Objects",
+            "AI Search",
+            "Artifacts",
+            "Containers",
+            "D1",
+            "Workers Assets",
+            "Workflows"
           ]
         },
         {
@@ -614,40 +596,9 @@
           "impact": "minor",
           "time": "2026-12-16T16:20:39.338Z",
           "components": []
-        },
-        {
-          "id": "6owxhywx68cl",
-          "name": "R2 performance issues in Chicago, Illinois",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-16T08:09:20.991Z",
-          "components": [
-            "Chicago, United States - (ORD)",
-            "R2"
-          ]
         }
       ],
       "maintenances": [
-        {
-          "id": "dd356gsf08do",
-          "name": "SJC (San Jose) on 2026-12-23",
-          "status": "scheduled",
-          "start": "2026-12-23T09:00:00.000Z",
-          "end": "2026-12-23T17:00:00.000Z",
-          "components": [
-            "San Jose, United States - (SJC)"
-          ]
-        },
-        {
-          "id": "spvyhmzss3ob",
-          "name": "YUL (Montréal) on 2026-12-23",
-          "status": "scheduled",
-          "start": "2026-12-23T10:00:00.000Z",
-          "end": "2026-12-23T12:00:00.000Z",
-          "components": [
-            "Montréal, Canada - (YUL)"
-          ]
-        },
         {
           "id": "5z3l0i5ws5b1",
           "name": "GOT (Gothenburg) on 2026-12-23",
@@ -659,45 +610,35 @@
           ]
         },
         {
-          "id": "18iv3tjsi3kc",
-          "name": "BCN (Barcelona) on 2026-12-23",
+          "id": "spvyhmzss3ob",
+          "name": "YUL (Montréal) on 2026-12-23",
           "status": "in_progress",
-          "start": "2026-12-23T01:00:00.000Z",
-          "end": "2026-12-23T03:00:00.000Z",
+          "start": "2026-12-23T10:00:00.000Z",
+          "end": "2026-12-23T12:00:00.000Z",
           "components": [
-            "Barcelona, Spain - (BCN)"
+            "Montréal, Canada - (YUL)"
           ]
         },
         {
-          "id": "2qxk0ebu6057",
-          "name": "VIE (Vienna) on 2026-12-23",
+          "id": "dd356gsf08do",
+          "name": "SJC (San Jose) on 2026-12-23",
           "status": "in_progress",
-          "start": "2026-12-23T00:00:00.000Z",
-          "end": "2026-12-23T06:00:00.000Z",
+          "start": "2026-12-23T09:00:00.000Z",
+          "end": "2026-12-23T17:00:00.000Z",
           "components": [
-            "Vienna, Austria - (VIE)"
-          ]
-        },
-        {
-          "id": "41f1zummjtqd",
-          "name": "VNO (Vilnius) on 2026-12-22",
-          "status": "in_progress",
-          "start": "2026-12-22T22:00:00.000Z",
-          "end": "2026-12-23T06:00:00.000Z",
-          "components": [
-            "Vilnius, Lithuania - (VNO)"
+            "San Jose, United States - (SJC)"
           ]
         }
       ],
-      "updated": "2026-12-23T02:26:49.880Z"
+      "updated": "2026-12-23T10:12:28.652Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-23T02:26:49.877Z"
+      "updated": "2026-12-23T10:12:28.663Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-23T02:26:49.875Z"
+      "updated": "2026-12-23T10:12:28.649Z"
     },
     "jira": {
       "indicator": "none",
@@ -705,7 +646,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T02:26:49.933Z"
+      "updated": "2026-12-23T10:12:28.751Z"
     },
     "claude": {
       "indicator": "none",
@@ -737,7 +678,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T02:26:50.004Z"
+      "updated": "2026-12-23T10:12:28.847Z"
     },
     "aws": {
       "events": [
@@ -758,7 +699,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-23T02:26:50.112Z"
+      "updated": "2026-12-23T10:12:29.009Z"
     }
   }
 }
