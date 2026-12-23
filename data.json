@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T10:12:29.009Z",
+  "updated": "2026-12-23T17:24:20.358Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T10:12:28.373Z"
+      "updated": "2026-12-23T17:24:19.722Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-23T10:12:28.358Z"
+      "updated": "2026-12-23T17:24:19.791Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,27 +29,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T10:12:28.388Z"
+      "updated": "2026-12-23T17:24:19.740Z"
     },
     "asana": {
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
-      "incidents": [
-        {
-          "id": "zj6gycl1rsfz",
-          "name": "Partial APP and API outage",
-          "status": "resolved",
-          "impact": "major",
-          "time": "2026-12-16T15:02:31.026Z",
-          "components": [
-            "App",
-            "API"
-          ]
-        }
-      ],
+      "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T10:12:28.468Z"
+      "updated": "2026-12-23T17:24:19.840Z"
     },
     "zoom": {
       "indicator": "none",
@@ -138,7 +126,7 @@
           ]
         }
       ],
-      "updated": "2026-12-23T10:12:28.592Z"
+      "updated": "2026-12-23T17:24:19.961Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -166,6 +154,11 @@
         },
         {
           "name": "Belo Horizonte, Brazil - (CNF)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Beirut, Lebanon - (BEY)",
           "status": "under_maintenance",
           "group": false
         },
@@ -230,7 +223,7 @@
           "group": true
         },
         {
-          "name": "Guayaquil, Ecuador - (GYE)",
+          "name": "Chengmai, China - (HAK)",
           "status": "under_maintenance",
           "group": false
         },
@@ -255,6 +248,11 @@
           "group": false
         },
         {
+          "name": "Middle East",
+          "status": "under_maintenance",
+          "group": true
+        },
+        {
           "name": "Hong Kong - (HKG)",
           "status": "under_maintenance",
           "group": false
@@ -275,17 +273,17 @@
           "group": false
         },
         {
-          "name": "Montréal, Canada - (YUL)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Moscow, Russia - (DME)",
           "status": "under_maintenance",
           "group": false
         },
         {
           "name": "Johor Bahru, Malaysia - (JHB)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Saint-Denis, Réunion - (RUN)",
           "status": "partial_outage",
           "group": false
         },
@@ -588,57 +586,18 @@
           "components": [
             "R2"
           ]
-        },
-        {
-          "id": "228mnyxy3xlo",
-          "name": "Magic Transit packet loss in São Paulo",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-16T16:20:39.338Z",
-          "components": []
         }
       ],
-      "maintenances": [
-        {
-          "id": "5z3l0i5ws5b1",
-          "name": "GOT (Gothenburg) on 2026-12-23",
-          "status": "scheduled",
-          "start": "2026-12-23T23:00:00.000Z",
-          "end": "2026-12-24T06:00:00.000Z",
-          "components": [
-            "Gothenburg, Sweden - (GOT)"
-          ]
-        },
-        {
-          "id": "spvyhmzss3ob",
-          "name": "YUL (Montréal) on 2026-12-23",
-          "status": "in_progress",
-          "start": "2026-12-23T10:00:00.000Z",
-          "end": "2026-12-23T12:00:00.000Z",
-          "components": [
-            "Montréal, Canada - (YUL)"
-          ]
-        },
-        {
-          "id": "dd356gsf08do",
-          "name": "SJC (San Jose) on 2026-12-23",
-          "status": "in_progress",
-          "start": "2026-12-23T09:00:00.000Z",
-          "end": "2026-12-23T17:00:00.000Z",
-          "components": [
-            "San Jose, United States - (SJC)"
-          ]
-        }
-      ],
-      "updated": "2026-12-23T10:12:28.652Z"
+      "maintenances": [],
+      "updated": "2026-12-23T17:24:20.073Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-23T10:12:28.663Z"
+      "updated": "2026-12-23T17:24:20.082Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-23T10:12:28.649Z"
+      "updated": "2026-12-23T17:24:20.027Z"
     },
     "jira": {
       "indicator": "none",
@@ -646,7 +605,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T10:12:28.751Z"
+      "updated": "2026-12-23T17:24:20.098Z"
     },
     "claude": {
       "indicator": "none",
@@ -678,7 +637,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T10:12:28.847Z"
+      "updated": "2026-12-23T17:24:20.142Z"
     },
     "aws": {
       "events": [
@@ -699,7 +658,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-23T10:12:29.009Z"
+      "updated": "2026-12-23T17:24:20.358Z"
     }
   }
 }
