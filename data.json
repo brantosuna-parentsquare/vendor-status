@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:24:20.358Z",
+  "updated": "2026-12-23T23:02:34.245Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T17:24:19.722Z"
+      "updated": "2026-12-23T23:02:33.507Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-23T17:24:19.791Z"
+      "updated": "2026-12-23T23:02:33.482Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T17:24:19.740Z"
+      "updated": "2026-12-23T23:02:33.508Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T17:24:19.840Z"
+      "updated": "2026-12-23T23:02:33.755Z"
     },
     "zoom": {
       "indicator": "none",
@@ -126,7 +126,7 @@
           ]
         }
       ],
-      "updated": "2026-12-23T17:24:19.961Z"
+      "updated": "2026-12-23T23:02:33.867Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -136,6 +136,11 @@
           "name": "Cloudflare Sites and Services",
           "status": "degraded_performance",
           "group": true
+        },
+        {
+          "name": "Accra, Ghana - (ACC)",
+          "status": "under_maintenance",
+          "group": false
         },
         {
           "name": "Albuquerque, United States - (ABQ)",
@@ -148,17 +153,17 @@
           "group": false
         },
         {
+          "name": "Anchorage, United States - (ANC)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Annaba, Algeria - (AAE)",
           "status": "partial_outage",
           "group": false
         },
         {
           "name": "Belo Horizonte, Brazil - (CNF)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Beirut, Lebanon - (BEY)",
           "status": "under_maintenance",
           "group": false
         },
@@ -223,11 +228,6 @@
           "group": true
         },
         {
-          "name": "Chengmai, China - (HAK)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Asia",
           "status": "partial_outage",
           "group": true
@@ -248,11 +248,6 @@
           "group": false
         },
         {
-          "name": "Middle East",
-          "status": "under_maintenance",
-          "group": true
-        },
-        {
           "name": "Hong Kong - (HKG)",
           "status": "under_maintenance",
           "group": false
@@ -268,6 +263,11 @@
           "group": false
         },
         {
+          "name": "Jakarta, Indonesia - (CGK)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
           "group": false
@@ -279,11 +279,6 @@
         },
         {
           "name": "Johor Bahru, Malaysia - (JHB)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Saint-Denis, Réunion - (RUN)",
           "status": "partial_outage",
           "group": false
         },
@@ -324,11 +319,6 @@
         },
         {
           "name": "Manila, Philippines - (MNL)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "San Jose, United States - (SJC)",
           "status": "under_maintenance",
           "group": false
         },
@@ -471,6 +461,14 @@
           ]
         },
         {
+          "id": "k05f87xs977v",
+          "name": "AI Gateway TypeSafe Jev models returning 503 errors",
+          "status": "resolved",
+          "impact": "none",
+          "time": "2026-12-23T17:38:00.000Z",
+          "components": []
+        },
+        {
           "id": "hbkppuwxmyjw",
           "name": "Increased latency and cache purge delays in London, UK",
           "status": "resolved",
@@ -490,8 +488,8 @@
           "time": "2026-12-23T02:02:42.333Z",
           "components": [
             "Durable Objects",
-            "AI Search",
             "Artifacts",
+            "AI Search",
             "Containers",
             "D1",
             "Workers Assets",
@@ -576,28 +574,29 @@
           "components": [
             "Network"
           ]
-        },
+        }
+      ],
+      "maintenances": [
         {
-          "id": "p99730j8ttvg",
-          "name": "Elevated write errors for R2 Object Storage",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-16T18:10:34.483Z",
+          "id": "70oar7ckx3a3",
+          "name": "LAX (Los Angeles) on 2026-12-24",
+          "status": "scheduled",
+          "start": "2026-12-24T10:00:00.000Z",
+          "end": "2026-12-24T14:00:00.000Z",
           "components": [
-            "R2"
+            "Los Angeles, United States - (LAX)"
           ]
         }
       ],
-      "maintenances": [],
-      "updated": "2026-12-23T17:24:20.073Z"
+      "updated": "2026-12-23T23:02:33.930Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-23T17:24:20.082Z"
+      "updated": "2026-12-23T23:02:33.941Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-23T17:24:20.027Z"
+      "updated": "2026-12-23T23:02:33.936Z"
     },
     "jira": {
       "indicator": "none",
@@ -605,7 +604,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T17:24:20.098Z"
+      "updated": "2026-12-23T23:02:34.038Z"
     },
     "claude": {
       "indicator": "none",
@@ -637,7 +636,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T17:24:20.142Z"
+      "updated": "2026-12-23T23:02:34.122Z"
     },
     "aws": {
       "events": [
@@ -658,7 +657,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-23T17:24:20.358Z"
+      "updated": "2026-12-23T23:02:34.245Z"
     }
   }
 }
