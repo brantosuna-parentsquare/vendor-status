@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T23:02:34.245Z",
+  "updated": "2026-12-24T03:20:41.076Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T23:02:33.507Z"
+      "updated": "2026-12-24T03:20:40.673Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-23T23:02:33.482Z"
+      "updated": "2026-12-24T03:20:40.599Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T23:02:33.508Z"
+      "updated": "2026-12-24T03:20:40.571Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T23:02:33.755Z"
+      "updated": "2026-12-24T03:20:40.705Z"
     },
     "zoom": {
       "indicator": "none",
@@ -126,7 +126,7 @@
           ]
         }
       ],
-      "updated": "2026-12-23T23:02:33.867Z"
+      "updated": "2026-12-24T03:20:40.741Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -138,22 +138,12 @@
           "group": true
         },
         {
-          "name": "Accra, Ghana - (ACC)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Albuquerque, United States - (ABQ)",
           "status": "partial_outage",
           "group": false
         },
         {
           "name": "Arica, Chile - (ARI)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Anchorage, United States - (ANC)",
           "status": "partial_outage",
           "group": false
         },
@@ -260,11 +250,6 @@
         {
           "name": "Kinshasa, Congo - Kinshasa - (FIH)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Jakarta, Indonesia - (CGK)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -461,6 +446,16 @@
           ]
         },
         {
+          "id": "hv3mif375if3",
+          "name": "Elevated errors when creating Workers with static assets",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-24T02:15:52.838Z",
+          "components": [
+            "Workers"
+          ]
+        },
+        {
           "id": "k05f87xs977v",
           "name": "AI Gateway TypeSafe Jev models returning 503 errors",
           "status": "resolved",
@@ -488,8 +483,8 @@
           "time": "2026-12-23T02:02:42.333Z",
           "components": [
             "Durable Objects",
-            "Artifacts",
             "AI Search",
+            "Artifacts",
             "Containers",
             "D1",
             "Workers Assets",
@@ -588,15 +583,15 @@
           ]
         }
       ],
-      "updated": "2026-12-23T23:02:33.930Z"
+      "updated": "2026-12-24T03:20:40.782Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-23T23:02:33.941Z"
+      "updated": "2026-12-24T03:20:40.794Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-23T23:02:33.936Z"
+      "updated": "2026-12-24T03:20:40.760Z"
     },
     "jira": {
       "indicator": "none",
@@ -604,7 +599,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-23T23:02:34.038Z"
+      "updated": "2026-12-24T03:20:40.839Z"
     },
     "claude": {
       "indicator": "none",
@@ -636,7 +631,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-23T23:02:34.122Z"
+      "updated": "2026-12-24T03:20:40.942Z"
     },
     "aws": {
       "events": [
@@ -657,7 +652,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-23T23:02:34.245Z"
+      "updated": "2026-12-24T03:20:41.076Z"
     }
   }
 }
