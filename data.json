@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T11:34:15.726Z",
+  "updated": "2026-12-24T18:48:36.594Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-24T11:34:15.678Z"
+      "updated": "2026-12-24T18:48:36.252Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-24T11:34:15.558Z"
+      "updated": "2026-12-24T18:48:36.068Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-24T11:34:15.646Z"
+      "updated": "2026-12-24T18:48:36.115Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-24T11:34:15.650Z"
+      "updated": "2026-12-24T18:48:36.222Z"
     },
     "zoom": {
       "indicator": "none",
@@ -126,7 +126,7 @@
           ]
         }
       ],
-      "updated": "2026-12-24T11:34:15.583Z"
+      "updated": "2026-12-24T18:48:36.328Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -184,6 +184,11 @@
         },
         {
           "name": "Lagos, Nigeria - (LOS)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Dhaka, Bangladesh - (DAC)",
           "status": "under_maintenance",
           "group": false
         },
@@ -250,21 +255,6 @@
         {
           "name": "Kinshasa, Congo - Kinshasa - (FIH)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Los Angeles, United States - (LAX)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Yamoussoukro, Côte d’Ivoire - (ASK)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Abidjan, Côte d’Ivoire - (ABJ)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -585,16 +575,6 @@
           ]
         },
         {
-          "id": "kd9clyqk8rp5",
-          "name": "Increased HTTP Response Times",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-17T17:15:05.364Z",
-          "components": [
-            "CDN/Cache"
-          ]
-        },
-        {
           "id": "2m7q8p369qhi",
           "name": "Increased latency and packet loss in Mumbai and New Delhi.",
           "status": "resolved",
@@ -604,39 +584,18 @@
             "Mumbai, India - (BOM)",
             "New Delhi, India - (DEL)"
           ]
-        },
-        {
-          "id": "yjleq6nkou95",
-          "name": "Network Performance Issues in Asia Pacific",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-17T12:29:27.673Z",
-          "components": [
-            "Network"
-          ]
         }
       ],
-      "maintenances": [
-        {
-          "id": "70oar7ckx3a3",
-          "name": "LAX (Los Angeles) on 2026-12-24",
-          "status": "in_progress",
-          "start": "2026-12-24T10:00:00.000Z",
-          "end": "2026-12-24T14:00:00.000Z",
-          "components": [
-            "Los Angeles, United States - (LAX)"
-          ]
-        }
-      ],
-      "updated": "2026-12-24T11:34:15.726Z"
+      "maintenances": [],
+      "updated": "2026-12-24T18:48:36.472Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-24T11:34:15.633Z"
+      "updated": "2026-12-24T18:48:36.313Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-24T11:34:15.634Z"
+      "updated": "2026-12-24T18:48:36.268Z"
     },
     "jira": {
       "indicator": "none",
@@ -644,7 +603,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-24T11:34:15.683Z"
+      "updated": "2026-12-24T18:48:36.387Z"
     },
     "claude": {
       "indicator": "none",
@@ -676,7 +635,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-24T11:34:15.626Z"
+      "updated": "2026-12-24T18:48:36.389Z"
     },
     "aws": {
       "events": [
@@ -697,7 +656,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-24T11:34:15.623Z"
+      "updated": "2026-12-24T18:48:36.594Z"
     }
   }
 }
