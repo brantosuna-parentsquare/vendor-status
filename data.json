@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T18:48:36.594Z",
+  "updated": "2026-12-24T23:29:48.796Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-24T18:48:36.252Z"
+      "updated": "2026-12-24T23:29:48.382Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-24T18:48:36.068Z"
+      "updated": "2026-12-24T23:29:48.254Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-24T18:48:36.115Z"
+      "updated": "2026-12-24T23:29:48.263Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-24T18:48:36.222Z"
+      "updated": "2026-12-24T23:29:48.395Z"
     },
     "zoom": {
       "indicator": "none",
@@ -126,7 +126,7 @@
           ]
         }
       ],
-      "updated": "2026-12-24T18:48:36.328Z"
+      "updated": "2026-12-24T23:29:48.491Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -253,11 +253,6 @@
           "group": true
         },
         {
-          "name": "Kinshasa, Congo - Kinshasa - (FIH)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
           "group": false
@@ -275,6 +270,11 @@
         {
           "name": "Norfolk, United States - (ORF)",
           "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Karachi, Pakistan - (KHI)",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -587,15 +587,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-24T18:48:36.472Z"
+      "updated": "2026-12-24T23:29:48.578Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-24T18:48:36.313Z"
+      "updated": "2026-12-24T23:29:48.545Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-24T18:48:36.268Z"
+      "updated": "2026-12-24T23:29:48.500Z"
     },
     "jira": {
       "indicator": "none",
@@ -603,7 +603,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-24T18:48:36.387Z"
+      "updated": "2026-12-24T23:29:48.607Z"
     },
     "claude": {
       "indicator": "none",
@@ -635,7 +635,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-24T18:48:36.389Z"
+      "updated": "2026-12-24T23:29:48.663Z"
     },
     "aws": {
       "events": [
@@ -656,7 +656,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-24T18:48:36.594Z"
+      "updated": "2026-12-24T23:29:48.796Z"
     }
   }
 }
