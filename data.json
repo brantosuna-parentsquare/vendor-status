@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T06:10:16.660Z",
+  "updated": "2026-12-25T13:54:58.283Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T06:10:16.106Z"
+      "updated": "2026-12-25T13:54:57.709Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-25T06:10:15.997Z"
+      "updated": "2026-12-25T13:54:57.681Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T06:10:16.046Z"
+      "updated": "2026-12-25T13:54:57.721Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T06:10:16.158Z"
+      "updated": "2026-12-25T13:54:57.826Z"
     },
     "zoom": {
       "indicator": "none",
@@ -84,16 +84,6 @@
           "components": [
             "Chat (Inbound/Outbound)"
           ]
-        },
-        {
-          "id": "83qcp5krjj71",
-          "name": "Service Degradation Affecting Zoom Simulive Webinar",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-18T03:50:30.746-08:00",
-          "components": [
-            "Zoom Webinars"
-          ]
         }
       ],
       "maintenances": [
@@ -113,7 +103,7 @@
           ]
         }
       ],
-      "updated": "2026-12-25T06:10:16.293Z"
+      "updated": "2026-12-25T13:54:57.968Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -545,29 +535,18 @@
           "components": [
             "Notifications"
           ]
-        },
-        {
-          "id": "2m7q8p369qhi",
-          "name": "Increased latency and packet loss in Mumbai and New Delhi.",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-18T06:34:29.812Z",
-          "components": [
-            "Mumbai, India - (BOM)",
-            "New Delhi, India - (DEL)"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T06:10:16.422Z"
+      "updated": "2026-12-25T13:54:58.031Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-25T06:10:16.417Z"
+      "updated": "2026-12-25T13:54:57.975Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-25T06:10:16.403Z"
+      "updated": "2026-12-25T13:54:57.952Z"
     },
     "jira": {
       "indicator": "none",
@@ -575,7 +554,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T06:10:16.502Z"
+      "updated": "2026-12-25T13:54:58.112Z"
     },
     "claude": {
       "indicator": "none",
@@ -607,7 +586,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T06:10:16.526Z"
+      "updated": "2026-12-25T13:54:58.120Z"
     },
     "aws": {
       "events": [
@@ -628,7 +607,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-25T06:10:16.660Z"
+      "updated": "2026-12-25T13:54:58.283Z"
     }
   }
 }
