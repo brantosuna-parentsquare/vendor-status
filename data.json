@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T13:54:58.283Z",
+  "updated": "2026-12-25T19:53:20.262Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T13:54:57.709Z"
+      "updated": "2026-12-25T19:53:19.723Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-25T13:54:57.681Z"
+      "updated": "2026-12-25T19:53:19.661Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T13:54:57.721Z"
+      "updated": "2026-12-25T19:53:19.675Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T13:54:57.826Z"
+      "updated": "2026-12-25T19:53:19.753Z"
     },
     "zoom": {
       "indicator": "none",
@@ -103,7 +103,7 @@
           ]
         }
       ],
-      "updated": "2026-12-25T13:54:57.968Z"
+      "updated": "2026-12-25T19:53:19.837Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -538,15 +538,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T13:54:58.031Z"
+      "updated": "2026-12-25T19:53:19.983Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-25T13:54:57.975Z"
+      "updated": "2026-12-25T19:53:19.982Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-25T13:54:57.952Z"
+      "updated": "2026-12-25T19:53:19.915Z"
     },
     "jira": {
       "indicator": "none",
@@ -554,7 +554,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T13:54:58.112Z"
+      "updated": "2026-12-25T19:53:20.038Z"
     },
     "claude": {
       "indicator": "none",
@@ -570,23 +570,10 @@
           "components": [
             "claude.ai"
           ]
-        },
-        {
-          "id": "2bh29nlrjdcv",
-          "name": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
-          "status": "resolved",
-          "impact": "major",
-          "time": "2026-12-18T15:27:46.138Z",
-          "components": [
-            "claude.ai",
-            "Claude API (api.anthropic.com)",
-            "Claude Code",
-            "Claude Cowork"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T13:54:58.120Z"
+      "updated": "2026-12-25T19:53:20.042Z"
     },
     "aws": {
       "events": [
@@ -607,7 +594,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-25T13:54:58.283Z"
+      "updated": "2026-12-25T19:53:20.262Z"
     }
   }
 }
