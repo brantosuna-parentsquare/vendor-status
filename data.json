@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T13:13:51.468Z",
+  "updated": "2026-12-26T18:10:34.756Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-26T13:13:50.845Z"
+      "updated": "2026-12-26T18:10:34.434Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-26T13:13:50.880Z"
+      "updated": "2026-12-26T18:10:34.423Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-26T13:13:50.853Z"
+      "updated": "2026-12-26T18:10:34.441Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-26T13:13:51.040Z"
+      "updated": "2026-12-26T18:10:34.450Z"
     },
     "zoom": {
       "indicator": "none",
@@ -77,7 +77,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-26T13:13:51.139Z"
+      "updated": "2026-12-26T18:10:34.505Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -192,11 +192,6 @@
           "name": "Oceania",
           "status": "partial_outage",
           "group": true
-        },
-        {
-          "name": "Windhoek, Namibia - (WDH)",
-          "status": "partial_outage",
-          "group": false
         },
         {
           "name": "Jinan, China - (TNA)",
@@ -506,28 +501,18 @@
           "components": [
             "São Paulo, Brazil - (GRU)"
           ]
-        },
-        {
-          "id": "t5adk43k0vij",
-          "name": "PagerDuty Alert Delivery Delays",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-19T14:46:32.464Z",
-          "components": [
-            "Notifications"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-26T13:13:51.197Z"
+      "updated": "2026-12-26T18:10:34.570Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-26T13:13:51.211Z"
+      "updated": "2026-12-26T18:10:34.567Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-26T13:13:51.141Z"
+      "updated": "2026-12-26T18:10:34.560Z"
     },
     "jira": {
       "indicator": "none",
@@ -535,26 +520,15 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-26T13:13:51.224Z"
+      "updated": "2026-12-26T18:10:34.613Z"
     },
     "claude": {
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
-      "incidents": [
-        {
-          "id": "km1ylh66ddcx",
-          "name": "Some users unable to sign in with Apple on the Claude iOS app",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-19T17:55:43.002Z",
-          "components": [
-            "claude.ai"
-          ]
-        }
-      ],
+      "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-26T13:13:51.272Z"
+      "updated": "2026-12-26T18:10:34.679Z"
     },
     "aws": {
       "events": [
@@ -575,7 +549,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-26T13:13:51.468Z"
+      "updated": "2026-12-26T18:10:34.756Z"
     }
   }
 }
