@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T19:53:20.262Z",
+  "updated": "2026-12-26T05:59:18.813Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T19:53:19.723Z"
+      "updated": "2026-12-26T05:59:18.253Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-25T19:53:19.661Z"
+      "updated": "2026-12-26T05:59:18.175Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T19:53:19.675Z"
+      "updated": "2026-12-26T05:59:18.268Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T19:53:19.753Z"
+      "updated": "2026-12-26T05:59:18.344Z"
     },
     "zoom": {
       "indicator": "none",
@@ -74,16 +74,6 @@
           "components": [
             "Zoom Canvas"
           ]
-        },
-        {
-          "id": "my0j4p2w7cvb",
-          "name": "Service Degradation Affecting Zoom Contact Center Chat Messages",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-18T19:43:02.837-08:00",
-          "components": [
-            "Chat (Inbound/Outbound)"
-          ]
         }
       ],
       "maintenances": [
@@ -103,7 +93,7 @@
           ]
         }
       ],
-      "updated": "2026-12-25T19:53:19.837Z"
+      "updated": "2026-12-26T05:59:18.469Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -519,14 +509,6 @@
           ]
         },
         {
-          "id": "l5wiasj8yc5m",
-          "name": "Elevated R2 error rates in Europe",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-19T00:34:00.000Z",
-          "components": []
-        },
-        {
           "id": "t5adk43k0vij",
           "name": "PagerDuty Alert Delivery Delays",
           "status": "resolved",
@@ -538,15 +520,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T19:53:19.983Z"
+      "updated": "2026-12-26T05:59:18.535Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-25T19:53:19.982Z"
+      "updated": "2026-12-26T05:59:18.460Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-25T19:53:19.915Z"
+      "updated": "2026-12-26T05:59:18.450Z"
     },
     "jira": {
       "indicator": "none",
@@ -554,7 +536,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-25T19:53:20.038Z"
+      "updated": "2026-12-26T05:59:18.670Z"
     },
     "claude": {
       "indicator": "none",
@@ -573,7 +555,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-25T19:53:20.042Z"
+      "updated": "2026-12-26T05:59:18.644Z"
     },
     "aws": {
       "events": [
@@ -594,7 +576,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-25T19:53:20.262Z"
+      "updated": "2026-12-26T05:59:18.813Z"
     }
   }
 }
