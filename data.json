@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T05:59:18.813Z",
+  "updated": "2026-12-26T13:13:51.468Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-26T05:59:18.253Z"
+      "updated": "2026-12-26T13:13:50.845Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-26T05:59:18.175Z"
+      "updated": "2026-12-26T13:13:50.880Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-26T05:59:18.268Z"
+      "updated": "2026-12-26T13:13:50.853Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-26T05:59:18.344Z"
+      "updated": "2026-12-26T13:13:51.040Z"
     },
     "zoom": {
       "indicator": "none",
@@ -76,24 +76,8 @@
           ]
         }
       ],
-      "maintenances": [
-        {
-          "id": "x4dbprbvgy72",
-          "name": "Announcing IP Address Changes: December 25, 2026 (No Operational Impact)",
-          "status": "scheduled",
-          "start": "2026-12-25T23:59:00.000-08:00",
-          "end": "2026-12-26T00:00:00.000-08:00",
-          "components": [
-            "Zoom Meetings",
-            "Zoom Virtual Agent",
-            "Zoom Contact Center",
-            "Web Portal",
-            "Zoom Phone",
-            "Zoom Webinars"
-          ]
-        }
-      ],
-      "updated": "2026-12-26T05:59:18.469Z"
+      "maintenances": [],
+      "updated": "2026-12-26T13:13:51.139Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -210,8 +194,18 @@
           "group": true
         },
         {
+          "name": "Windhoek, Namibia - (WDH)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Kampala, Uganda - (EBB)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -242,6 +236,11 @@
         {
           "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Lusaka, Zambia - (LUN)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -520,15 +519,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-26T05:59:18.535Z"
+      "updated": "2026-12-26T13:13:51.197Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-26T05:59:18.460Z"
+      "updated": "2026-12-26T13:13:51.211Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-26T05:59:18.450Z"
+      "updated": "2026-12-26T13:13:51.141Z"
     },
     "jira": {
       "indicator": "none",
@@ -536,7 +535,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-26T05:59:18.670Z"
+      "updated": "2026-12-26T13:13:51.224Z"
     },
     "claude": {
       "indicator": "none",
@@ -555,7 +554,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-26T05:59:18.644Z"
+      "updated": "2026-12-26T13:13:51.272Z"
     },
     "aws": {
       "events": [
@@ -576,7 +575,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-26T05:59:18.813Z"
+      "updated": "2026-12-26T13:13:51.468Z"
     }
   }
 }
