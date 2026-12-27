@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T08:54:30.492Z",
+  "updated": "2026-12-27T16:16:24.009Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T08:54:30.067Z"
+      "updated": "2026-12-27T16:16:23.866Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-27T08:54:29.886Z"
+      "updated": "2026-12-27T16:16:23.858Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T08:54:29.919Z"
+      "updated": "2026-12-27T16:16:23.817Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T08:54:29.948Z"
+      "updated": "2026-12-27T16:16:23.913Z"
     },
     "zoom": {
       "indicator": "none",
@@ -77,7 +77,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T08:54:30.137Z"
+      "updated": "2026-12-27T16:16:23.934Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -114,7 +114,7 @@
           "group": false
         },
         {
-          "name": "Dammam, Saudi Arabia - (DMM)",
+          "name": "Dar es Salaam, Tanzania - (DAR)",
           "status": "under_maintenance",
           "group": false
         },
@@ -187,11 +187,6 @@
           "name": "Hengshui, China - (SJW)",
           "status": "under_maintenance",
           "group": false
-        },
-        {
-          "name": "Middle East",
-          "status": "under_maintenance",
-          "group": true
         },
         {
           "name": "Hong Kong - (HKG)",
@@ -509,15 +504,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T08:54:30.322Z"
+      "updated": "2026-12-27T16:16:24.009Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-27T08:54:30.265Z"
+      "updated": "2026-12-27T16:16:23.936Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-27T08:54:30.255Z"
+      "updated": "2026-12-27T16:16:23.931Z"
     },
     "jira": {
       "indicator": "none",
@@ -525,15 +520,27 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T08:54:30.272Z"
+      "updated": "2026-12-27T16:16:24.006Z"
     },
     "claude": {
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
-      "incidents": [],
+      "incidents": [
+        {
+          "id": "vvbkfxvwkx5m",
+          "name": "Some Claude Code on the web and Claude Cowork sessions unresponsive",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-27T11:21:30.507Z",
+          "components": [
+            "Claude Code",
+            "Claude Cowork"
+          ]
+        }
+      ],
       "maintenances": [],
-      "updated": "2026-12-27T08:54:30.287Z"
+      "updated": "2026-12-27T16:16:23.916Z"
     },
     "aws": {
       "events": [
@@ -554,7 +561,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-27T08:54:30.492Z"
+      "updated": "2026-12-27T16:16:23.926Z"
     }
   }
 }
