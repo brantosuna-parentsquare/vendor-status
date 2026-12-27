@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T01:34:43.939Z",
+  "updated": "2026-12-27T08:54:30.492Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T01:34:43.323Z"
+      "updated": "2026-12-27T08:54:30.067Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-27T01:34:43.410Z"
+      "updated": "2026-12-27T08:54:29.886Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T01:34:43.381Z"
+      "updated": "2026-12-27T08:54:29.919Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T01:34:43.462Z"
+      "updated": "2026-12-27T08:54:29.948Z"
     },
     "zoom": {
       "indicator": "none",
@@ -77,7 +77,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T01:34:43.564Z"
+      "updated": "2026-12-27T08:54:30.137Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -96,11 +96,6 @@
         {
           "name": "Arica, Chile - (ARI)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Almaty, Kazakhstan - (ALA)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -240,11 +235,6 @@
         },
         {
           "name": "Kolkata, India - (CCU)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Santiago, Chile - (SCL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -519,15 +509,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T01:34:43.683Z"
+      "updated": "2026-12-27T08:54:30.322Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-27T01:34:43.676Z"
+      "updated": "2026-12-27T08:54:30.265Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-27T01:34:43.622Z"
+      "updated": "2026-12-27T08:54:30.255Z"
     },
     "jira": {
       "indicator": "none",
@@ -535,7 +525,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T01:34:43.855Z"
+      "updated": "2026-12-27T08:54:30.272Z"
     },
     "claude": {
       "indicator": "none",
@@ -543,7 +533,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T01:34:43.731Z"
+      "updated": "2026-12-27T08:54:30.287Z"
     },
     "aws": {
       "events": [
@@ -564,7 +554,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-27T01:34:43.939Z"
+      "updated": "2026-12-27T08:54:30.492Z"
     }
   }
 }
