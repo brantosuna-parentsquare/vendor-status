@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T20:47:13.092Z",
+  "updated": "2026-12-28T01:13:49.281Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T20:47:13.013Z"
+      "updated": "2026-12-28T01:13:48.799Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-27T20:47:12.951Z"
+      "updated": "2026-12-28T01:13:48.821Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T20:47:12.957Z"
+      "updated": "2026-12-28T01:13:48.865Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T20:47:13.040Z"
+      "updated": "2026-12-28T01:13:48.979Z"
     },
     "zoom": {
       "indicator": "none",
@@ -77,7 +77,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T20:47:13.056Z"
+      "updated": "2026-12-28T01:13:49.031Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -111,11 +111,6 @@
         {
           "name": "Hagatna, Guam - (GUM)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Dar es Salaam, Tanzania - (DAR)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -201,11 +196,6 @@
         {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Kampala, Uganda - (EBB)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -412,6 +402,14 @@
           ]
         },
         {
+          "id": "v17wnpxzsg3p",
+          "name": "Dashboard unavailable for some users",
+          "status": "resolved",
+          "impact": "none",
+          "time": "2026-12-27T21:22:27.385Z",
+          "components": []
+        },
+        {
           "id": "51k7cxbjprwx",
           "name": "Dashboard unavailable for some users",
           "status": "resolved",
@@ -479,8 +477,8 @@
           "time": "2026-12-23T02:02:42.333Z",
           "components": [
             "Durable Objects",
-            "AI Search",
             "Artifacts",
+            "AI Search",
             "Containers",
             "D1",
             "Workers Assets",
@@ -509,15 +507,15 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T20:47:13.092Z"
+      "updated": "2026-12-28T01:13:49.102Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-27T20:47:13.033Z"
+      "updated": "2026-12-28T01:13:49.112Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-27T20:47:13.015Z"
+      "updated": "2026-12-28T01:13:49.097Z"
     },
     "jira": {
       "indicator": "none",
@@ -525,7 +523,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-27T20:47:13.071Z"
+      "updated": "2026-12-28T01:13:49.163Z"
     },
     "claude": {
       "indicator": "none",
@@ -545,7 +543,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-27T20:47:13.028Z"
+      "updated": "2026-12-28T01:13:49.221Z"
     },
     "aws": {
       "events": [
@@ -566,7 +564,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-27T20:47:13.006Z"
+      "updated": "2026-12-28T01:13:49.281Z"
     }
   }
 }
