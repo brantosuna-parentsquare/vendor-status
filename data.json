@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T01:13:49.281Z",
+  "updated": "2026-12-28T08:17:53.459Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-28T01:13:48.799Z"
+      "updated": "2026-12-28T08:17:52.675Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-28T01:13:48.821Z"
+      "updated": "2026-12-28T08:17:52.703Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -29,7 +29,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-28T01:13:48.865Z"
+      "updated": "2026-12-28T08:17:52.769Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +37,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-28T01:13:48.979Z"
+      "updated": "2026-12-28T08:17:52.813Z"
     },
     "zoom": {
       "indicator": "none",
@@ -64,20 +64,10 @@
             "Calling (Inbound/Outbound)",
             "Voice (Inbound/Outbound)"
           ]
-        },
-        {
-          "id": "2tv1xzmbqn1k",
-          "name": "Service Degradation Affecting Zoom Canvas in US Region",
-          "status": "resolved",
-          "impact": "none",
-          "time": "2026-12-20T20:23:00.723-08:00",
-          "components": [
-            "Zoom Canvas"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-28T01:13:49.031Z"
+      "updated": "2026-12-28T08:17:52.942Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -196,6 +186,11 @@
         {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Kampala, Uganda - (EBB)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -506,16 +501,27 @@
           ]
         }
       ],
-      "maintenances": [],
-      "updated": "2026-12-28T01:13:49.102Z"
+      "maintenances": [
+        {
+          "id": "qtljltyjnxse",
+          "name": "ATL (Atlanta) on 2027-01-04",
+          "status": "scheduled",
+          "start": "2027-01-04T06:00:00.000Z",
+          "end": "2027-01-04T11:00:00.000Z",
+          "components": [
+            "Atlanta, United States - (ATL)"
+          ]
+        }
+      ],
+      "updated": "2026-12-28T08:17:53.028Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-28T01:13:49.112Z"
+      "updated": "2026-12-28T08:17:52.985Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-28T01:13:49.097Z"
+      "updated": "2026-12-28T08:17:52.991Z"
     },
     "jira": {
       "indicator": "none",
@@ -523,7 +529,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-28T01:13:49.163Z"
+      "updated": "2026-12-28T08:17:53.156Z"
     },
     "claude": {
       "indicator": "none",
@@ -543,7 +549,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-28T01:13:49.221Z"
+      "updated": "2026-12-28T08:17:53.166Z"
     },
     "aws": {
       "events": [
@@ -564,7 +570,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-28T01:13:49.281Z"
+      "updated": "2026-12-28T08:17:53.459Z"
     }
   }
 }
