@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T08:17:53.459Z",
+  "updated": "2026-12-28T20:04:52.429Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -12,24 +12,15 @@
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-28T08:17:52.703Z"
+      "updated": "2026-12-28T20:04:44.579Z"
     },
     "hubspot": {
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
-      "incidents": [
-        {
-          "id": "whdrz1583q6d",
-          "name": "HubSpot is experiencing issues",
-          "status": "resolved",
-          "impact": "none",
-          "time": "2026-12-21T06:51:19.439-05:00",
-          "components": []
-        }
-      ],
+      "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-28T08:17:52.769Z"
+      "updated": "2026-12-28T20:04:44.659Z"
     },
     "asana": {
       "indicator": "none",
@@ -37,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-28T08:17:52.813Z"
+      "updated": "2026-12-28T20:04:44.767Z"
     },
     "zoom": {
       "indicator": "none",
@@ -53,21 +44,10 @@
           "components": [
             "ZoomMate"
           ]
-        },
-        {
-          "id": "ynlgp6grmqp1",
-          "name": "Service degradation caused call drops for Zoom Contact Center and Zoom Phone in the Europe region",
-          "status": "resolved",
-          "impact": "none",
-          "time": "2026-12-21T07:44:37.202-08:00",
-          "components": [
-            "Calling (Inbound/Outbound)",
-            "Voice (Inbound/Outbound)"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-28T08:17:52.942Z"
+      "updated": "2026-12-28T20:04:44.769Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -94,6 +74,11 @@
           "group": false
         },
         {
+          "name": "Bangkok, Thailand - (BKK)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Belo Horizonte, Brazil - (CNF)",
           "status": "under_maintenance",
           "group": false
@@ -101,6 +86,16 @@
         {
           "name": "Hagatna, Guam - (GUM)",
           "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Bogotá, Colombia - (BOG)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Brasilia, Brazil - (BSB)",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -116,6 +111,11 @@
         {
           "name": "Tahiti, French Polynesia - (PPT)",
           "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Muscat, Oman - (MCT)",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -174,6 +174,11 @@
           "group": false
         },
         {
+          "name": "Middle East",
+          "status": "under_maintenance",
+          "group": true
+        },
+        {
           "name": "Hong Kong - (HKG)",
           "status": "under_maintenance",
           "group": false
@@ -186,6 +191,11 @@
         {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Paramaribo, Suriname - (PBM)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -304,6 +314,11 @@
           "group": false
         },
         {
+          "name": "Taipei - (TPE)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Workers",
           "status": "degraded_performance",
           "group": false
@@ -394,6 +409,27 @@
           "components": [
             "Workers",
             "Queues"
+          ]
+        },
+        {
+          "id": "kxgowb1vekx6",
+          "name": "Network Route Leak",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-28T17:35:00.000Z",
+          "components": [
+            "R2"
+          ]
+        },
+        {
+          "id": "4m4ump8uy66q",
+          "name": "AI Search Billing",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-28T15:27:09.888Z",
+          "components": [
+            "AI Search",
+            "Billing"
           ]
         },
         {
@@ -489,19 +525,19 @@
           "components": [
             "Email Sending"
           ]
-        },
-        {
-          "id": "afbqfnpw4xve",
-          "name": "Increased HTTP Errors in Amsterdam",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-21T14:27:17.125Z",
-          "components": [
-            "Amsterdam, Netherlands - (AMS)"
-          ]
         }
       ],
       "maintenances": [
+        {
+          "id": "r7294z9nt765",
+          "name": "YYZ (Toronto) on 2026-12-29",
+          "status": "scheduled",
+          "start": "2026-12-29T08:00:00.000Z",
+          "end": "2026-12-29T14:00:00.000Z",
+          "components": [
+            "Toronto, Canada - (YYZ)"
+          ]
+        },
         {
           "id": "qtljltyjnxse",
           "name": "ATL (Atlanta) on 2027-01-04",
@@ -511,17 +547,27 @@
           "components": [
             "Atlanta, United States - (ATL)"
           ]
+        },
+        {
+          "id": "03zacwwtenm2",
+          "name": "TPE (Taipei) on 2026-12-28",
+          "status": "in_progress",
+          "start": "2026-12-28T17:30:00.000Z",
+          "end": "2026-12-28T23:00:00.000Z",
+          "components": [
+            "Taipei - (TPE)"
+          ]
         }
       ],
-      "updated": "2026-12-28T08:17:53.028Z"
+      "updated": "2026-12-28T20:04:44.981Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-28T08:17:52.985Z"
+      "updated": "2026-12-28T20:04:44.797Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-28T08:17:52.991Z"
+      "updated": "2026-12-28T20:04:44.735Z"
     },
     "jira": {
       "indicator": "none",
@@ -529,7 +575,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-28T08:17:53.156Z"
+      "updated": "2026-12-28T20:04:44.922Z"
     },
     "claude": {
       "indicator": "none",
@@ -549,10 +595,18 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-28T08:17:53.166Z"
+      "updated": "2026-12-28T20:04:44.864Z"
     },
     "aws": {
       "events": [
+        {
+          "service": "connect-eu-central-1",
+          "service_name": "Amazon Connect",
+          "region_name": "Frankfurt",
+          "status": 0,
+          "summary": "[Resolved] Amazon Connect Real-Time Metrics Issue in EU-CENTRAL-1 Region",
+          "date": "1798467283"
+        },
         {
           "service": "multipleservices-me-central-1",
           "service_name": "Multiple services",
@@ -570,7 +624,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-28T08:17:53.459Z"
+      "updated": "2026-12-28T20:04:45.114Z"
     }
   }
 }
