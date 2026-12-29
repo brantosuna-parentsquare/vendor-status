@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T11:07:33.742Z",
+  "updated": "2026-12-29T18:53:03.619Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,24 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T11:07:33.496Z"
+      "updated": "2026-12-29T18:53:02.907Z"
     },
     "slack": {
-      "status": "ok",
-      "incidents": [],
-      "updated": "2026-12-29T11:07:33.278Z"
+      "status": "active",
+      "incidents": [
+        {
+          "id": 1586,
+          "title": "Some users seeing outdated information in Slack",
+          "type": "incident",
+          "status": "active",
+          "url": "https://slack-status.com/2026-12/87c8bc26cc93e861",
+          "time": "2026-12-29T07:40:12-08:00",
+          "services": [
+            "Connectivity"
+          ]
+        }
+      ],
+      "updated": "2026-12-29T18:53:02.974Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +32,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T11:07:33.271Z"
+      "updated": "2026-12-29T18:53:03.008Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +40,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T11:07:33.567Z"
+      "updated": "2026-12-29T18:53:03.041Z"
     },
     "zoom": {
       "indicator": "none",
@@ -44,20 +56,10 @@
           "components": [
             "Download Center & Clients"
           ]
-        },
-        {
-          "id": "l8lk2p2v9sgr",
-          "name": "Service Degradation Affecting ZoomMate in US Region",
-          "status": "resolved",
-          "impact": "none",
-          "time": "2026-12-22T08:47:44.435-08:00",
-          "components": [
-            "ZoomMate"
-          ]
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-29T11:07:33.449Z"
+      "updated": "2026-12-29T18:53:03.138Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -194,6 +196,11 @@
           "group": true
         },
         {
+          "name": "Jakarta, Indonesia - (CGK)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
           "group": false
@@ -309,8 +316,8 @@
           "group": false
         },
         {
-          "name": "Toronto, Canada - (YYZ)",
-          "status": "under_maintenance",
+          "name": "La Paz, Bolivia - (LPB)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -335,7 +342,7 @@
         },
         {
           "name": "Kochi, India - (COK)",
-          "status": "partial_outage",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -380,11 +387,6 @@
         },
         {
           "name": "Luoyang, China - (LYA)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Dushanbe, Tajikistan - (DYU)",
           "status": "partial_outage",
           "group": false
         },
@@ -539,13 +541,43 @@
       ],
       "maintenances": [
         {
-          "id": "l8ix6jcvmb7i",
-          "name": "SYD (Sydney) on 2026-12-29",
+          "id": "irzwz0qki7bt",
+          "name": "MIA (Miami) on 2026-12-30",
           "status": "scheduled",
-          "start": "2026-12-29T15:00:00.000Z",
-          "end": "2026-12-29T19:00:00.000Z",
+          "start": "2026-12-30T07:30:00.000Z",
+          "end": "2026-12-30T10:00:00.000Z",
           "components": [
-            "Sydney, Australia - (SYD)"
+            "Miami, United States - (MIA)"
+          ]
+        },
+        {
+          "id": "d0lxav9ybk6f",
+          "name": "DFW (Dallas) on 2026-12-30",
+          "status": "scheduled",
+          "start": "2026-12-30T10:00:00.000Z",
+          "end": "2026-12-30T13:00:00.000Z",
+          "components": [
+            "Dallas, United States - (DFW)"
+          ]
+        },
+        {
+          "id": "732ayrtvyk6x",
+          "name": "LAX (Los Angeles) on 2026-12-31",
+          "status": "scheduled",
+          "start": "2026-12-31T08:00:00.000Z",
+          "end": "2026-12-31T14:00:00.000Z",
+          "components": [
+            "Los Angeles, United States - (LAX)"
+          ]
+        },
+        {
+          "id": "h5bbyki98fpt",
+          "name": "SEA (Seattle) on 2026-12-31",
+          "status": "scheduled",
+          "start": "2026-12-31T12:00:00.000Z",
+          "end": "2026-12-31T13:00:00.000Z",
+          "components": [
+            "Seattle, United States - (SEA)"
           ]
         },
         {
@@ -589,35 +621,25 @@
           ]
         },
         {
-          "id": "r7294z9nt765",
-          "name": "YYZ (Toronto) on 2026-12-29",
+          "id": "l8ix6jcvmb7i",
+          "name": "SYD (Sydney) on 2026-12-29",
           "status": "in_progress",
-          "start": "2026-12-29T08:00:00.000Z",
-          "end": "2026-12-29T14:00:00.000Z",
+          "start": "2026-12-29T15:00:00.000Z",
+          "end": "2026-12-29T19:00:00.000Z",
           "components": [
-            "Toronto, Canada - (YYZ)"
-          ]
-        },
-        {
-          "id": "ar01p444osnd",
-          "name": "YYZ (Toronto) on 2026-12-29",
-          "status": "in_progress",
-          "start": "2026-12-29T06:30:00.000Z",
-          "end": "2026-12-29T12:00:00.000Z",
-          "components": [
-            "Toronto, Canada - (YYZ)"
+            "Sydney, Australia - (SYD)"
           ]
         }
       ],
-      "updated": "2026-12-29T11:07:33.674Z"
+      "updated": "2026-12-29T18:53:03.316Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-29T11:07:33.511Z"
+      "updated": "2026-12-29T18:53:03.292Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-29T11:07:33.436Z"
+      "updated": "2026-12-29T18:53:03.257Z"
     },
     "jira": {
       "indicator": "none",
@@ -625,7 +647,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T11:07:33.648Z"
+      "updated": "2026-12-29T18:53:03.369Z"
     },
     "claude": {
       "indicator": "none",
@@ -645,18 +667,10 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-29T11:07:33.556Z"
+      "updated": "2026-12-29T18:53:03.433Z"
     },
     "aws": {
       "events": [
-        {
-          "service": "connect-eu-central-1",
-          "service_name": "Amazon Connect",
-          "region_name": "Frankfurt",
-          "status": 0,
-          "summary": "[Resolved] Amazon Connect Real-Time Metrics Issue in EU-CENTRAL-1 Region",
-          "date": "1798467283"
-        },
         {
           "service": "multipleservices-me-central-1",
           "service_name": "Multiple services",
@@ -674,7 +688,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-29T11:07:33.742Z"
+      "updated": "2026-12-29T18:53:03.619Z"
     }
   }
 }
