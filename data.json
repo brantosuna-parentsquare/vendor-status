@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T02:59:42.667Z",
+  "updated": "2026-12-29T11:07:33.742Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T02:59:42.098Z"
+      "updated": "2026-12-29T11:07:33.496Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-29T02:59:42.095Z"
+      "updated": "2026-12-29T11:07:33.278Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T02:59:42.111Z"
+      "updated": "2026-12-29T11:07:33.271Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T02:59:42.201Z"
+      "updated": "2026-12-29T11:07:33.567Z"
     },
     "zoom": {
       "indicator": "none",
@@ -57,7 +57,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-29T02:59:42.248Z"
+      "updated": "2026-12-29T11:07:33.449Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -145,7 +145,7 @@
         },
         {
           "name": "Europe",
-          "status": "under_maintenance",
+          "status": "partial_outage",
           "group": true
         },
         {
@@ -199,11 +199,6 @@
           "group": false
         },
         {
-          "name": "Paramaribo, Suriname - (PBM)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Kampala, Uganda - (EBB)",
           "status": "partial_outage",
           "group": false
@@ -234,11 +229,6 @@
           "group": false
         },
         {
-          "name": "Paris, France - (CDG)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Kolkata, India - (CCU)",
           "status": "under_maintenance",
           "group": false
@@ -255,6 +245,11 @@
         },
         {
           "name": "Richmond, United States - (RIC)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Skopje, Macedonia - (SKP)",
           "status": "partial_outage",
           "group": false
         },
@@ -314,6 +309,11 @@
           "group": false
         },
         {
+          "name": "Toronto, Canada - (YYZ)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Barranquilla, Colombia - (BAQ)",
           "status": "partial_outage",
           "group": false
@@ -321,11 +321,6 @@
         {
           "name": "Palmas, Brazil - (PMW)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Taipei - (TPE)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -340,7 +335,7 @@
         },
         {
           "name": "Kochi, India - (COK)",
-          "status": "under_maintenance",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -385,6 +380,11 @@
         },
         {
           "name": "Luoyang, China - (LYA)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Dushanbe, Tajikistan - (DYU)",
           "status": "partial_outage",
           "group": false
         },
@@ -539,33 +539,13 @@
       ],
       "maintenances": [
         {
-          "id": "ar01p444osnd",
-          "name": "YYZ (Toronto) on 2026-12-29",
+          "id": "l8ix6jcvmb7i",
+          "name": "SYD (Sydney) on 2026-12-29",
           "status": "scheduled",
-          "start": "2026-12-29T06:30:00.000Z",
-          "end": "2026-12-29T12:00:00.000Z",
+          "start": "2026-12-29T15:00:00.000Z",
+          "end": "2026-12-29T19:00:00.000Z",
           "components": [
-            "Toronto, Canada - (YYZ)"
-          ]
-        },
-        {
-          "id": "r7294z9nt765",
-          "name": "YYZ (Toronto) on 2026-12-29",
-          "status": "scheduled",
-          "start": "2026-12-29T08:00:00.000Z",
-          "end": "2026-12-29T14:00:00.000Z",
-          "components": [
-            "Toronto, Canada - (YYZ)"
-          ]
-        },
-        {
-          "id": "qtljltyjnxse",
-          "name": "ATL (Atlanta) on 2027-01-04",
-          "status": "scheduled",
-          "start": "2027-01-04T06:00:00.000Z",
-          "end": "2027-01-04T11:00:00.000Z",
-          "components": [
-            "Atlanta, United States - (ATL)"
+            "Sydney, Australia - (SYD)"
           ]
         },
         {
@@ -577,17 +557,67 @@
           "components": [
             "Frankfurt, Germany - (FRA)"
           ]
+        },
+        {
+          "id": "qtljltyjnxse",
+          "name": "ATL (Atlanta) on 2027-01-05",
+          "status": "scheduled",
+          "start": "2027-01-05T06:00:00.000Z",
+          "end": "2027-01-05T11:00:00.000Z",
+          "components": [
+            "Atlanta, United States - (ATL)"
+          ]
+        },
+        {
+          "id": "sfoe263fcdwx",
+          "name": "DFW (Dallas) on 2027-01-05",
+          "status": "scheduled",
+          "start": "2027-01-05T08:00:00.000Z",
+          "end": "2027-01-05T12:00:00.000Z",
+          "components": [
+            "Dallas, United States - (DFW)"
+          ]
+        },
+        {
+          "id": "d042snlqeuki",
+          "name": "ORD (Chicago) on 2027-01-05",
+          "status": "scheduled",
+          "start": "2027-01-05T08:00:00.000Z",
+          "end": "2027-01-05T12:00:00.000Z",
+          "components": [
+            "Chicago, United States - (ORD)"
+          ]
+        },
+        {
+          "id": "r7294z9nt765",
+          "name": "YYZ (Toronto) on 2026-12-29",
+          "status": "in_progress",
+          "start": "2026-12-29T08:00:00.000Z",
+          "end": "2026-12-29T14:00:00.000Z",
+          "components": [
+            "Toronto, Canada - (YYZ)"
+          ]
+        },
+        {
+          "id": "ar01p444osnd",
+          "name": "YYZ (Toronto) on 2026-12-29",
+          "status": "in_progress",
+          "start": "2026-12-29T06:30:00.000Z",
+          "end": "2026-12-29T12:00:00.000Z",
+          "components": [
+            "Toronto, Canada - (YYZ)"
+          ]
         }
       ],
-      "updated": "2026-12-29T02:59:42.432Z"
+      "updated": "2026-12-29T11:07:33.674Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-29T02:59:42.436Z"
+      "updated": "2026-12-29T11:07:33.511Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-29T02:59:42.426Z"
+      "updated": "2026-12-29T11:07:33.436Z"
     },
     "jira": {
       "indicator": "none",
@@ -595,7 +625,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-29T02:59:42.511Z"
+      "updated": "2026-12-29T11:07:33.648Z"
     },
     "claude": {
       "indicator": "none",
@@ -615,7 +645,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-29T02:59:42.577Z"
+      "updated": "2026-12-29T11:07:33.556Z"
     },
     "aws": {
       "events": [
@@ -644,7 +674,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-29T02:59:42.667Z"
+      "updated": "2026-12-29T11:07:33.742Z"
     }
   }
 }
