@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T07:57:46.953Z",
+  "updated": "2026-12-30T16:42:41.014Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,24 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T07:57:46.704Z"
+      "updated": "2026-12-30T16:42:40.924Z"
     },
     "slack": {
-      "status": "active",
-      "incidents": [
-        {
-          "id": 1586,
-          "title": "Some users seeing outdated information in Slack",
-          "type": "incident",
-          "status": "active",
-          "url": "https://slack-status.com/2026-12/87c8bc26cc93e861",
-          "time": "2026-12-29T07:40:12-08:00",
-          "services": [
-            "Connectivity"
-          ]
-        }
-      ],
-      "updated": "2026-12-30T07:57:46.495Z"
+      "status": "ok",
+      "incidents": [],
+      "updated": "2026-12-30T16:42:40.918Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -32,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T07:57:46.533Z"
+      "updated": "2026-12-30T16:42:40.896Z"
     },
     "asana": {
       "indicator": "none",
@@ -40,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T07:57:46.630Z"
+      "updated": "2026-12-30T16:42:41.014Z"
     },
     "zoom": {
       "indicator": "none",
@@ -59,7 +47,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-30T07:57:46.633Z"
+      "updated": "2026-12-30T16:42:40.897Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -121,6 +109,11 @@
           "group": false
         },
         {
+          "name": "Manama, Bahrain - (BAH)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Muscat, Oman - (MCT)",
           "status": "under_maintenance",
           "group": false
@@ -136,13 +129,18 @@
           "group": false
         },
         {
+          "name": "Foshan, China - (FUO)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "North America",
           "status": "partial_outage",
           "group": true
         },
         {
           "name": "Fuzhou, China - (FOC)",
-          "status": "under_maintenance",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -196,11 +194,6 @@
           "group": true
         },
         {
-          "name": "Miami, United States - (MIA)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
           "group": false
@@ -221,6 +214,11 @@
           "group": false
         },
         {
+          "name": "Quito, Ecuador - (UIO)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Norfolk, United States - (ORF)",
           "status": "partial_outage",
           "group": false
@@ -232,6 +230,11 @@
         },
         {
           "name": "Rio de Janeiro, Brazil - (GIG)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Kathmandu, Nepal - (KTM)",
           "status": "under_maintenance",
           "group": false
         },
@@ -326,16 +329,6 @@
           "group": false
         },
         {
-          "name": "Workers",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
-          "name": "Queues",
-          "status": "degraded_performance",
-          "group": false
-        },
-        {
           "name": "Kochi, India - (COK)",
           "status": "under_maintenance",
           "group": false
@@ -413,14 +406,13 @@
           ]
         },
         {
-          "id": "0ocqieaifg7h",
-          "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
-          "status": "identified",
+          "id": "0cff0oosv7m5",
+          "name": "Network Interconnect issues in Phoenix",
+          "status": "resolved",
           "impact": "minor",
-          "time": "2026-11-10T01:53:58.905Z",
+          "time": "2026-12-30T08:49:56.447Z",
           "components": [
-            "Workers",
-            "Queues"
+            "Phoenix, United States - (PHX)"
           ]
         },
         {
@@ -513,16 +505,6 @@
       ],
       "maintenances": [
         {
-          "id": "d0lxav9ybk6f",
-          "name": "DFW (Dallas) on 2026-12-30",
-          "status": "scheduled",
-          "start": "2026-12-30T10:00:00.000Z",
-          "end": "2026-12-30T13:00:00.000Z",
-          "components": [
-            "Dallas, United States - (DFW)"
-          ]
-        },
-        {
           "id": "732ayrtvyk6x",
           "name": "LAX (Los Angeles) on 2026-12-31",
           "status": "scheduled",
@@ -591,27 +573,17 @@
           "components": [
             "Kyiv, Ukraine - (KBP)"
           ]
-        },
-        {
-          "id": "irzwz0qki7bt",
-          "name": "MIA (Miami) on 2026-12-30",
-          "status": "in_progress",
-          "start": "2026-12-30T07:30:00.000Z",
-          "end": "2026-12-30T10:00:00.000Z",
-          "components": [
-            "Miami, United States - (MIA)"
-          ]
         }
       ],
-      "updated": "2026-12-30T07:57:46.746Z"
+      "updated": "2026-12-30T16:42:41.000Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-30T07:57:46.752Z"
+      "updated": "2026-12-30T16:42:40.926Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-30T07:57:46.740Z"
+      "updated": "2026-12-30T16:42:40.927Z"
     },
     "jira": {
       "indicator": "none",
@@ -619,7 +591,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T07:57:46.780Z"
+      "updated": "2026-12-30T16:42:40.923Z"
     },
     "claude": {
       "indicator": "none",
@@ -639,7 +611,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-30T07:57:46.871Z"
+      "updated": "2026-12-30T16:42:40.905Z"
     },
     "aws": {
       "events": [
@@ -660,7 +632,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-30T07:57:46.953Z"
+      "updated": "2026-12-30T16:42:40.915Z"
     }
   }
 }
