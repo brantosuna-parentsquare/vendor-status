@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T00:44:06.433Z",
+  "updated": "2026-12-30T07:57:46.953Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,7 +7,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T00:44:05.847Z"
+      "updated": "2026-12-30T07:57:46.704Z"
     },
     "slack": {
       "status": "active",
@@ -24,7 +24,7 @@
           ]
         }
       ],
-      "updated": "2026-12-30T00:44:05.879Z"
+      "updated": "2026-12-30T07:57:46.495Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -32,7 +32,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T00:44:05.877Z"
+      "updated": "2026-12-30T07:57:46.533Z"
     },
     "asana": {
       "indicator": "none",
@@ -40,7 +40,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T00:44:05.920Z"
+      "updated": "2026-12-30T07:57:46.630Z"
     },
     "zoom": {
       "indicator": "none",
@@ -59,7 +59,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-30T00:44:06.037Z"
+      "updated": "2026-12-30T07:57:46.633Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -196,6 +196,11 @@
           "group": true
         },
         {
+          "name": "Miami, United States - (MIA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
           "group": false
@@ -232,11 +237,6 @@
         },
         {
           "name": "Kolkata, India - (CCU)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Santiago, Chile - (SCL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -288,11 +288,6 @@
         {
           "name": "Sioux Falls, United States - (FSD)",
           "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Bridgetown, Barbados - (BGI)",
-          "status": "partial_outage",
           "group": false
         },
         {
@@ -366,6 +361,11 @@
           "group": false
         },
         {
+          "name": "Da Nang, Vietnam - (DAD)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Baoji, China - (XIY)",
           "status": "under_maintenance",
           "group": false
@@ -421,6 +421,16 @@
           "components": [
             "Workers",
             "Queues"
+          ]
+        },
+        {
+          "id": "0f4y1p51axmn",
+          "name": "Errors on some R2 custom domains",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-30T01:35:05.905Z",
+          "components": [
+            "R2"
           ]
         },
         {
@@ -499,47 +509,9 @@
           "impact": "none",
           "time": "2026-12-23T17:38:00.000Z",
           "components": []
-        },
-        {
-          "id": "hbkppuwxmyjw",
-          "name": "Increased latency and cache purge delays in London, UK",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-23T03:12:47.401Z",
-          "components": [
-            "CDN/Cache",
-            "CDN Cache Purge",
-            "London, United Kingdom - (LHR)"
-          ]
-        },
-        {
-          "id": "h3h17rt2ph5g",
-          "name": "Durable Objects and Downstream Service Errors in Western North America",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-23T02:02:42.333Z",
-          "components": [
-            "Durable Objects",
-            "Artifacts",
-            "AI Search",
-            "Containers",
-            "D1",
-            "Workers Assets",
-            "Workflows"
-          ]
         }
       ],
       "maintenances": [
-        {
-          "id": "irzwz0qki7bt",
-          "name": "MIA (Miami) on 2026-12-30",
-          "status": "scheduled",
-          "start": "2026-12-30T07:30:00.000Z",
-          "end": "2026-12-30T10:00:00.000Z",
-          "components": [
-            "Miami, United States - (MIA)"
-          ]
-        },
         {
           "id": "d0lxav9ybk6f",
           "name": "DFW (Dallas) on 2026-12-30",
@@ -609,17 +581,37 @@
           "components": [
             "Chicago, United States - (ORD)"
           ]
+        },
+        {
+          "id": "sstcjw28byuk",
+          "name": "KBP (Kyiv) on 2027-01-06",
+          "status": "scheduled",
+          "start": "2027-01-06T01:00:00.000Z",
+          "end": "2027-01-06T07:00:00.000Z",
+          "components": [
+            "Kyiv, Ukraine - (KBP)"
+          ]
+        },
+        {
+          "id": "irzwz0qki7bt",
+          "name": "MIA (Miami) on 2026-12-30",
+          "status": "in_progress",
+          "start": "2026-12-30T07:30:00.000Z",
+          "end": "2026-12-30T10:00:00.000Z",
+          "components": [
+            "Miami, United States - (MIA)"
+          ]
         }
       ],
-      "updated": "2026-12-30T00:44:06.190Z"
+      "updated": "2026-12-30T07:57:46.746Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-30T00:44:06.205Z"
+      "updated": "2026-12-30T07:57:46.752Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-30T00:44:06.379Z"
+      "updated": "2026-12-30T07:57:46.740Z"
     },
     "jira": {
       "indicator": "none",
@@ -627,7 +619,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-30T00:44:06.203Z"
+      "updated": "2026-12-30T07:57:46.780Z"
     },
     "claude": {
       "indicator": "none",
@@ -647,7 +639,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-30T00:44:06.216Z"
+      "updated": "2026-12-30T07:57:46.871Z"
     },
     "aws": {
       "events": [
@@ -668,7 +660,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-30T00:44:06.433Z"
+      "updated": "2026-12-30T07:57:46.953Z"
     }
   }
 }
