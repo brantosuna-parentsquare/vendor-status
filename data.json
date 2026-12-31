@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T02:47:17.105Z",
+  "updated": "2026-12-31T11:04:50.109Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T02:47:16.406Z"
+      "updated": "2026-12-31T11:04:49.446Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-31T02:47:16.451Z"
+      "updated": "2026-12-31T11:04:49.466Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T02:47:16.440Z"
+      "updated": "2026-12-31T11:04:49.469Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T02:47:16.542Z"
+      "updated": "2026-12-31T11:04:49.678Z"
     },
     "zoom": {
       "indicator": "none",
@@ -68,7 +68,7 @@
           ]
         }
       ],
-      "updated": "2026-12-31T02:47:16.656Z"
+      "updated": "2026-12-31T11:04:49.720Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -205,6 +205,16 @@
           "group": true
         },
         {
+          "name": "Los Angeles, United States - (LAX)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Windhoek, Namibia - (WDH)",
+          "status": "partial_outage",
+          "group": false
+        },
+        {
           "name": "Jinan, China - (TNA)",
           "status": "under_maintenance",
           "group": false
@@ -212,11 +222,6 @@
         {
           "name": "Kampala, Uganda - (EBB)",
           "status": "partial_outage",
-          "group": false
-        },
-        {
-          "name": "Porto Alegre, Brazil - (POA)",
-          "status": "under_maintenance",
           "group": false
         },
         {
@@ -286,6 +291,11 @@
         },
         {
           "name": "Tirana, Albania - (TIA)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Seattle, United States - (SEA)",
           "status": "under_maintenance",
           "group": false
         },
@@ -474,29 +484,9 @@
           "components": [
             "Dashboard"
           ]
-        },
-        {
-          "id": "dhbos9v47xo3",
-          "name": "Increased HTTP 522 Errors in Frankfurt, Germany",
-          "status": "resolved",
-          "impact": "minor",
-          "time": "2026-12-24T09:28:05.978Z",
-          "components": [
-            "Network"
-          ]
         }
       ],
       "maintenances": [
-        {
-          "id": "732ayrtvyk6x",
-          "name": "LAX (Los Angeles) on 2026-12-31",
-          "status": "scheduled",
-          "start": "2026-12-31T08:00:00.000Z",
-          "end": "2026-12-31T14:00:00.000Z",
-          "components": [
-            "Los Angeles, United States - (LAX)"
-          ]
-        },
         {
           "id": "h5bbyki98fpt",
           "name": "SEA (Seattle) on 2026-12-31",
@@ -556,17 +546,37 @@
           "components": [
             "Kyiv, Ukraine - (KBP)"
           ]
+        },
+        {
+          "id": "39m1rry8sjt1",
+          "name": "HYD (Hyderabad) on 2027-01-06",
+          "status": "scheduled",
+          "start": "2027-01-06T16:30:00.000Z",
+          "end": "2027-01-07T18:29:00.000Z",
+          "components": [
+            "Hyderabad, India - (HYD)"
+          ]
+        },
+        {
+          "id": "732ayrtvyk6x",
+          "name": "LAX (Los Angeles) on 2026-12-31",
+          "status": "in_progress",
+          "start": "2026-12-31T08:00:00.000Z",
+          "end": "2026-12-31T14:00:00.000Z",
+          "components": [
+            "Los Angeles, United States - (LAX)"
+          ]
         }
       ],
-      "updated": "2026-12-31T02:47:16.795Z"
+      "updated": "2026-12-31T11:04:49.875Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-31T02:47:16.771Z"
+      "updated": "2026-12-31T11:04:49.771Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-31T02:47:16.716Z"
+      "updated": "2026-12-31T11:04:49.769Z"
     },
     "jira": {
       "indicator": "none",
@@ -574,7 +584,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T02:47:16.798Z"
+      "updated": "2026-12-31T11:04:49.839Z"
     },
     "claude": {
       "indicator": "none",
@@ -594,7 +604,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-31T02:47:16.856Z"
+      "updated": "2026-12-31T11:04:49.884Z"
     },
     "aws": {
       "events": [
@@ -615,7 +625,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-31T02:47:17.105Z"
+      "updated": "2026-12-31T11:04:50.109Z"
     }
   }
 }
