@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T11:04:50.109Z",
+  "updated": "2026-12-31T18:50:07.931Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T11:04:49.446Z"
+      "updated": "2026-12-31T18:50:07.291Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-31T11:04:49.466Z"
+      "updated": "2026-12-31T18:50:07.246Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T11:04:49.469Z"
+      "updated": "2026-12-31T18:50:07.237Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T11:04:49.678Z"
+      "updated": "2026-12-31T18:50:07.344Z"
     },
     "zoom": {
       "indicator": "none",
@@ -68,7 +68,7 @@
           ]
         }
       ],
-      "updated": "2026-12-31T11:04:49.720Z"
+      "updated": "2026-12-31T18:50:07.480Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -205,11 +205,6 @@
           "group": true
         },
         {
-          "name": "Los Angeles, United States - (LAX)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Windhoek, Namibia - (WDH)",
           "status": "partial_outage",
           "group": false
@@ -291,11 +286,6 @@
         },
         {
           "name": "Tirana, Albania - (TIA)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Seattle, United States - (SEA)",
           "status": "under_maintenance",
           "group": false
         },
@@ -488,13 +478,33 @@
       ],
       "maintenances": [
         {
-          "id": "h5bbyki98fpt",
-          "name": "SEA (Seattle) on 2026-12-31",
+          "id": "bv5m1ybpie78",
+          "name": "YYZ (Toronto) on 2027-01-04",
           "status": "scheduled",
-          "start": "2026-12-31T12:00:00.000Z",
-          "end": "2026-12-31T13:00:00.000Z",
+          "start": "2027-01-04T08:00:00.000Z",
+          "end": "2027-01-04T14:00:00.000Z",
           "components": [
-            "Seattle, United States - (SEA)"
+            "Toronto, Canada - (YYZ)"
+          ]
+        },
+        {
+          "id": "c89vw9a8s8hp",
+          "name": "DFW (Dallas) on 2027-01-04",
+          "status": "scheduled",
+          "start": "2027-01-04T08:00:00.000Z",
+          "end": "2027-01-04T14:00:00.000Z",
+          "components": [
+            "Dallas, United States - (DFW)"
+          ]
+        },
+        {
+          "id": "bjw0o5wg3ica",
+          "name": "LAX (Los Angeles) on 2027-01-04",
+          "status": "scheduled",
+          "start": "2027-01-04T10:00:00.000Z",
+          "end": "2027-01-04T15:00:00.000Z",
+          "components": [
+            "Los Angeles, United States - (LAX)"
           ]
         },
         {
@@ -556,27 +566,17 @@
           "components": [
             "Hyderabad, India - (HYD)"
           ]
-        },
-        {
-          "id": "732ayrtvyk6x",
-          "name": "LAX (Los Angeles) on 2026-12-31",
-          "status": "in_progress",
-          "start": "2026-12-31T08:00:00.000Z",
-          "end": "2026-12-31T14:00:00.000Z",
-          "components": [
-            "Los Angeles, United States - (LAX)"
-          ]
         }
       ],
-      "updated": "2026-12-31T11:04:49.875Z"
+      "updated": "2026-12-31T18:50:07.605Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-31T11:04:49.771Z"
+      "updated": "2026-12-31T18:50:07.615Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-31T11:04:49.769Z"
+      "updated": "2026-12-31T18:50:07.570Z"
     },
     "jira": {
       "indicator": "none",
@@ -584,13 +584,29 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T11:04:49.839Z"
+      "updated": "2026-12-31T18:50:07.653Z"
     },
     "claude": {
-      "indicator": "none",
-      "description": "All Systems Operational",
-      "components": [],
+      "indicator": "minor",
+      "description": "Partially Degraded Service",
+      "components": [
+        {
+          "name": "claude.ai",
+          "status": "degraded_performance",
+          "group": false
+        }
+      ],
       "incidents": [
+        {
+          "id": "69zc2j27fhhf",
+          "name": "Some purchases in the Claude iOS app failed or were delayed",
+          "status": "monitoring",
+          "impact": "minor",
+          "time": "2026-12-31T17:31:41.649Z",
+          "components": [
+            "claude.ai"
+          ]
+        },
         {
           "id": "vvbkfxvwkx5m",
           "name": "Some Claude Code on the web and Claude Cowork sessions unresponsive",
@@ -604,7 +620,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-31T11:04:49.884Z"
+      "updated": "2026-12-31T18:50:07.758Z"
     },
     "aws": {
       "events": [
@@ -625,7 +641,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-31T11:04:50.109Z"
+      "updated": "2026-12-31T18:50:07.931Z"
     }
   }
 }
