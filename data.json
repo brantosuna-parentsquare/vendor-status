@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:50:07.931Z",
+  "updated": "2027-01-01T00:43:57.533Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T18:50:07.291Z"
+      "updated": "2027-01-01T00:43:57.183Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2026-12-31T18:50:07.246Z"
+      "updated": "2027-01-01T00:43:57.145Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T18:50:07.237Z"
+      "updated": "2027-01-01T00:43:57.216Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T18:50:07.344Z"
+      "updated": "2027-01-01T00:43:57.206Z"
     },
     "zoom": {
       "indicator": "none",
@@ -68,7 +68,7 @@
           ]
         }
       ],
-      "updated": "2026-12-31T18:50:07.480Z"
+      "updated": "2027-01-01T00:43:57.334Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -558,6 +558,16 @@
           ]
         },
         {
+          "id": "9jk80y2dl40p",
+          "name": "EWR (Newark) on 2027-01-06",
+          "status": "scheduled",
+          "start": "2027-01-06T06:00:00.000Z",
+          "end": "2027-01-06T14:00:00.000Z",
+          "components": [
+            "Newark, United States - (EWR)"
+          ]
+        },
+        {
           "id": "39m1rry8sjt1",
           "name": "HYD (Hyderabad) on 2027-01-06",
           "status": "scheduled",
@@ -568,15 +578,15 @@
           ]
         }
       ],
-      "updated": "2026-12-31T18:50:07.605Z"
+      "updated": "2027-01-01T00:43:57.392Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2026-12-31T18:50:07.615Z"
+      "updated": "2027-01-01T00:43:57.396Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2026-12-31T18:50:07.570Z"
+      "updated": "2027-01-01T00:43:57.376Z"
     },
     "jira": {
       "indicator": "none",
@@ -584,7 +594,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2026-12-31T18:50:07.653Z"
+      "updated": "2027-01-01T00:43:57.453Z"
     },
     "claude": {
       "indicator": "minor",
@@ -620,7 +630,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2026-12-31T18:50:07.758Z"
+      "updated": "2027-01-01T00:43:57.476Z"
     },
     "aws": {
       "events": [
@@ -641,7 +651,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2026-12-31T18:50:07.931Z"
+      "updated": "2027-01-01T00:43:57.533Z"
     }
   }
 }
