@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T17:30:00.618Z",
+  "updated": "2027-01-01T23:44:36.151Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T17:30:00.344Z"
+      "updated": "2027-01-01T23:44:35.591Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2027-01-01T17:30:00.321Z"
+      "updated": "2027-01-01T23:44:35.584Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T17:30:00.363Z"
+      "updated": "2027-01-01T23:44:35.580Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T17:30:00.373Z"
+      "updated": "2027-01-01T23:44:35.673Z"
     },
     "zoom": {
       "indicator": "none",
@@ -79,7 +79,7 @@
           ]
         }
       ],
-      "updated": "2027-01-01T17:30:00.407Z"
+      "updated": "2027-01-01T23:44:35.750Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -121,11 +121,6 @@
           "group": false
         },
         {
-          "name": "Brasilia, Brazil - (BSB)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
           "name": "Sydney, Australia - (SYD)",
           "status": "under_maintenance",
           "group": false
@@ -146,7 +141,17 @@
           "group": false
         },
         {
+          "name": "Colombo, Sri Lanka - (CMB)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Lagos, Nigeria - (LOS)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Dhaka, Bangladesh - (DAC)",
           "status": "under_maintenance",
           "group": false
         },
@@ -216,11 +221,6 @@
           "group": true
         },
         {
-          "name": "Islamabad, Pakistan - (ISB)",
-          "status": "partial_outage",
-          "group": false
-        },
-        {
           "name": "Windhoek, Namibia - (WDH)",
           "status": "partial_outage",
           "group": false
@@ -257,11 +257,6 @@
         },
         {
           "name": "Rio de Janeiro, Brazil - (GIG)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Kathmandu, Nepal - (KTM)",
           "status": "under_maintenance",
           "group": false
         },
@@ -430,7 +425,7 @@
         {
           "id": "j3evxpmhjttq",
           "name": "Elevated R2 Latency",
-          "status": "investigating",
+          "status": "monitoring",
           "impact": "minor",
           "time": "2027-01-01T17:12:57.440Z",
           "components": [
@@ -619,15 +614,15 @@
           ]
         }
       ],
-      "updated": "2027-01-01T17:30:00.618Z"
+      "updated": "2027-01-01T23:44:35.887Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2027-01-01T17:30:00.391Z"
+      "updated": "2027-01-01T23:44:35.882Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2027-01-01T17:30:00.393Z"
+      "updated": "2027-01-01T23:44:35.859Z"
     },
     "jira": {
       "indicator": "none",
@@ -635,7 +630,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T17:30:00.452Z"
+      "updated": "2027-01-01T23:44:35.904Z"
     },
     "claude": {
       "indicator": "none",
@@ -665,7 +660,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2027-01-01T17:30:00.368Z"
+      "updated": "2027-01-01T23:44:35.951Z"
     },
     "aws": {
       "events": [
@@ -686,7 +681,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2027-01-01T17:30:00.382Z"
+      "updated": "2027-01-01T23:44:36.151Z"
     }
   }
 }
