@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T00:43:57.533Z",
+  "updated": "2027-01-01T08:27:01.213Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T00:43:57.183Z"
+      "updated": "2027-01-01T08:27:00.842Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2027-01-01T00:43:57.145Z"
+      "updated": "2027-01-01T08:27:00.774Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T00:43:57.216Z"
+      "updated": "2027-01-01T08:27:00.820Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,13 +28,24 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T00:43:57.206Z"
+      "updated": "2027-01-01T08:27:00.903Z"
     },
     "zoom": {
       "indicator": "none",
       "description": "All Systems Operational",
       "components": [],
       "incidents": [
+        {
+          "id": "cmm3t5xk04ln",
+          "name": "Service Degradation Affecting Zoom Phone and Zoom Contact Center Inbound calls in India",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2026-12-31T20:39:26.637-08:00",
+          "components": [
+            "Calling (Inbound/Outbound)",
+            "Voice (Inbound/Outbound)"
+          ]
+        },
         {
           "id": "xz2dbg05ksc4",
           "name": "Service Degradation Affecting Zoom Android clients downloaded through Intune.",
@@ -68,7 +79,7 @@
           ]
         }
       ],
-      "updated": "2027-01-01T00:43:57.334Z"
+      "updated": "2027-01-01T08:27:00.972Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -576,17 +587,27 @@
           "components": [
             "Hyderabad, India - (HYD)"
           ]
+        },
+        {
+          "id": "dxrdlnkbf4hy",
+          "name": "EWR (Newark) on 2027-01-08",
+          "status": "scheduled",
+          "start": "2027-01-08T05:00:00.000Z",
+          "end": "2027-01-08T12:00:00.000Z",
+          "components": [
+            "Newark, United States - (EWR)"
+          ]
         }
       ],
-      "updated": "2027-01-01T00:43:57.392Z"
+      "updated": "2027-01-01T08:27:01.008Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2027-01-01T00:43:57.396Z"
+      "updated": "2027-01-01T08:27:00.985Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2027-01-01T00:43:57.376Z"
+      "updated": "2027-01-01T08:27:00.947Z"
     },
     "jira": {
       "indicator": "none",
@@ -594,23 +615,17 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T00:43:57.453Z"
+      "updated": "2027-01-01T08:27:01.078Z"
     },
     "claude": {
-      "indicator": "minor",
-      "description": "Partially Degraded Service",
-      "components": [
-        {
-          "name": "claude.ai",
-          "status": "degraded_performance",
-          "group": false
-        }
-      ],
+      "indicator": "none",
+      "description": "All Systems Operational",
+      "components": [],
       "incidents": [
         {
           "id": "69zc2j27fhhf",
           "name": "Some purchases in the Claude iOS app failed or were delayed",
-          "status": "monitoring",
+          "status": "resolved",
           "impact": "minor",
           "time": "2026-12-31T17:31:41.649Z",
           "components": [
@@ -630,7 +645,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2027-01-01T00:43:57.476Z"
+      "updated": "2027-01-01T08:27:01.041Z"
     },
     "aws": {
       "events": [
@@ -651,7 +666,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2027-01-01T00:43:57.533Z"
+      "updated": "2027-01-01T08:27:01.213Z"
     }
   }
 }
