@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T23:44:36.151Z",
+  "updated": "2027-01-02T06:31:00.160Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T23:44:35.591Z"
+      "updated": "2027-01-02T06:30:59.709Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2027-01-01T23:44:35.584Z"
+      "updated": "2027-01-02T06:30:59.726Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T23:44:35.580Z"
+      "updated": "2027-01-02T06:30:59.810Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T23:44:35.673Z"
+      "updated": "2027-01-02T06:30:59.874Z"
     },
     "zoom": {
       "indicator": "none",
@@ -79,7 +79,7 @@
           ]
         }
       ],
-      "updated": "2027-01-01T23:44:35.750Z"
+      "updated": "2027-01-02T06:30:59.950Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -137,11 +137,6 @@
         },
         {
           "name": "Muscat, Oman - (MCT)",
-          "status": "under_maintenance",
-          "group": false
-        },
-        {
-          "name": "Colombo, Sri Lanka - (CMB)",
           "status": "under_maintenance",
           "group": false
         },
@@ -351,8 +346,8 @@
           "group": false
         },
         {
-          "name": "R2",
-          "status": "degraded_performance",
+          "name": "Aracatuba, Brazil - (ARU)",
+          "status": "partial_outage",
           "group": false
         },
         {
@@ -423,16 +418,6 @@
       ],
       "incidents": [
         {
-          "id": "j3evxpmhjttq",
-          "name": "Elevated R2 Latency",
-          "status": "monitoring",
-          "impact": "minor",
-          "time": "2027-01-01T17:12:57.440Z",
-          "components": [
-            "R2"
-          ]
-        },
-        {
           "id": "qknwl1v68721",
           "name": "Incorrect geo location for some Cloudflare WARP users",
           "status": "investigating",
@@ -440,6 +425,16 @@
           "time": "2026-12-18T07:25:49.797Z",
           "components": [
             "WARP"
+          ]
+        },
+        {
+          "id": "j3evxpmhjttq",
+          "name": "Elevated R2 Latency",
+          "status": "resolved",
+          "impact": "minor",
+          "time": "2027-01-01T17:12:57.440Z",
+          "components": [
+            "R2"
           ]
         },
         {
@@ -614,15 +609,15 @@
           ]
         }
       ],
-      "updated": "2027-01-01T23:44:35.887Z"
+      "updated": "2027-01-02T06:31:00.010Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2027-01-01T23:44:35.882Z"
+      "updated": "2027-01-02T06:31:00.014Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2027-01-01T23:44:35.859Z"
+      "updated": "2027-01-02T06:30:59.999Z"
     },
     "jira": {
       "indicator": "none",
@@ -630,7 +625,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-01T23:44:35.904Z"
+      "updated": "2027-01-02T06:31:00.090Z"
     },
     "claude": {
       "indicator": "none",
@@ -660,7 +655,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2027-01-01T23:44:35.951Z"
+      "updated": "2027-01-02T06:31:00.112Z"
     },
     "aws": {
       "events": [
@@ -681,7 +676,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2027-01-01T23:44:36.151Z"
+      "updated": "2027-01-02T06:31:00.160Z"
     }
   }
 }
