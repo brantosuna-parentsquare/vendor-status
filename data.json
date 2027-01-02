@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T06:31:00.160Z",
+  "updated": "2027-01-02T14:35:03.048Z",
   "vendors": {
     "parentsquare": {
       "indicator": "none",
@@ -7,12 +7,12 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-02T06:30:59.709Z"
+      "updated": "2027-01-02T14:35:03.011Z"
     },
     "slack": {
       "status": "ok",
       "incidents": [],
-      "updated": "2027-01-02T06:30:59.726Z"
+      "updated": "2027-01-02T14:35:02.982Z"
     },
     "hubspot": {
       "indicator": "none",
@@ -20,7 +20,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-02T06:30:59.810Z"
+      "updated": "2027-01-02T14:35:03.015Z"
     },
     "asana": {
       "indicator": "none",
@@ -28,7 +28,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-02T06:30:59.874Z"
+      "updated": "2027-01-02T14:35:03.024Z"
     },
     "zoom": {
       "indicator": "none",
@@ -79,7 +79,7 @@
           ]
         }
       ],
-      "updated": "2027-01-02T06:30:59.950Z"
+      "updated": "2027-01-02T14:35:03.021Z"
     },
     "cloudflare": {
       "indicator": "minor",
@@ -121,6 +121,11 @@
           "group": false
         },
         {
+          "name": "Doha, Qatar - (DOH)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
           "name": "Sydney, Australia - (SYD)",
           "status": "under_maintenance",
           "group": false
@@ -133,6 +138,11 @@
         {
           "name": "Tahiti, French Polynesia - (PPT)",
           "status": "partial_outage",
+          "group": false
+        },
+        {
+          "name": "Manama, Bahrain - (BAH)",
+          "status": "under_maintenance",
           "group": false
         },
         {
@@ -257,6 +267,11 @@
         },
         {
           "name": "Kolkata, India - (CCU)",
+          "status": "under_maintenance",
+          "group": false
+        },
+        {
+          "name": "Santiago, Chile - (SCL)",
           "status": "under_maintenance",
           "group": false
         },
@@ -609,15 +624,15 @@
           ]
         }
       ],
-      "updated": "2027-01-02T06:31:00.010Z"
+      "updated": "2027-01-02T14:35:03.046Z"
     },
     "gcp": {
       "incidents": [],
-      "updated": "2027-01-02T06:31:00.014Z"
+      "updated": "2027-01-02T14:35:03.048Z"
     },
     "gworkspace": {
       "incidents": [],
-      "updated": "2027-01-02T06:30:59.999Z"
+      "updated": "2027-01-02T14:35:03.045Z"
     },
     "jira": {
       "indicator": "none",
@@ -625,7 +640,7 @@
       "components": [],
       "incidents": [],
       "maintenances": [],
-      "updated": "2027-01-02T06:31:00.090Z"
+      "updated": "2027-01-02T14:35:03.032Z"
     },
     "claude": {
       "indicator": "none",
@@ -655,7 +670,7 @@
         }
       ],
       "maintenances": [],
-      "updated": "2027-01-02T06:31:00.112Z"
+      "updated": "2027-01-02T14:35:03.025Z"
     },
     "aws": {
       "events": [
@@ -676,7 +691,7 @@
           "date": "1772430987"
         }
       ],
-      "updated": "2027-01-02T06:31:00.160Z"
+      "updated": "2027-01-02T14:35:03.043Z"
     }
   }
 }
